@@ -1,10 +1,10 @@
 # V5 R2 execution ledger
 
-Owner START received 2026-11-28. Baseline recovery attempted; runtime implementation not started. See [checkpoint 001](EXECUTION_CHECKPOINT_001.md). `START V5 MAJOR UPGRADE` authorizes active sequence in this branch, not merging or publishing. Read MAJOR_UPGRADE_SCOPE_LOCK.md first. The expanded private ZIP contains the task-specific mappings and screenshot coordinates; obtain that ZIP and original capture files from the owner before implementation. Each task requires source/commit hash, test evidence and explicit status. No fabricated completion. Stop dependent work at real blockers.
+Owner START received 2026-11-28. Windows R4 recovery reported verified; complete private handoff archive received, but independent extraction is blocked by execution-environment failure. Runtime implementation not started. See [checkpoint 001](EXECUTION_CHECKPOINT_001.md). `START V5 MAJOR UPGRADE` authorizes active sequence in this branch, not merging or publishing. Read MAJOR_UPGRADE_SCOPE_LOCK.md first. The expanded private ZIP contains the task-specific mappings and screenshot coordinates; obtain that ZIP and original capture files from the owner before implementation. Each task requires source/commit hash, test evidence and explicit status. No fabricated completion. Stop dependent work at real blockers.
 
 | Order | ID | Task | Acceptance focus | Status |
 |---:|---|---|---|---|
-| 1 | V5-00 | Recover exact private baseline | Private P13 R4 project, hashes, overlay, own licenses, no protected ref changes | BLOCKED_PRIVATE_R4_AND_EXECUTION_ENVIRONMENT |
+| 1 | V5-00 | Recover exact private baseline | Private P13 R4 project, hashes, overlay, own licenses, no protected ref changes | BLOCKED_EXECUTION_ENVIRONMENT |
 | 2 | V5-01 | Asset and screenshot mapping | 10 captures, five screen families, 55 approximate boxes, own assets only | NOT_STARTED |
 | 3 | V5-26 | Economy foundation | Single transaction authority, stable catalog/IDs, grandfather prior access, atomic persistence | NOT_STARTED |
 | 4 | V5-02 | Splash | Own logo, licensed reveal; no borrowed branding | NOT_STARTED |
@@ -42,3 +42,7 @@ Owner START received 2026-11-28. Baseline recovery attempted; runtime implementa
 | V5-17 | Horn IO / Mosquito candidate | DEFERRED_OWNER |
 
 Deferred tasks have no new code, cards, purchases, tutorials or assets in R2. 30 active + 3 deferred = 33 stable task IDs. Preserve PR4, PR5, main. Unknown private source, rights, unseen screen geometry, speed price, actual SDK/Console/store configuration, signing and existing mandatory release gates must be resolved before dependent work or release.
+
+
+## Private handoff received — 2026-11-28
+The owner uploaded Dragon_Arena_V5_Private_Source_Handoff.zip. Attachment metadata independently confirms 454,113,112 bytes. Owner's packaging report states SHA-256 bfda5392c0fd787712f90515954c20aa3995bf0abd387cba6fe8cbdbedb9aad5, 1,825 files, 1,824 manifest entries verified, 1,105 Unity files and zero baseline differences. These checksum/content claims are reported, not independently reproduced. Python/container read attempts failed before extraction; attachment reader cannot parse the ZIP. Do not mark V5-00 PASS or start dependent modifications until the original archive can be inspected. No additional transfer requested; original R2 plan and ten captures already exist in the conversation. Local uncommitted evidence must remain intact. No source or binaries uploaded to public GitHub.
