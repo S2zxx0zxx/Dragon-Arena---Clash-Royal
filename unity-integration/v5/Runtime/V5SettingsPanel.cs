@@ -261,7 +261,9 @@ namespace DragonArena.V5
 
         private void Render()
         {
-            var snapshot = state?.Current;
+            // Unverified serialized references must not mutate any scene UI.
+            if (state == null) return;
+            var snapshot = state.Current;
             RenderChoices(foodChoices, SettingsAction.SelectFood, snapshot?.FoodId);
             RenderChoices(pitChoices, SettingsAction.SelectPit, snapshot?.PitId);
             RenderPreview(foodPreview, FindPreview(foodChoices, snapshot?.FoodId));
