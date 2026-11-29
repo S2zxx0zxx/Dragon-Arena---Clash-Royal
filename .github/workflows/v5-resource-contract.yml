@@ -1,0 +1,20 @@
+name: V5 resource contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/SettingsViewState.cs'
+      - 'unity-integration/v5/Runtime/FoodPitResources.cs'
+      - 'tools/v5/resource-tests/**'
+      - '.github/workflows/v5-resource-contract.yml'
+permissions:
+  contents: read
+jobs:
+  resource-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/resource-tests/ResourceTests.csproj --configuration Release
