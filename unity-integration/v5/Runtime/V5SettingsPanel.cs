@@ -78,6 +78,15 @@ namespace DragonArena.V5
                 if (transform == marker.transform || transform.IsChildOf(marker.transform))
                     return false;
             }
+            if (audioOnIcon && audioOffIcon && audioOnIcon == audioOffIcon) return false;
+            foreach (var icon in new[] { audioOnIcon, audioOffIcon })
+            {
+                if (!icon) continue;
+                if (transform == icon.transform || transform.IsChildOf(icon.transform)) return false;
+                foreach (var button in buttons)
+                    if (button.transform == icon.transform ||
+                        button.transform.IsChildOf(icon.transform)) return false;
+            }
             state = new SettingsViewState(actualCatalog);
             owner = requestOwner;
             if (isActiveAndEnabled) Attach();
@@ -165,7 +174,7 @@ namespace DragonArena.V5
 
         private static Sprite FindPreview(ChoiceBinding[] choices, string id)
         {
-            if (choices != null)
+            if (choices != null && id != null)
                 foreach (var choice in choices)
                     if (choice != null && choice.id == id) return choice.preview;
             return null;
