@@ -1,0 +1,26 @@
+# V5-03 — Loading view and scene transition integration
+
+Status: ORIGINAL_COMPONENTS_IMPLEMENTED / PRIVATE_BINDING_AND_NATIVE_QA_PENDING.
+
+Source basis: R2 locked V5-03 contract; P02 Init scene manifest; existing P03 runtime acceptance contract. No original reference loading screen capture was provided. This implementation is original code, not extracted reference method bodies. The private R4 Unity project is still unavailable for direct inspection in this execution environment.
+
+## Authoritative ownership
+- Existing InitManager and IntroLoadingController (after verifying their real private APIs) retain all boot, menu/arena scene selection, AsyncOperation creation/activation, initialization, timeout, cleanup, cancellation and recovery authority.
+- LoadingProgressState and V5LoadingView are presentation/observation adapters. They never load a scene, enable scene activation, modify timeScale, alter saves, poll ads/network or force a minimum loading duration.
+- Bind separate instances for the actual cold-boot and arena-loading views if necessary. Each attempt token is local to one view instance; all calls on the Unity main thread. Do not forward old callbacks to a new view.
+- The owner calls BeginLoading once per operation, retains the returned nonzero token, reports genuine measured work via ReportProgress, or ReportSceneLoad for one actual Unity scene-load stage. Never mix those scales within an attempt. Unknown progress displays no percentage. Do not invent stage weights or report synthetic increments.
+- The 0..0.9 Unity scene-load progress is normalized only when the owner selects ReportSceneLoad. Before actual readiness the displayed target is capped at 99%; this is a presentation convention, not a measurement of remaining initialization work. ReportPreparingScene is an explicit phase signal.
+- Never wait for ConfirmReady before permitting scene activation when activation is needed for runtime readiness. Existing owner controls activation. ConfirmReady is called only after real owner readiness. Optional TryAcknowledgeReady deduplicates acknowledgment but does not invoke any transition or replace the existing transition guard.
+- Existing transition owner must remain functional if the view is absent, disabled, missing fields or rejects an attempt. Never gate game start on completion of UI easing.
+
+## Private integration
+1. Verify actual R4 source, Init and Menu/Game loading hierarchies, full-bleed P13 safe area, InitManager and IntroLoadingController lifecycle. Check real runtime APIs and existing animation/text writers.
+2. Copy LoadingProgressState.cs and V5LoadingView.cs from unity-integration/v5/Runtime into a new private Assets/DragonArena/V5/Runtime folder, preserving all original project files and GUIDs. Generate and record unique Unity .meta files. Existing V5-02 scripts remain separate.
+3. Bind an owned/cleared loading background and actual bottom progress area, a dedicated horizontal Filled Image, optional percentage and status Text labels, and optional dedicated retry Button. Use existing assets/layout if compatible. Keep actual existing hierarchy and preserve safe areas in 16:9 and 20:9. If the UI uses a different component such as TMP or a non-Filled Image, reconcile its real adapter explicitly; do not guess bindings or change unrelated controls. No original reference screen geometry is known. Proposed bottom-bar presentation and 2 normalized units/sec easing are implementation choices, not source measurements.
+4. Connect real owner callbacks using a captured attempt token. On observed failure, call ReportFailure and use the existing safe cleanup/recovery path. BindRetryHandler must have exactly one real retry owner; disable retry if no real handler is bound. A retry must retire any previous operation safely, never assume AsyncOperation cancellation exists. Rejected callbacks can release the retry request. No automatic retry, new timeout threshold, or duplicate initialization.
+5. Preserve the V5-02 optional splash reveal and existing P13 fullscreen fix. Loading view does not change their ownership. Record source/scene/meta hashes and evidence.
+
+## Acceptance
+- Standalone C# tests run 35 assertions for real-progress normalization, monotonic/capped progress, invalid samples, duplicate starts, explicit readiness, stale attempts, failed states, new retries, once-only acknowledgment and bounded unscaled smoothing. These tests do not compile the Unity view or verify actual scene activation/retry.
+- Native: cold boot offline; loading into each impacted mode; actual ready/transition exactly once; early/late callbacks; activation ordering; failure/retry or existing recovery route; missing view/bindings; background/resume; no fake 100%, no forced ad/network wait; 16:9 and 20:9 fullscreen and bar placement. Preserve actual five-mode rules, saves, P13 fixes, and V5-02 state. Capture native logs/screens and scene object bindings.
+- V5-R004 tracks all private source import, binding, compilation, actual readiness/failure/retry and native layout evidence. V5-R001/R002/R003 remain open; V5-02 standalone curve CI success does not close its native gates. Continue independent V5-04 work. V5-26 remains a mandatory prerequisite for economy/unlock/purchase wiring. No early merge.
