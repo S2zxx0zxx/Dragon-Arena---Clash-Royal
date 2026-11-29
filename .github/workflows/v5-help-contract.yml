@@ -1,0 +1,20 @@
+name: V5 help contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/HelpTutorialState.cs'
+      - 'unity-integration/v5/Runtime/V5HelpTutorial.cs'
+      - 'tools/v5/help-tests/**'
+      - '.github/workflows/v5-help-contract.yml'
+permissions:
+  contents: read
+jobs:
+  help-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/help-tests/HelpTests.csproj --configuration Release
