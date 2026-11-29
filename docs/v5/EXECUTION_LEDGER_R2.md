@@ -4,8 +4,8 @@ Owner START received 2026-11-28. Windows R4 recovery reported verified; complete
 
 | Order | ID | Task | Acceptance focus | Status |
 |---:|---|---|---|---|
-| 1 | V5-00 | Recover exact private baseline | Private P13 R4 project, hashes, overlay, own licenses, no protected ref changes | BLOCKED_EXECUTION_ENVIRONMENT |
-| 2 | V5-01 | Asset and screenshot mapping | 10 captures, five screen families, 55 approximate boxes, own assets only | NOT_STARTED |
+| 1 | V5-00 | Recover exact private baseline | Private P13 R4 project, hashes, overlay, own licenses, no protected ref changes | ACCEPTED_OWNER_LOCAL_REPORT |
+| 2 | V5-01 | Asset and screenshot mapping | 10 captures, five screen families, 55 approximate boxes, own assets only | PARTIAL_REFERENCE_IMPLEMENTED_PRIVATE_BINDINGS_PENDING |
 | 3 | V5-26 | Economy foundation | Single transaction authority, stable catalog/IDs, grandfather prior access, atomic persistence | NOT_STARTED |
 | 4 | V5-02 | Splash | Own logo, licensed reveal; no borrowed branding | NOT_STARTED |
 | 5 | V5-03 | Loading | Actual scene readiness, no stall or forced ads | NOT_STARTED |
@@ -46,3 +46,7 @@ Deferred tasks have no new code, cards, purchases, tutorials or assets in R2. 30
 
 ## Private handoff received — 2026-11-28
 The owner uploaded Dragon_Arena_V5_Private_Source_Handoff.zip. Attachment metadata independently confirms 454,113,112 bytes. Owner's packaging report states SHA-256 bfda5392c0fd787712f90515954c20aa3995bf0abd387cba6fe8cbdbedb9aad5, 1,825 files, 1,824 manifest entries verified, 1,105 Unity files and zero baseline differences. These checksum/content claims are reported, not independently reproduced. Python/container read attempts failed before extraction; attachment reader cannot parse the ZIP. Do not mark V5-00 PASS or start dependent modifications until the original archive can be inspected. No additional transfer requested; original R2 plan and ten captures already exist in the conversation. Local uncommitted evidence must remain intact. No source or binaries uploaded to public GitHub.
+
+## 2026-11-29 — implementation-first execution policy and V5-01
+Owner explicitly accepts V5-00 completion from local agent report. Archive remains received but independently unreadable due to execution environment ClientError. Acceptance is not independent validation. Owner requests continue independent implementation after failed tests/CI; record failure and remediate after V5-32, do not fake PASS or bypass essential source/runtime/safety dependencies. Three deferred modes remain excluded. Conditional merge authorized only after all actual implementation, remediation, native release and required CI gates pass; no early merge. Original dependency order retains V5-26 before purchases/unlock integration.
+V5-01: reopened R2 geometry CSV and verified all 55 rows against 1536x597 normalized content in JS; five screen counts HOME 17, MODES 9, SHOP 10, BOOSTERS 10, SKINS 9. Unity bottom-left anchors committed in `unity-integration/v5/REFERENCE_LAYOUT_R2.json` at 7f07aeb7. Read-only GUID/asset/serialized object inventory tooling committed ec141f67; 7 synthetic tests authored fc1b41a6, execution result pending. No actual private scene/prefab binding or asset entitlement verification performed. All reference regions remain UNBOUND_PRIVATE_SOURCE. Remediation item V5-R001: inspect original archive, validate SHA/manifest, inventory actual Unity project, match exact object/file IDs and licensed assets; compare live layout and resolve nested-card and mode reflow. V5-R002: execute new CI and repair failures. Next independent work V5-02 splash implementation preparation; V5-26 remains required before dependent economy integration. No runtime scene changes, APK/AAB or merge claimed.
