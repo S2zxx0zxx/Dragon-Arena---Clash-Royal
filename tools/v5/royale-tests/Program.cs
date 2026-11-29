@@ -56,7 +56,7 @@ Check(s.Current.RemainingEnemies==80&&s.Current.EliminatedEnemies==0,"initial co
 Check(!s.Begin(3)&&!s.ConfirmInitialized(S(2,1,roster),500),"active match cannot initialize twice");
 Check(s.ObserveRunning(S(2,1,roster.Skip(1),10,kills:1)),"elimination observation");
 Check(s.Current.RemainingEnemies==79&&s.Current.EliminatedEnemies==1,"remaining and total eliminated");
-Check(!s.ObserveRunning(S(2,2,roster,10,kills:1)),"returning eliminated bot rejected");
+Check(!s.ObserveRunning(S(2,2,roster,10)),"returning eliminated bot rejected independently of optional kill count");
 Check(!s.ObserveRunning(S(2,2,roster.Skip(2).Append(900),10,kills:1)),"replacement at same count rejected");
 Check(!s.ObserveRunning(S(2,1,roster.Skip(2),10,kills:1)),"stale revision");
 Check(!s.ObserveRunning(S(1,10,roster.Skip(2),10,kills:1)),"stale match");
