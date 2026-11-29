@@ -1,0 +1,22 @@
+name: V5 Quick Play contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/HomeDashboardState.cs'
+      - 'unity-integration/v5/Runtime/ModeSelectionState.cs'
+      - 'unity-integration/v5/Runtime/GameplayHudState.cs'
+      - 'unity-integration/v5/Runtime/QuickPlay*.cs'
+      - 'tools/v5/quickplay-tests/**'
+      - '.github/workflows/v5-quickplay-contract.yml'
+permissions:
+  contents: read
+jobs:
+  quickplay-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/quickplay-tests/QuickPlayTests.csproj --configuration Release
