@@ -49,7 +49,8 @@ namespace DragonArena.V5
     public sealed class InfinityLifecycle
     {
         private long match,revision=-1;
-        private long? lastRespawns,lastReplenishments;
+        private long? lastRespawns,lastReplenishments,pausedRespawns,pausedReplenishments;
+        private int? pausedBots,pausedFood;
         private bool dispositionConfirmed,resultTaken;
         public long Match=>match;
         public long Revision=>revision;
@@ -64,7 +65,7 @@ namespace DragonArena.V5
                 Phase==InfinityPhase.Running||Phase==InfinityPhase.Paused||
                 (Phase==InfinityPhase.Finished&&!dispositionConfirmed))return false;
             match=next;revision=-1;Current=null;Result=null;
-            lastRespawns=null;lastReplenishments=null;
+            lastRespawns=null;lastReplenishments=null;ClearPauseBaseline();
             dispositionConfirmed=false;resultTaken=false;Phase=InfinityPhase.Initializing;
             return true;
         }
@@ -81,10 +82,10 @@ namespace DragonArena.V5
                 s.CompletedFoodReplenishments.Value<lastReplenishments.Value)return false;
             // Pause checks apply only to observations with comparable values.
             // An omitted metric never manufactures a count.
-            if(frozen&&((s.LiveBots.HasValue&&Current.LiveBots.HasValue&&s.LiveBots!=Current.LiveBots)||
-                (s.LiveFood.HasValue&&Current.LiveFood.HasValue&&s.LiveFood!=Current.LiveFood)||
-                (s.CompletedBotRespawns.HasValue&&lastRespawns.HasValue&&s.CompletedBotRespawns!=lastRespawns)||
-                (s.CompletedFoodReplenishments.HasValue&&lastReplenishments.HasValue&&s.CompletedFoodReplenishments!=lastReplenishments)))
+            if(frozen&&((s.LiveBots.HasValue&&pausedBots.HasValue&&s.LiveBots!=pausedBots)||
+                (s.LiveFood.HasValue&&pausedFood.HasValue&&s.LiveFood!=pausedFood)||
+                (s.CompletedBotRespawns.HasValue&&pausedRespawns.HasValue&&s.CompletedBotRespawns!=pausedRespawns)||
+                (s.CompletedFoodReplenishments.HasValue&&pausedReplenishments.HasValue&&s.CompletedFoodReplenishments!=pausedReplenishments)))
                 return false;
             return true;
         }
@@ -93,6 +94,18 @@ namespace DragonArena.V5
             Current=s;revision=s.Revision;
             if(s.CompletedBotRespawns.HasValue)lastRespawns=s.CompletedBotRespawns;
             if(s.CompletedFoodReplenishments.HasValue)lastReplenishments=s.CompletedFoodReplenishments;
+        }
+
+        private void ClearPauseBaseline()
+        {
+            pausedBots=null;pausedFood=null;pausedRespawns=null;pausedReplenishments=null;
+        }
+        private void ObservePauseBaseline(InfinitySample s)
+        {
+            if(s.LiveBots.HasValue)pausedBots=s.LiveBots;
+            if(s.LiveFood.HasValue)pausedFood=s.LiveFood;
+            if(s.CompletedBotRespawns.HasValue)pausedRespawns=s.CompletedBotRespawns;
+            if(s.CompletedFoodReplenishments.HasValue)pausedReplenishments=s.CompletedFoodReplenishments;
         }
 
         // Actual owner confirms completed initialization. No guessed population
@@ -115,17 +128,17 @@ namespace DragonArena.V5
         public bool ConfirmPaused(InfinitySample s)
         {
             if(Phase!=InfinityPhase.Running||!Valid(s,false))return false;
-            Accept(s);Phase=InfinityPhase.Paused;return true;
+            Accept(s);ClearPauseBaseline();ObservePauseBaseline(s);Phase=InfinityPhase.Paused;return true;
         }
         public bool ObservePaused(InfinitySample s)
         {
             if(Phase!=InfinityPhase.Paused||!Valid(s,true))return false;
-            Accept(s);return true;
+            Accept(s);ObservePauseBaseline(s);return true;
         }
         public bool ConfirmResumed(InfinitySample s)
         {
             if(Phase!=InfinityPhase.Paused||!Valid(s,true))return false;
-            Accept(s);Phase=InfinityPhase.Running;return true;
+            Accept(s);ClearPauseBaseline();Phase=InfinityPhase.Running;return true;
         }
 
         // There is no timer-expiry transition. Only the existing owner can
