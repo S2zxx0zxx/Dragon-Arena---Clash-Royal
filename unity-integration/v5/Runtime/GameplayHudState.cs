@@ -114,24 +114,24 @@ namespace DragonArena.V5
     public sealed class HudViewState
     {
         private long match,generation;
-        private bool authorityReady;
+        private bool authorityReady,retired;
         public HudSnapshot Current { get; private set; }
         public HudRequest Pending { get; private set; }
         public long Match=>match;
         public bool SwitchMatch(long next)
         {
             if(next<=match)return false;
-            match=next; Current=null;Pending=null;authorityReady=false;return true;
+            match=next; Current=null;Pending=null;authorityReady=false;retired=false;return true;
         }
         public void SetAuthorityReady(bool ready){authorityReady=ready;}
         public bool Refresh(HudSnapshot snapshot)
         {
-            if(snapshot==null||match<=0||snapshot.Match!=match||
+            if(retired||snapshot==null||match<=0||snapshot.Match!=match||
                 (Current!=null&&(snapshot.Revision<=Current.Revision||snapshot.Mode!=Current.Mode||
                 (Current.Phase==HudPhase.Finished&&snapshot.Phase!=HudPhase.Finished))))return false;
             Current=snapshot;return true;
         }
-        public bool AllowsMovement=>authorityReady&&Pending==null&&Current!=null&&
+        public bool AllowsMovement=>authorityReady&&(Pending==null||Pending.Action==HudAction.ActivateBooster)&&Current!=null&&
             Current.Phase==HudPhase.Running&&Current.MovementAllowed;
         public bool AllowsBoost=>AllowsMovement&&Current.BoostAllowed;
         public bool CanRequest(HudAction action,HudBooster? kind=null)
@@ -171,7 +171,7 @@ namespace DragonArena.V5
         public bool CompleteHome(long token,long ownerMatch)
         {
             if(!Matches(token,ownerMatch)||Pending.Action!=HudAction.Home)return false;
-            Pending=null;Current=null;authorityReady=false;return true;
+            Pending=null;Current=null;authorityReady=false;retired=true;return true;
         }
         public bool CompleteRejected(long token,long ownerMatch)
         {
