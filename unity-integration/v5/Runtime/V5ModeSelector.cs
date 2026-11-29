@@ -25,6 +25,7 @@ namespace DragonArena.V5
         [SerializeField] private Text coinsLabel, statusLabel;
         [SerializeField] private Button backButton, shopButton;
         [SerializeField] private ScrollRect scroll;
+        [SerializeField] private V5ModeScrollGuard scrollGuard;
 
         private readonly ModeSelectionState state = new ModeSelectionState();
         private readonly Dictionary<ModeCard,CardBinding> map = new Dictionary<ModeCard,CardBinding>();
@@ -38,7 +39,8 @@ namespace DragonArena.V5
         {
             if(bound || requestOwner==null || cards==null || cards.Length!=ModeSelectionCatalog.Count ||
                 !contentRoot || !backRegion || !titleRegion || !coinsRegion || !scrollbarRegion ||
-                !coinsLabel || !statusLabel || coinsLabel==statusLabel || !backButton || !shopButton)
+                !coinsLabel || !statusLabel || coinsLabel==statusLabel || !backButton || !shopButton ||
+                (scroll && (!scrollGuard || scrollGuard.gameObject!=scroll.gameObject)))
                 return false;
             var regions=new HashSet<RectTransform>{backRegion,titleRegion,coinsRegion,scrollbarRegion};
             if(regions.Count!=4)return false;
@@ -145,8 +147,9 @@ namespace DragonArena.V5
             message="Request not completed."; Render(); return true;
         }
 
-        private bool CanClick() => bound && isActiveAndEnabled && (!scroll || !scroll.isActiveAndEnabled ||
-            scroll.velocity.sqrMagnitude < 1f);
+        private bool CanClick() => bound && isActiveAndEnabled;
+        private bool CanCardClick() => CanClick() && (!scroll || !scroll.isActiveAndEnabled ||
+            (scrollGuard && scrollGuard.AllowsCardTap));
         private void Submit(ModeSelectionRequest request)
         {
             if(request==null)return;
@@ -170,8 +173,8 @@ namespace DragonArena.V5
             foreach(var pair in map)
             {
                 ModeCard mode=pair.Key;
-                Bind(pair.Value.play,()=>{if(CanClick())Submit(state.BeginPlay(mode));});
-                Bind(pair.Value.buy,()=>{if(CanClick())Submit(state.BeginBuy(mode));});
+                Bind(pair.Value.play,()=>{if(CanCardClick())Submit(state.BeginPlay(mode));});
+                Bind(pair.Value.buy,()=>{if(CanCardClick())Submit(state.BeginBuy(mode));});
             }
             attached=true;
         }
