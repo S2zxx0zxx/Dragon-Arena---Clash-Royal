@@ -1,0 +1,20 @@
+name: V5 AI preservation tests
+on:
+  pull_request:
+    paths:
+      - 'tools/v5/verify_ai_movement_preservation.py'
+      - 'tools/v5/test_verify_ai_movement_preservation.py'
+      - 'tools/v5/verify_r4_baseline.py'
+      - '.github/workflows/v5-ai-preservation.yml'
+permissions:
+  contents: read
+jobs:
+  ai-preservation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools/v5 -p test_verify_ai_movement_preservation.py -v
