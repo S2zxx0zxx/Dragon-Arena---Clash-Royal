@@ -42,6 +42,8 @@ Check(s.SwitchProfile(2,"p","scope-a",false)&&s.ObserveLocal(2,a),"authorized ow
 Check(!s.ObserveLocal(2,Copy("foreign",2,profile:"q"))&&!s.ObserveLocal(1,b),"foreign local scope rejected");
 Check(!s.ObserveLocal(2,Copy("same-revision",1)),"local revision monotonic");
 Check(s.BeginUploadMissing()==null&&s.BeginRestoreExisting()==null,"must read first");
+var undispatched=s.BeginRead();
+Check(s.CancelBeforeDispatch(undispatched)&&!s.CancelBeforeDispatch(undispatched)&&s.BeginUploadMissing()==null,"only current undispatched ticket retires");
 var read=s.BeginRead();
 Check(read!=null&&s.Status==CloudStatus.Reading&&s.BeginRead()==null,"single sync operation");
 Check(!s.CompleteRead(read,false,true,"v0",null)&&s.BeginUploadMissing()==null,"network failure not confirmed absence");
