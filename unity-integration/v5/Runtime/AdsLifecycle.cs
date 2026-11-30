@@ -27,7 +27,7 @@ namespace DragonArena.V5
         private long context,surfaceEpoch,consentEpoch,sequence;
         private bool surfaceKnown,configured,online,foreground,entitlementKnown,removeAds,
             consentReady,canRequest,sdkReady,policyApproved,interstitialEligible,appOpenEligible,
-            rewardedReady,privacyBusy,forcedShown;
+            rewardedReady,privacyBusy,forcedShown,consentInvalidated;
         private AdSurface surface;
         private AdStage stage;
         public PrivacyEntry PrivacyOptions {get;private set;}
@@ -58,7 +58,9 @@ namespace DragonArena.V5
         // actual provider/configuration owner verifies own IDs or test mode,
         // applicable audience/consent policy and actual SDK initialization.
         public void SetProvider(bool verifiedConfig,bool initialized,bool approvedPolicy)
-        {configured=verifiedConfig;sdkReady=initialized;policyApproved=approvedPolicy;InvalidateUnshown();}
+        {configured=verifiedConfig;sdkReady=initialized;policyApproved=approvedPolicy;
+            if(!configured){consentReady=false;canRequest=false;if(privacyBusy)consentInvalidated=true;}
+            InvalidateUnshown();}
         public void SetEntitlement(long ownerContext,bool known,bool ownsRemoveAds)
         {if(ownerContext==context){entitlementKnown=known;removeAds=ownsRemoveAds;InvalidateUnshown();}}
         public void SetPlacementEligibility(long ownerContext,long epoch,bool interstitial,bool appOpen,bool verifiedRewardPipeline)
@@ -75,7 +77,7 @@ namespace DragonArena.V5
                 FullscreenReserved||privacyBusy||!online||!foreground||!configured||
                 sequence==long.MaxValue||(privacyOptions&&PrivacyOptions!=PrivacyEntry.Required))return 0;
             Pending=null;consentReady=false;canRequest=false;privacyBusy=true;
-            consentEpoch=++sequence;return consentEpoch;
+            consentInvalidated=false;consentEpoch=++sequence;return consentEpoch;
         }
         // Actual UMP adapter calls only after update and required form flow
         // conclude. Conservative policy: errors disable ads this session.
@@ -84,8 +86,15 @@ namespace DragonArena.V5
             if(!privacyBusy||generation!=consentEpoch||
                 !Enum.IsDefined(typeof(PrivacyEntry),entry))return false;
             privacyBusy=false;PrivacyOptions=entry;
-            consentReady=success&&entry!=PrivacyEntry.Unknown;canRequest=consentReady&&sdkCanRequest;
+            consentReady=success&&configured&&!consentInvalidated&&entry!=PrivacyEntry.Unknown;canRequest=consentReady&&sdkCanRequest;
             return true;
+        }
+        // Timeout/error recovery only after owner confirms no native privacy
+        // form is visible or scheduled. Never guess overlay termination.
+        public bool AbortConsentWithoutOverlay(long generation)
+        {
+            if(!privacyBusy||generation!=consentEpoch)return false;
+            privacyBusy=false;consentReady=false;canRequest=false;return true;
         }
         private bool Allowed(AdFormat format,AdReward reward)
         {
