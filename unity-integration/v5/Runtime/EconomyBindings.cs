@@ -88,7 +88,7 @@ namespace DragonArena.V5
             if(!Committed(result,expected)||final==null||historicalProfile==null||
                 !expected.SameIntent(Match(expected.ProfileId,expected.ExpectedRevision,final)))return null;
             var receipt=result.Receipt;var award=receipt.MatchAward;
-            if(award==null||award.MatchId!=final.DurableMatchId||award.Score!=final.Score||
+            if(award==null||award.MatchId!=final.DurableMatchId||award.Score!=final.Score||award.Mode!=final.Mode||award.Rank!=final.Rank||award.Eliminations!=final.Eliminations||
                 historicalProfile.Context!=final.Context||historicalProfile.BestScore!=receipt.BestAfter||
                 historicalProfile.GamesPlayed!=receipt.GamesAfter||historicalProfile.TotalPlaySeconds!=receipt.SecondsAfter||
                 historicalProfile.Kills!=receipt.KillsAfter||historicalProfile.CollectedFood!=receipt.FoodAfter)return null;
