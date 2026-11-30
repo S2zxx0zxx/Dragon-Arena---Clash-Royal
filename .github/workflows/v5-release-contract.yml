@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'tools/v5/release/**'
+      - 'unity-integration/v5/Editor/**'
       - 'unity-integration/android/**'
       - 'tools/play_compliance/**'
       - '.github/workflows/v5-release-contract.yml'
