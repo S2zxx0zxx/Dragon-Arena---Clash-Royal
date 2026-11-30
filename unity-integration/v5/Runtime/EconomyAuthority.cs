@@ -432,7 +432,7 @@ namespace DragonArena.V5
         // Only after this exact durable receipt, never on a pending callback.
         // Actual owner rechecks provider state before ack/consume, and retains
         // a retryable confirmation outbox. This is not a provider API call.
-        public bool MayConfirm(EconomyResult result)=>result!=null&&
+        public bool MayConfirm(EconomyResult result)=>!AlreadyConsumed&&result!=null&&
             (result.Status==EconomyStatus.Committed||result.Status==EconomyStatus.Duplicate)&&
             result.State!=null&&result.State.ProfileId==ProfileId&&result.Receipt!=null&&
             Matches(result.Receipt.Command)&&result.Receipt.EvidenceKey==ReceiptId&&
