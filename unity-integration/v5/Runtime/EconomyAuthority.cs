@@ -400,4 +400,43 @@ namespace DragonArena.V5
             }
         }
     }
+    // Trusted provider owner verifies actual package, token, product, quantity,
+    // PURCHASED state, refund/revocation and global profile binding before
+    // constructing proof. No client-supplied receipt is trusted by itself.
+    public interface IPaidPurchaseEvidence
+    {
+        bool TryVerifiedPurchase(EconomyCommand command,out PaidPurchaseProof proof);
+    }
+    public sealed class PaidPurchaseProof
+    {
+        public string ProfileId {get;}
+        public string TokenFingerprint {get;}
+        public LogicalPaidOffer Offer {get;}
+        public bool AlreadyConsumed {get;}
+        public bool Consumable=>ObservedPaidCatalog.Consumable(Offer);
+        public string ReceiptId=>"play:"+TokenFingerprint;
+        public PaidPurchaseProof(string profile,string fingerprint,LogicalPaidOffer offer,bool alreadyConsumed)
+        {
+            if(string.IsNullOrWhiteSpace(profile)||fingerprint==null||fingerprint.Length!=64||
+                !Enum.IsDefined(typeof(LogicalPaidOffer),offer))throw new ArgumentException("Invalid verified purchase identity.");
+            foreach(char c in fingerprint)if(!(c>='0'&&c<='9')&&!(c>='a'&&c<='f'))
+                throw new ArgumentException("Expected canonical lowercase token digest.");
+            if(alreadyConsumed&&!ObservedPaidCatalog.Consumable(offer))throw new ArgumentException("Invalid consumption state.");
+            ProfileId=profile;TokenFingerprint=fingerprint;Offer=offer;AlreadyConsumed=alreadyConsumed;
+        }
+        public bool Matches(EconomyCommand c)=>c!=null&&c.Operation==EconomyOperation.FulfillPaid&&
+            c.ProfileId==ProfileId&&c.Id==ReceiptId&&c.PaidOffer==Offer&&
+            c.Skin==null&&!c.Mode.HasValue&&!c.Booster.HasValue&&!c.Quote.HasValue;
+        public EconomyCommand Command(long durableRevision)=>new EconomyCommand(ProfileId,ReceiptId,durableRevision,
+            EconomyOperation.FulfillPaid,paidOffer:Offer);
+        // Only after this exact durable receipt, never on a pending callback.
+        // Actual owner rechecks provider state before ack/consume, and retains
+        // a retryable confirmation outbox. This is not a provider API call.
+        public bool MayConfirm(EconomyResult result)=>result!=null&&
+            (result.Status==EconomyStatus.Committed||result.Status==EconomyStatus.Duplicate)&&
+            result.State!=null&&result.State.ProfileId==ProfileId&&result.Receipt!=null&&
+            Matches(result.Receipt.Command)&&result.Receipt.EvidenceKey==ReceiptId&&
+            result.State.TryReceipt(ReceiptId,out var persisted)&&Matches(persisted.Command)&&persisted.Revision==result.Receipt.Revision&&persisted.EvidenceKey==ReceiptId;
+    }
+
 }
