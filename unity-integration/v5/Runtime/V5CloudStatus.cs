@@ -66,8 +66,8 @@ namespace DragonArena.V5
         {
             switch(s)
             {
-                case CloudStatus.Guest:return "Local save — Play Games unavailable";
-                case CloudStatus.Offline:return "Offline — progress saved locally";
+                case CloudStatus.Guest:return "Play Games unavailable — local mode";
+                case CloudStatus.Offline:return "Offline — cloud backup unavailable";
                 case CloudStatus.NeedsRead:return "Cloud backup pending";
                 case CloudStatus.Reading:return "Checking cloud backup";
                 case CloudStatus.Conflict:return "Choose a save to keep";
