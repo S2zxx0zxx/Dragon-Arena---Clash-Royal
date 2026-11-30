@@ -116,6 +116,12 @@ namespace DragonArena.V5
             return Pending;
         }
         public CloudTicket BeginRead()=>Ready?Begin(CloudAction.Read,null):null;
+        // Only when owner verifies dispatch never began (not a timeout).
+        public bool CancelBeforeDispatch(CloudTicket t)
+        {
+            if(t==null||!ReferenceEquals(t,Pending))return false;
+            InvalidateRemote();return true;
+        }
         private bool Matches(CloudTicket t,CloudAction a)=>t!=null&&ReferenceEquals(Pending,t)&&t.Action==a&&
             t.Context==context&&t.Profile==profile&&t.PlatformScope==scope;
         private bool SameLocal(CloudTicket t)=>local==null?t.ExpectedLocal==null:local.Same(t.ExpectedLocal);
