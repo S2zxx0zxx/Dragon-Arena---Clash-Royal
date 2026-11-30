@@ -17,5 +17,6 @@
 <Compile Include="../../../unity-integration/v5/Runtime/EconomyAuthority.cs" />
 <Compile Include="../../../unity-integration/v5/Runtime/AdsLifecycle.cs" />
 <Compile Include="../../../unity-integration/v5/Runtime/RewardJournal.cs" />
+<Compile Include="../../../unity-integration/v5/Runtime/ObservedPaidCatalog.cs" />
 </ItemGroup>
 </Project>
