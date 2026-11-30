@@ -139,7 +139,8 @@ namespace DragonArena.V5
                 if(recovery||busy)return RewardJournalStatus.RecoveryRequired;
                 if(ads==null||ticket==null||attempt==null||!ads.FullscreenReserved||
                     !ReferenceEquals(ads.Pending,ticket)||ticket.Format!=AdFormat.Rewarded||
-                    ticket.Context!=ownerContext||ticket.Reward!=attempt.Reward)return RewardJournalStatus.Rejected;
+                    ticket.Context!=ownerContext||ticket.Reward!=attempt.Reward||
+                    !ads.TryClaimRewardRegistration(ticket))return RewardJournalStatus.Rejected;
                 busy=true;
                 try
                 {
