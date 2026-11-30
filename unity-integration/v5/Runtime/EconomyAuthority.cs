@@ -188,6 +188,7 @@ namespace DragonArena.V5
     // External event IDs globally bound to profile by actual provider owner.
     public interface IEconomyEvidence
     {
+        bool CanConsumeBooster(EconomyCommand command,EconomyState current);
         bool TryEarned(EconomyCommand command,out string verifiedEventId);
         bool TryWheel(EconomyCommand command,EconomyState current,out int slot,out long unixSeconds);
         bool TryMatch(EconomyCommand command,out MatchAward award);
@@ -307,7 +308,7 @@ namespace DragonArena.V5
                         if(!price.HasValue||c.Quote!=price.Value)return false;
                         debit=price.Value;stock[(int)c.Booster.Value]++;break;
                     case EconomyOperation.ConsumeBooster:
-                        if(hasMode||hasSkin||c.Quote.HasValue||!validBooster||stock[(int)c.Booster.Value]==0)return false;
+                        if(hasMode||hasSkin||c.Quote.HasValue||!validBooster||stock[(int)c.Booster.Value]==0||!verifier.CanConsumeBooster(c,old))return false;
                         stock[(int)c.Booster.Value]--;break;
                     case EconomyOperation.EarnCoins:
                     case EconomyOperation.EarnBooster:
