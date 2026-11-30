@@ -69,16 +69,27 @@ namespace DragonArena.V5
         public string EvidenceKey {get;}
         public MatchAward MatchAward {get;}
         public bool NewBest {get;}
+        public long CoinsAfter {get;}
+        public long XpAfter {get;}
+        public long BestAfter {get;}
+        public long GamesAfter {get;}
+        public long SecondsAfter {get;}
+        public long KillsAfter {get;}
+        public long FoodAfter {get;}
         public EconomyReceipt(EconomyCommand command,long revision,long debit,long grant,long xp,
-            int? slot,WheelPrize? prize,string evidenceKey,MatchAward matchAward,bool newBest)
+            int? slot,WheelPrize? prize,string evidenceKey,MatchAward matchAward,bool newBest,
+            long coinsAfter,long xpAfter,long bestAfter,long gamesAfter,long secondsAfter,long killsAfter,long foodAfter)
         {
             if(command==null||revision<=command.ExpectedRevision||debit<0||grant<0||xp<0||
+                coinsAfter<0||xpAfter<0||bestAfter<0||gamesAfter<0||secondsAfter<0||killsAfter<0||foodAfter<0||
                 slot<0||slot>=WheelCatalog.Slots||
                 (prize.HasValue&&!Enum.IsDefined(typeof(WheelPrize),prize.Value))||
                 (slot.HasValue!=prize.HasValue)||(evidenceKey!=null&&string.IsNullOrWhiteSpace(evidenceKey)))
                 throw new ArgumentException("Invalid persisted receipt.");
             Command=command;Revision=revision;CoinDebit=debit;CoinGrant=grant;XpGrant=xp;
             Slot=slot;Prize=prize;EvidenceKey=evidenceKey;MatchAward=matchAward;NewBest=newBest;
+            CoinsAfter=coinsAfter;XpAfter=xpAfter;BestAfter=bestAfter;GamesAfter=gamesAfter;
+            SecondsAfter=secondsAfter;KillsAfter=killsAfter;FoodAfter=foodAfter;
         }
     }
 
@@ -335,7 +346,7 @@ namespace DragonArena.V5
                         if(hasMode||hasSkin||hasBooster||c.Quote.HasValue||
                             !verifier.TryMatch(c,out award)||award==null)return false;
                         evidence="match:"+award.MatchId;
-                        if(old.HasEvidence(evidence))return false;
+                        if(c.Id!=evidence||old.HasEvidence(evidence))return false;
                         grant=award.Coins;xp=award.Xp;newBest=award.Score>best;
                         best=Math.Max(best,award.Score);games+=award.Games;seconds+=award.Seconds;
                         kills+=award.Kills;food+=award.Food;break;
@@ -344,7 +355,8 @@ namespace DragonArena.V5
                 if(debit>old.Coins)return false;
                 long revision=old.Revision+1;
                 long coins=old.Coins-debit+grant,totalXp=old.Xp+xp;
-                receipt=new EconomyReceipt(c,revision,debit,grant,xp,slot,prize,evidence,award,newBest);
+                receipt=new EconomyReceipt(c,revision,debit,grant,xp,slot,prize,evidence,award,newBest,
+                    coins,totalXp,best,games,seconds,kills,food);
                 var history=new List<EconomyReceipt>(old.CopyReceipts()){receipt};
                 next=new EconomyState(profile,revision,coins,totalXp,best,games,seconds,kills,food,
                     modes,owned,equipped,stock,cooldown,extras,old.RemoveAds,history);
