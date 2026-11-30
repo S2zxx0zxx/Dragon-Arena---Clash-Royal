@@ -30,6 +30,7 @@ namespace DragonArena.V5
             rewardedReady,privacyBusy,forcedShown,consentInvalidated;
         private AdSurface surface;
         private AdStage stage;
+        private bool rewardRegistrationClaimed;
         public PrivacyEntry PrivacyOptions {get;private set;}
         public AdTicket Pending {get;private set;}
         public bool FullscreenReserved=>Pending!=null&&stage==AdStage.Showing;
@@ -137,11 +138,19 @@ namespace DragonArena.V5
         {
             if(!Matches(ticket)||stage!=AdStage.Ready)return false;
             if(!providerCanShow||!Allowed(ticket.Format,ticket.Reward)){Pending=null;return false;}
-            stage=AdStage.Showing;
+            stage=AdStage.Showing;rewardRegistrationClaimed=false;
             if(ticket.Format!=AdFormat.Rewarded)forcedShown=true;
             if(ticket.Format==AdFormat.Interstitial)interstitialEligible=false;
             if(ticket.Format==AdFormat.AppOpen)appOpenEligible=false;
             return true;
+        }
+        // One registration attempt per actual reservation. If durable
+        // registration fails or is ambiguous, retire without native Show.
+        internal bool TryClaimRewardRegistration(AdTicket ticket)
+        {
+            if(!Matches(ticket)||stage!=AdStage.Showing||ticket.Format!=AdFormat.Rewarded||
+                rewardRegistrationClaimed)return false;
+            rewardRegistrationClaimed=true;return true;
         }
         public bool CancelUnshown(AdTicket ticket)
         {if(!Matches(ticket)||stage==AdStage.Showing)return false;Pending=null;return true;}
