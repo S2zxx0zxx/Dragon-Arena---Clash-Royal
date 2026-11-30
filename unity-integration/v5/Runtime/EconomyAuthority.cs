@@ -41,6 +41,9 @@ namespace DragonArena.V5
     public sealed class MatchAward
     {
         public string MatchId {get;}
+        public ModeCard Mode {get;}
+        public int? Rank {get;}
+        public long? Eliminations {get;}
         public long Coins {get;}
         public long Xp {get;}
         public long Score {get;}
@@ -49,12 +52,13 @@ namespace DragonArena.V5
         public long Kills {get;}
         public long Food {get;}
         public bool NoAward {get;}
-        public MatchAward(string matchId,long coins,long xp,long score,long games,long seconds,long kills,long food,bool noAward)
+        public MatchAward(string matchId,long coins,long xp,long score,long games,long seconds,long kills,long food,bool noAward,ModeCard mode,int? rank,long? eliminations)
         {
-            if(string.IsNullOrWhiteSpace(matchId)||coins<0||xp<0||score<0||games<0||
+            if(!ModeSelectionCatalog.Valid(mode)||rank<=0||eliminations<0||
+                (mode==ModeCard.BattleRoyale&&rank>RoyaleRules.Participants)||string.IsNullOrWhiteSpace(matchId)||coins<0||xp<0||score<0||games<0||
                 seconds<0||kills<0||food<0||(noAward&&(coins!=0||xp!=0)))
                 throw new ArgumentException("Invalid original settlement.");
-            MatchId=matchId;Coins=coins;Xp=xp;Score=score;Games=games;Seconds=seconds;Kills=kills;Food=food;NoAward=noAward;
+            MatchId=matchId;Mode=mode;Rank=rank;Eliminations=eliminations;Coins=coins;Xp=xp;Score=score;Games=games;Seconds=seconds;Kills=kills;Food=food;NoAward=noAward;
         }
     }
     public sealed class EconomyReceipt
