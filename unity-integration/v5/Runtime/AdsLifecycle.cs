@@ -27,7 +27,7 @@ namespace DragonArena.V5
         private long context,surfaceEpoch,consentEpoch,sequence;
         private bool surfaceKnown,configured,online,foreground,entitlementKnown,removeAds,
             consentReady,canRequest,sdkReady,policyApproved,interstitialEligible,appOpenEligible,
-            rewardedReady,privacyBusy;
+            rewardedReady,privacyBusy,forcedShown;
         private AdSurface surface;
         private AdStage stage;
         public PrivacyEntry PrivacyOptions {get;private set;}
@@ -51,7 +51,7 @@ namespace DragonArena.V5
             if(ownerContext!=context||context<=0||epoch<=surfaceEpoch||
                 !Enum.IsDefined(typeof(AdSurface),next)||FullscreenReserved||privacyBusy)return false;
             surfaceEpoch=epoch;surface=next;surfaceKnown=true;
-            interstitialEligible=false;appOpenEligible=false;Pending=null;return true;
+            interstitialEligible=false;appOpenEligible=false;forcedShown=false;Pending=null;return true;
         }
         public void SetHost(bool connected,bool focused)
         {online=connected;foreground=focused;InvalidateUnshown();}
@@ -97,9 +97,9 @@ namespace DragonArena.V5
                     return reward==AdReward.ExtraSpin?surface==AdSurface.Wheel:
                         surface==AdSurface.Shop||(surface==AdSurface.Menu&&reward==AdReward.Coins);
                 case AdFormat.Interstitial:
-                    return reward==AdReward.None&&!removeAds&&interstitialEligible&&surface==AdSurface.Transition;
+                    return reward==AdReward.None&&!removeAds&&!forcedShown&&interstitialEligible&&surface==AdSurface.Transition;
                 case AdFormat.AppOpen:
-                    return reward==AdReward.None&&!removeAds&&appOpenEligible&&
+                    return reward==AdReward.None&&!removeAds&&!forcedShown&&appOpenEligible&&
                         (surface==AdSurface.Startup||surface==AdSurface.Menu);
                 default:return false;
             }
@@ -129,6 +129,7 @@ namespace DragonArena.V5
             if(!Matches(ticket)||stage!=AdStage.Ready)return false;
             if(!providerCanShow||!Allowed(ticket.Format,ticket.Reward)){Pending=null;return false;}
             stage=AdStage.Showing;
+            if(ticket.Format!=AdFormat.Rewarded)forcedShown=true;
             if(ticket.Format==AdFormat.Interstitial)interstitialEligible=false;
             if(ticket.Format==AdFormat.AppOpen)appOpenEligible=false;
             return true;
