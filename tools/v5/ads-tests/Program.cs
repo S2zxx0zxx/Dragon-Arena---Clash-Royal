@@ -86,6 +86,15 @@ s.SetPlacementEligibility(2,4,false,false,true);
 s.SetEntitlement(2,false,false);
 Check(Video()==null,"unknown entitlement fail closed");
 s.SetEntitlement(2,true,false);
+var failed=s.BeginConsentRefresh(false);
+Check(failed>0&&!s.MayEnterMatch&&!s.AbortConsentWithoutOverlay(failed+1),"refresh timeout scoped");
+Check(s.AbortConsentWithoutOverlay(failed)&&s.MayEnterMatch&&Video()==null,"verified no-overlay abort allows offline gameplay");
+Check(!s.CompleteConsent(failed,true,true,PrivacyEntry.NotRequired),"late refresh callback ignored");
+var invalidated=s.BeginConsentRefresh(false);
+s.SetProvider(false,false,false);s.SetProvider(true,true,true);
+Check(s.CompleteConsent(invalidated,true,true,PrivacyEntry.NotRequired)&&Video()==null,"configuration loss invalidates pending consent");
+var fresh=s.BeginConsentRefresh(false);
+Check(s.CompleteConsent(fresh,true,true,PrivacyEntry.NotRequired),"fresh consent after configuration change");
 bool replay=true;
 for(int i=0;i<10000;i++){
  var t=Video(AdReward.Coins);
