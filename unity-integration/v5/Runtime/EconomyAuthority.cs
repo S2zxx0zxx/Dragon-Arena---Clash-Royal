@@ -6,7 +6,7 @@ namespace DragonArena.V5
     public enum EconomyOperation
     {
         UnlockMode, BuySkin, EquipSkin, BuyBooster, ConsumeBooster,
-        EarnCoins, EarnBooster, EarnExtraSpin, FreeSpin, ExtraSpin, SettleMatch
+        EarnCoins, EarnBooster, EarnExtraSpin, FreeSpin, ExtraSpin, SettleMatch, FulfillPaid
     }
     public enum EconomyStatus { Committed, Duplicate, Rejected, Conflict, RecoveryRequired }
     public enum SaveOutcome { Committed, Conflict, Unknown }
@@ -23,17 +23,20 @@ namespace DragonArena.V5
         public ModeCard? Mode {get;}
         public HudBooster? Booster {get;}
         public long? Quote {get;}
+        public LogicalPaidOffer? PaidOffer {get;}
         public EconomyCommand(string profile,string id,long expected,EconomyOperation op,
-            string skin=null,ModeCard? mode=null,HudBooster? booster=null,long? quote=null)
+            string skin=null,ModeCard? mode=null,HudBooster? booster=null,long? quote=null,LogicalPaidOffer? paidOffer=null)
         {
             if(string.IsNullOrWhiteSpace(profile)||string.IsNullOrWhiteSpace(id)||expected<0||
-                !Enum.IsDefined(typeof(EconomyOperation),op)||quote<0)
+                !Enum.IsDefined(typeof(EconomyOperation),op)||quote<0||
+                ((op==EconomyOperation.FulfillPaid)!=paidOffer.HasValue)||
+                (paidOffer.HasValue&&!Enum.IsDefined(typeof(LogicalPaidOffer),paidOffer.Value)))
                 throw new ArgumentException("Invalid economy command.");
-            ProfileId=profile;Id=id;ExpectedRevision=expected;Operation=op;
+            ProfileId=profile;Id=id;ExpectedRevision=expected;Operation=op;PaidOffer=paidOffer;
             Skin=skin;Mode=mode;Booster=booster;Quote=quote;
         }
         internal bool SameIntent(EconomyCommand c)=>c!=null&&ProfileId==c.ProfileId&&Id==c.Id&&
-            Operation==c.Operation&&Skin==c.Skin&&Mode==c.Mode&&Booster==c.Booster&&Quote==c.Quote;
+            Operation==c.Operation&&Skin==c.Skin&&Mode==c.Mode&&Booster==c.Booster&&Quote==c.Quote&&PaidOffer==c.PaidOffer;
     }
 
     // Trusted ORIGINAL owner provides finalized reward calculation (including
@@ -256,12 +259,26 @@ namespace DragonArena.V5
                     EconomyState old;
                     try{old=store.Read(profile);}catch(Exception){return Block();}
                     if(!Valid(old))return Block();
+                    // Revalidate provider status on every paid attempt, including replay.
+                    // A refunded or pending order never authorizes confirmation.
+                    PaidPurchaseProof paid=null;
+                    if(c.Operation==EconomyOperation.FulfillPaid)
+                    {
+                        try
+                        {
+                            if(!(verifier is IPaidPurchaseEvidence billing)||
+                                !billing.TryVerifiedPurchase(c,out paid)||paid==null||
+                                !paid.Matches(c))return new EconomyResult(EconomyStatus.Rejected,old);
+                        }
+                        catch(Exception){return Block();}
+                    }
                     if(old.TryReceipt(c.Id,out var prior))
                         return prior.Command.SameIntent(c)?new EconomyResult(EconomyStatus.Duplicate,old,prior):
                             new EconomyResult(EconomyStatus.Rejected);
+                    if(paid!=null&&paid.Consumable&&paid.AlreadyConsumed)return new EconomyResult(EconomyStatus.Rejected,old);
                     if(c.ExpectedRevision!=old.Revision)return new EconomyResult(EconomyStatus.Conflict,old);
                     EconomyState next;EconomyReceipt receipt;
-                    try{if(!TryApply(c,old,out next,out receipt))return new EconomyResult(EconomyStatus.Rejected,old);}
+                    try{if(!TryApply(c,old,paid,out next,out receipt))return new EconomyResult(EconomyStatus.Rejected,old);}
                     catch(OverflowException){return new EconomyResult(EconomyStatus.Rejected,old);}
                     catch(Exception){return Block();}
                     try
@@ -278,12 +295,12 @@ namespace DragonArena.V5
                 finally{executing=false;}
             }
         }
-        private bool TryApply(EconomyCommand c,EconomyState old,out EconomyState next,out EconomyReceipt receipt)
+        private bool TryApply(EconomyCommand c,EconomyState old,PaidPurchaseProof paid,out EconomyState next,out EconomyReceipt receipt)
         {
             next=null;receipt=null;
             var modes=new HashSet<ModeCard>(old.CopyModes());
             var owned=new HashSet<string>(old.CopySkins(),StringComparer.Ordinal);
-            var stock=old.CopyStock();string equipped=old.Equipped;
+            var stock=old.CopyStock();string equipped=old.Equipped;bool removeAds=old.RemoveAds;
             long debit=0,grant=0,xp=0,best=old.BestScore,games=old.Games,seconds=old.Seconds,kills=old.Kills,food=old.Food;
             long cooldown=old.NextFreeSpinUnix,extras=old.ExtraSpins;
             string evidence=null;int? slot=null;WheelPrize? prize=null;MatchAward award=null;bool newBest=false;
@@ -347,6 +364,20 @@ namespace DragonArena.V5
                             default:grant=WheelCatalog.Amount(prize.Value);break;
                         }
                         break;
+                    case EconomyOperation.FulfillPaid:
+                        if(hasSkin||hasMode||hasBooster||c.Quote.HasValue||paid==null||!paid.Matches(c))return false;
+                        evidence=c.Id;
+                        if(old.HasEvidence(evidence))return false;
+                        var offer=c.PaidOffer.Value;
+                        grant=ObservedPaidCatalog.ObservedCoins(offer);
+                        int each=ObservedPaidCatalog.ObservedEachBooster(offer);
+                        for(int i=0;i<stock.Length;i++)stock[i]+=each;
+                        if(ObservedPaidCatalog.IncludesEligibleSkins(offer))
+                            for(int i=0;i<SkinCatalog.Count;i++)owned.Add(skins.At(i).Id);
+                        if(ObservedPaidCatalog.IncludesEligibleModes(offer))
+                        {modes.Add(ModeCard.BossHunt);modes.Add(ModeCard.Ghetto);modes.Add(ModeCard.BattleRoyale);}
+                        if(ObservedPaidCatalog.IncludesRemoveAds(offer))removeAds=true;
+                        break;
                     case EconomyOperation.SettleMatch:
                         if(hasMode||hasSkin||hasBooster||c.Quote.HasValue||
                             !verifier.TryMatch(c,out award)||award==null)return false;
@@ -364,7 +395,7 @@ namespace DragonArena.V5
                     coins,totalXp,best,games,seconds,kills,food);
                 var history=new List<EconomyReceipt>(old.CopyReceipts()){receipt};
                 next=new EconomyState(profile,revision,coins,totalXp,best,games,seconds,kills,food,
-                    modes,owned,equipped,stock,cooldown,extras,old.RemoveAds,history);
+                    modes,owned,equipped,stock,cooldown,extras,removeAds,history);
                 return true;
             }
         }
