@@ -777,7 +777,7 @@
       "id": "V5-R001",
       "task": "V5-00/V5-01",
       "batch": "F01",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "OPEN_BLOCKED_PRIVATE_ARCHIVE_BYTE_ACCESS",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         52,
@@ -1220,7 +1220,7 @@
       "id": "V5-R031",
       "task": "V5-32",
       "batch": "F02",
-      "status": "OPEN_CONFIRMED_EVIDENCE_SCHEMA_GAP",
+      "status": "SCHEMA2_IMPLEMENTED_FIXTURE_CI_PASS_NATIVE_REVIEW_PENDING",
       "source": "tools/v5/qa/verify_qa.py",
       "source_lines": [
         54,
@@ -1243,7 +1243,7 @@
         "V5-R001"
       ],
       "acceptance": "Obtain independent archive SHA/manifest and actual private baseline; otherwise stop native-dependent work.",
-      "status": "NOT_STARTED"
+      "status": "BLOCKED_PRIVATE_ARCHIVE_BYTE_ACCESS_CLIENT_ERROR"
     },
     {
       "id": "F02",
@@ -1253,7 +1253,7 @@
         "V5-R031"
       ],
       "acceptance": "Harden evidence schema and test fixtures independently; verify exact source references, retain review gate.",
-      "status": "NOT_STARTED"
+      "status": "IMPLEMENTATION_AND_FIXTURE_CI_PASS_NATIVE_APPLICATION_PENDING"
     },
     {
       "id": "F03",
@@ -1404,5 +1404,29 @@
     "Actual Unity private source, scenes, original archive and device tests inaccessible.",
     "CI success does not verify source licensing, native integration, durable provider bindings, real production build or final policy.",
     "No signing, merge, upload or publication."
-  ]
+  ],
+  "fix_it_execution": {
+    "date": "2026-12-01",
+    "start_commit": "52f4c3d2f4f253ff2b2e49b10d48562344399d5b",
+    "evidence": "docs/v5/F01_F02_FIX_IT_EXECUTION.md",
+    "f01": {
+      "materialized_archive_reported_bytes": 454113112,
+      "materialized_plan_reported_bytes": 41644,
+      "container": "ClientError before process output",
+      "python": "ClientError before process output",
+      "independent_sha256": null,
+      "manifest_verified": false
+    },
+    "f02": {
+      "implementation_commit": "59df5e99ea4b7dd4b50ac8b8f546e787c4fc492e",
+      "run_id": 46703381704,
+      "job_id": 142842757898,
+      "legacy_tests_passed": 9,
+      "schema2_tests_passed": 23,
+      "coverage_rows_required": 46,
+      "release_gate": "BLOCKED",
+      "native_evidence_verified": false
+    },
+    "native_dependencies": "F03 onward blocked by F01; F02 independent implementation verified in fixture CI only."
+  }
 }
