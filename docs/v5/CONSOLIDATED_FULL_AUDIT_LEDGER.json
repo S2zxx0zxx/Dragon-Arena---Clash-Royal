@@ -14,9 +14,9 @@
     "library_file_id": "file_0000000052d881fa857c51d93eb3bf1e",
     "reported_bytes": 454113112,
     "reported_sha256": "bfda5392c0fd787712f90515954c20aa3995bf0abd387cba6fe8cbdbedb9aad5",
-    "independent_sha256": null,
-    "manifest_verified": false,
-    "blocker": "Previous turn materialized Library file, this turn both container and Python ClientError before reading bytes."
+    "independent_sha256": "bfda5392c0fd787712f90515954c20aa3995bf0abd387cba6fe8cbdbedb9aad5",
+    "manifest_verified": true,
+    "blocker": null
   },
   "workflow_runs": [
     {
@@ -1428,5 +1428,31 @@
       "native_evidence_verified": false
     },
     "native_dependencies": "F03 onward blocked by F01; F02 independent implementation verified in fixture CI only."
+  },
+  "native_build_2026_12_02": {
+    "checkpoint": "docs/v5/EXECUTION_CHECKPOINT_002.md",
+    "unity_version": "6000.6.10f1",
+    "integration_check": "V5_INTEGRATION_AND_VALIDATE_QA_PASS",
+    "qa_apk": {
+      "filename": "Dragon-Arena-v5-QA.apk",
+      "bytes": 40824797,
+      "sha256": "c4b19e04e435660a16edb3d40ae36f80575c9a9cd0aa1be696f1732ed76d9439",
+      "package": "io.dragonarena.unityqa",
+      "version": "5.0.0-qa",
+      "version_code": 17,
+      "min_sdk": 26,
+      "target_sdk": 36,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ]
+    },
+    "emulator_walkthrough_status": "HALTED_PER_OWNER_DIRECTIVE_AFTER_SYSTEMUI_ANR_AND_GFXSTREAM_EGL_BAD_SURFACE",
+    "remaining_blockers": [
+      "Dragon_Arena_V5_R2_Final_Locked_Build_Plan.zip and 10 full-res (1536x702) reference JPGs missing locally",
+      "AdMob / Play Billing / PGS v2 Unity packages and Console credentials absent (fail-closed/guest fallback)",
+      "Speed booster coin price blocked/unknown",
+      "Completed schema-v2 emulator capture matrix (16:9 and 20:9) pending"
+    ]
   }
 }

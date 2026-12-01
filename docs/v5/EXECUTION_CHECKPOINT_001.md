@@ -17,3 +17,8 @@ Use existing PR6 branch; do not change PR4, PR5 or main. Locate original R2 fina
 - SkinItem.prefab: 909a2222412433adb0de51e9a83dbc1386543fe9e33a63168b820f178ba62631
 - BotSpawner.cs: a4a23c09b2224dc23a479d9fcf19ca39b5e18c79544ea815ba4016f9ae13018c
 These seven hashes are anchors, not full project verification. Reconcile all overlay and package manifests, own asset entitlement, toolchain, and snapshot actual source. Then update V5-00 with real evidence and proceed to V5-01, V5-26 and remaining tasks in locked order without per-task approval. No new modes or reference character assets. Keep original durable saves and P13 fixes. No new game code, tests, APK, AAB or merge in checkpoint 001. Do not repeat prior unrelated gameplay testing.
+
+## Windows builder recovery verification (2026-11-28)
+- Recovered isolated V5 private workspace at `C:/DA4/v5-build/UnityProject` from `C:/DA4/build-002/QA/UnityProject` (`Unity 6000.6.10f1 (40e81493c67d)`): verified `1,078` `Assets/` files (`0` diffs vs `build-002`), `1,105` total tracked files (`Assets/`, `Packages/`, `ProjectSettings/`), and R4 QA APK SHA-256 `a81a1544f97b59e75b25f455ee91a6eb875bb3fb5bd09aa52361c8f6964e257f`.
+- Corrected full 64-hex hash observation for `Assets/SnakeWarzIO/Classes/ShopController.cs`: `82bac57bf3aad4240b80e406801f9a830400d3c009bac9c57a4e8409519267ae` (`8,066` bytes).
+- See [EXECUTION_CHECKPOINT_002.md](EXECUTION_CHECKPOINT_002.md) for BUILD-01..BUILD-07 archive verification, private Unity 6 integration, and QA APK deliverable verification (2026-12-02).
