@@ -1,0 +1,18 @@
+name: V5 targeted QA evidence tests
+on:
+  pull_request:
+    paths:
+      - 'tools/v5/qa/**'
+      - '.github/workflows/v5-targeted-qa.yml'
+permissions:
+  contents: read
+jobs:
+  evidence-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools/v5/qa -p 'verify_qa.py' -v
