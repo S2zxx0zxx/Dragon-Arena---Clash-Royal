@@ -1,0 +1,1408 @@
+{
+  "schema": 1,
+  "audit_date": "2026-12-01",
+  "audited_commit": "49dd3a1497de54da7851132c82f013e768f82451",
+  "audit_status": "PARTIAL_PUBLIC_CONTRACT_AUDIT_COMPLETE_NATIVE_BLOCKED",
+  "release_gate": "BLOCKED",
+  "protected": {
+    "main": "b6d130742a87c11840e77510f2744eeaf4672da8",
+    "pr4": "a9e2efe3e7cf1ab852e18b68f553a64021b87497",
+    "pr5": "c318902ed8e30ff9e17a1ad9e5aeedafbb8de445"
+  },
+  "archive": {
+    "filename": "Dragon_Arena_V5_Private_Source_Handoff.zip",
+    "library_file_id": "file_0000000052d881fa857c51d93eb3bf1e",
+    "reported_bytes": 454113112,
+    "reported_sha256": "bfda5392c0fd787712f90515954c20aa3995bf0abd387cba6fe8cbdbedb9aad5",
+    "independent_sha256": null,
+    "manifest_verified": false,
+    "blocker": "Previous turn materialized Library file, this turn both container and Python ClientError before reading bytes."
+  },
+  "workflow_runs": [
+    {
+      "id": 46694580672,
+      "name": "Validate Unity private importer",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580672"
+    },
+    {
+      "id": 46694580302,
+      "name": "V5 skin contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580302"
+    },
+    {
+      "id": 46694580617,
+      "name": "V5 cloud save contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580617"
+    },
+    {
+      "id": 46694580434,
+      "name": "V5 HUD contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580434"
+    },
+    {
+      "id": 46694580591,
+      "name": "V5 mode contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580591"
+    },
+    {
+      "id": 46694580450,
+      "name": "V5 wheel contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580450"
+    },
+    {
+      "id": 46694580253,
+      "name": "V5 Royale contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580253"
+    },
+    {
+      "id": 46694580295,
+      "name": "V5 IAP contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580295"
+    },
+    {
+      "id": 46694580223,
+      "name": "V5 splash curve tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580223"
+    },
+    {
+      "id": 46694580523,
+      "name": "V5 targeted QA evidence tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580523"
+    },
+    {
+      "id": 46694580463,
+      "name": "V5 result contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580463"
+    },
+    {
+      "id": 46694580649,
+      "name": "V5 baseline verifier tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580649"
+    },
+    {
+      "id": 46694580388,
+      "name": "V5 Quick Play contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580388"
+    },
+    {
+      "id": 46694580584,
+      "name": "V5 Infinity contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580584"
+    },
+    {
+      "id": 46694580147,
+      "name": "V5 release verifier tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580147"
+    },
+    {
+      "id": 46694580738,
+      "name": "V5 ads lifecycle tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580738"
+    },
+    {
+      "id": 46694580559,
+      "name": "V5 profile contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580559"
+    },
+    {
+      "id": 46694580913,
+      "name": "Validate Dragon Arena v3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580913"
+    },
+    {
+      "id": 46694580671,
+      "name": "V5 Ghetto contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580671"
+    },
+    {
+      "id": 46694580541,
+      "name": "V5 resource contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580541"
+    },
+    {
+      "id": 46694580312,
+      "name": "V5 Boss Hunt contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580312"
+    },
+    {
+      "id": 46694580496,
+      "name": "V5 settings contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580496"
+    },
+    {
+      "id": 46694580534,
+      "name": "V5 economy transaction tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580534"
+    },
+    {
+      "id": 46694580439,
+      "name": "V5 booster contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580439"
+    },
+    {
+      "id": 46694580336,
+      "name": "V5 AI preservation tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580336"
+    },
+    {
+      "id": 46694580267,
+      "name": "V5 audio contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580267"
+    },
+    {
+      "id": 46694580536,
+      "name": "V5 help contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580536"
+    },
+    {
+      "id": 46694580474,
+      "name": "V5 rewarded video tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580474"
+    },
+    {
+      "id": 46694580626,
+      "name": "V5 motion contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580626"
+    },
+    {
+      "id": 46694580517,
+      "name": "V5 home contract tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580517"
+    },
+    {
+      "id": 46694580424,
+      "name": "V5 loading state tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580424"
+    },
+    {
+      "id": 46694580225,
+      "name": "Build and publish Dragon Arena v3 Android preview",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/actions/runs/46694580225"
+    }
+  ],
+  "changed_paths": [
+    ".github/workflows/v5-ads-contract.yml",
+    ".github/workflows/v5-ai-preservation.yml",
+    ".github/workflows/v5-audio-contract.yml",
+    ".github/workflows/v5-baseline-tools.yml",
+    ".github/workflows/v5-booster-contract.yml",
+    ".github/workflows/v5-boss-contract.yml",
+    ".github/workflows/v5-cloud-contract.yml",
+    ".github/workflows/v5-economy-contract.yml",
+    ".github/workflows/v5-ghetto-contract.yml",
+    ".github/workflows/v5-help-contract.yml",
+    ".github/workflows/v5-home-contract.yml",
+    ".github/workflows/v5-hud-contract.yml",
+    ".github/workflows/v5-iap-contract.yml",
+    ".github/workflows/v5-infinity-contract.yml",
+    ".github/workflows/v5-loading-state.yml",
+    ".github/workflows/v5-mode-contract.yml",
+    ".github/workflows/v5-motion-contract.yml",
+    ".github/workflows/v5-profile-contract.yml",
+    ".github/workflows/v5-quickplay-contract.yml",
+    ".github/workflows/v5-release-contract.yml",
+    ".github/workflows/v5-resource-contract.yml",
+    ".github/workflows/v5-result-contract.yml",
+    ".github/workflows/v5-reward-contract.yml",
+    ".github/workflows/v5-royale-contract.yml",
+    ".github/workflows/v5-settings-contract.yml",
+    ".github/workflows/v5-skin-contract.yml",
+    ".github/workflows/v5-splash-curve.yml",
+    ".github/workflows/v5-targeted-qa.yml",
+    ".github/workflows/v5-wheel-contract.yml",
+    "docs/v5/EXECUTION_CHECKPOINT_001.md",
+    "docs/v5/EXECUTION_LEDGER_R2.md",
+    "docs/v5/MAJOR_UPGRADE_SCOPE_LOCK.md",
+    "docs/v5/REFERENCE_CAPTURE_MANIFEST.csv",
+    "docs/v5/V5_02_SPLASH_INTEGRATION.md",
+    "docs/v5/V5_03_LOADING_INTEGRATION.md",
+    "docs/v5/V5_04_HOME_INTEGRATION.md",
+    "docs/v5/V5_05_PROFILE_INTEGRATION.md",
+    "docs/v5/V5_06_SETTINGS_INTEGRATION.md",
+    "docs/v5/V5_07_HELP_INTEGRATION.md",
+    "docs/v5/V5_08_MODE_SELECTION_INTEGRATION.md",
+    "docs/v5/V5_09_HUD_INTEGRATION.md",
+    "docs/v5/V5_10_QUICK_PLAY_INTEGRATION.md",
+    "docs/v5/V5_11_INFINITY_INTEGRATION.md",
+    "docs/v5/V5_12_ROYALE_INTEGRATION.md",
+    "docs/v5/V5_13_BOSS_HUNT_INTEGRATION.md",
+    "docs/v5/V5_14_GHETTO_INTEGRATION.md",
+    "docs/v5/V5_18_AI_MOVEMENT_PRESERVATION.md",
+    "docs/v5/V5_19_FOOD_PIT_INTEGRATION.md",
+    "docs/v5/V5_20_SKIN_SHOP_INTEGRATION.md",
+    "docs/v5/V5_21_BOOSTER_SHOP_INTEGRATION.md",
+    "docs/v5/V5_22_LUCKY_WHEEL_INTEGRATION.md",
+    "docs/v5/V5_23_RESULT_INTEGRATION.md",
+    "docs/v5/V5_24_MOTION_VFX_INTEGRATION.md",
+    "docs/v5/V5_25_AUDIO_INTEGRATION.md",
+    "docs/v5/V5_26_ECONOMY_INTEGRATION.md",
+    "docs/v5/V5_27_ADS_CONSENT_INTEGRATION.md",
+    "docs/v5/V5_28_REWARD_INTEGRATION.md",
+    "docs/v5/V5_29_IAP_INTEGRATION.md",
+    "docs/v5/V5_30_CLOUD_INTEGRATION.md",
+    "docs/v5/V5_30_CONCURRENT_CHECKPOINT_REVIEW.md",
+    "docs/v5/V5_31_ANDROID_RELEASE_INTEGRATION.md",
+    "docs/v5/V5_32_TARGETED_QA_HANDOFF.md",
+    "tools/v5/ads-tests/AdsTests.csproj",
+    "tools/v5/ads-tests/Program.cs",
+    "tools/v5/audio-tests/AudioTests.csproj",
+    "tools/v5/audio-tests/Program.cs",
+    "tools/v5/audit_reference_layout.py",
+    "tools/v5/booster-tests/BoosterTests.csproj",
+    "tools/v5/booster-tests/Program.cs",
+    "tools/v5/boss-tests/BossTests.csproj",
+    "tools/v5/boss-tests/Program.cs",
+    "tools/v5/cloud-tests/CloudTests.csproj",
+    "tools/v5/cloud-tests/Program.cs",
+    "tools/v5/economy-tests/EconomyTests.csproj",
+    "tools/v5/economy-tests/Program.cs",
+    "tools/v5/ghetto-tests/GhettoTests.csproj",
+    "tools/v5/ghetto-tests/Program.cs",
+    "tools/v5/help-tests/HelpTests.csproj",
+    "tools/v5/help-tests/Program.cs",
+    "tools/v5/home-tests/HomeTests.csproj",
+    "tools/v5/home-tests/Program.cs",
+    "tools/v5/hud-tests/HudTests.csproj",
+    "tools/v5/hud-tests/Program.cs",
+    "tools/v5/iap-tests/IapTests.csproj",
+    "tools/v5/iap-tests/Program.cs",
+    "tools/v5/infinity-tests/InfinityTests.csproj",
+    "tools/v5/infinity-tests/Program.cs",
+    "tools/v5/loading-tests/LoadingTests.csproj",
+    "tools/v5/loading-tests/Program.cs",
+    "tools/v5/modes-tests/ModeTests.csproj",
+    "tools/v5/modes-tests/Program.cs",
+    "tools/v5/motion-tests/MotionTests.csproj",
+    "tools/v5/motion-tests/Program.cs",
+    "tools/v5/profile-tests/ProfileTests.csproj",
+    "tools/v5/profile-tests/Program.cs",
+    "tools/v5/qa/verify_qa.py",
+    "tools/v5/quickplay-tests/Program.cs",
+    "tools/v5/quickplay-tests/QuickPlayTests.csproj",
+    "tools/v5/release/VerifyBundleSigners.java",
+    "tools/v5/release/test_release.py",
+    "tools/v5/release/verify_v5_release.py",
+    "tools/v5/resource-tests/Program.cs",
+    "tools/v5/resource-tests/ResourceTests.csproj",
+    "tools/v5/result-tests/Program.cs",
+    "tools/v5/result-tests/ResultTests.csproj",
+    "tools/v5/reward-tests/Program.cs",
+    "tools/v5/reward-tests/RewardTests.csproj",
+    "tools/v5/royale-tests/Program.cs",
+    "tools/v5/royale-tests/RoyaleTests.csproj",
+    "tools/v5/settings-tests/Program.cs",
+    "tools/v5/settings-tests/SettingsTests.csproj",
+    "tools/v5/skin-tests/Program.cs",
+    "tools/v5/skin-tests/SkinTests.csproj",
+    "tools/v5/splash-tests/Program.cs",
+    "tools/v5/splash-tests/SplashTests.csproj",
+    "tools/v5/test_audit_reference_layout.py",
+    "tools/v5/test_verify_ai_movement_preservation.py",
+    "tools/v5/test_verify_r4_baseline.py",
+    "tools/v5/verify_ai_movement_preservation.py",
+    "tools/v5/verify_r2_inputs.py",
+    "tools/v5/verify_r4_baseline.py",
+    "tools/v5/wheel-tests/Program.cs",
+    "tools/v5/wheel-tests/WheelTests.csproj",
+    "unity-integration/v5/Editor/V5ProductionBuild.cs",
+    "unity-integration/v5/REFERENCE_LAYOUT_R2.json",
+    "unity-integration/v5/Runtime/AdsLifecycle.cs",
+    "unity-integration/v5/Runtime/AudioLifecycleState.cs",
+    "unity-integration/v5/Runtime/BoosterShopState.cs",
+    "unity-integration/v5/Runtime/BossHuntLifecycle.cs",
+    "unity-integration/v5/Runtime/CloudRestoreGuard.cs",
+    "unity-integration/v5/Runtime/CloudSyncState.cs",
+    "unity-integration/v5/Runtime/CoinShopState.cs",
+    "unity-integration/v5/Runtime/EconomyAuthority.cs",
+    "unity-integration/v5/Runtime/EconomyBindings.cs",
+    "unity-integration/v5/Runtime/FoodPitResources.cs",
+    "unity-integration/v5/Runtime/GameplayHudState.cs",
+    "unity-integration/v5/Runtime/GhettoLifecycle.cs",
+    "unity-integration/v5/Runtime/HelpTutorialState.cs",
+    "unity-integration/v5/Runtime/HomeDashboardState.cs",
+    "unity-integration/v5/Runtime/InfinityLifecycle.cs",
+    "unity-integration/v5/Runtime/LoadingProgressState.cs",
+    "unity-integration/v5/Runtime/MatchResultState.cs",
+    "unity-integration/v5/Runtime/ModeSelectionState.cs",
+    "unity-integration/v5/Runtime/ObservedPaidCatalog.cs",
+    "unity-integration/v5/Runtime/ProfileViewState.cs",
+    "unity-integration/v5/Runtime/QuickPlayHudProjection.cs",
+    "unity-integration/v5/Runtime/QuickPlayLifecycle.cs",
+    "unity-integration/v5/Runtime/RewardJournal.cs",
+    "unity-integration/v5/Runtime/RoyaleLifecycle.cs",
+    "unity-integration/v5/Runtime/SettingsViewState.cs",
+    "unity-integration/v5/Runtime/SkinShopState.cs",
+    "unity-integration/v5/Runtime/SplashRevealCurve.cs",
+    "unity-integration/v5/Runtime/V5AudioLifecycle.cs",
+    "unity-integration/v5/Runtime/V5BoosterShop.cs",
+    "unity-integration/v5/Runtime/V5CloudStatus.cs",
+    "unity-integration/v5/Runtime/V5CoinShop.cs",
+    "unity-integration/v5/Runtime/V5GameplayHud.cs",
+    "unity-integration/v5/Runtime/V5HelpTutorial.cs",
+    "unity-integration/v5/Runtime/V5HomeDashboard.cs",
+    "unity-integration/v5/Runtime/V5LoadingView.cs",
+    "unity-integration/v5/Runtime/V5LuckyWheel.cs",
+    "unity-integration/v5/Runtime/V5MatchResult.cs",
+    "unity-integration/v5/Runtime/V5ModeScrollGuard.cs",
+    "unity-integration/v5/Runtime/V5ModeSelector.cs",
+    "unity-integration/v5/Runtime/V5PanelReveal.cs",
+    "unity-integration/v5/Runtime/V5PlayerProfile.cs",
+    "unity-integration/v5/Runtime/V5PooledParticleCleanup.cs",
+    "unity-integration/v5/Runtime/V5SettingsPanel.cs",
+    "unity-integration/v5/Runtime/V5SkinShop.cs",
+    "unity-integration/v5/Runtime/V5SplashReveal.cs",
+    "unity-integration/v5/Runtime/VisualMotionState.cs",
+    "unity-integration/v5/Runtime/WheelViewState.cs"
+  ],
+  "scope": [
+    {
+      "order": 1,
+      "id": "V5-00",
+      "task": "Recover exact private baseline",
+      "acceptance": "Private P13 R4 project, hashes, overlay, own licenses, no protected ref changes",
+      "original_status": "ACCEPTED_OWNER_LOCAL_REPORT",
+      "audit_status": "OWNER_LOCAL_ACCEPTED_INDEPENDENT_VERIFICATION_BLOCKED",
+      "remediation": [
+        "V5-R001"
+      ]
+    },
+    {
+      "order": 2,
+      "id": "V5-01",
+      "task": "Asset and screenshot mapping",
+      "acceptance": "10 captures, five screen families, 55 approximate boxes, own assets only",
+      "original_status": "PARTIAL_REFERENCE_IMPLEMENTED_PRIVATE_BINDINGS_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R001"
+      ]
+    },
+    {
+      "order": 3,
+      "id": "V5-26",
+      "task": "Economy foundation",
+      "acceptance": "Single transaction authority, stable catalog/IDs, grandfather prior access, atomic persistence",
+      "original_status": "PARTIAL_EXECUTABLE_TRANSACTION_AUTHORITY_IMPLEMENTED_PRIVATE_DURABLE_STORE_AND_PROVIDER_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R024"
+      ]
+    },
+    {
+      "order": 4,
+      "id": "V5-02",
+      "task": "Splash",
+      "acceptance": "Own logo, licensed reveal; no borrowed branding",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENT_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R003"
+      ]
+    },
+    {
+      "order": 5,
+      "id": "V5-03",
+      "task": "Loading",
+      "acceptance": "Actual scene readiness, no stall or forced ads",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R004"
+      ]
+    },
+    {
+      "order": 6,
+      "id": "V5-04",
+      "task": "Home layout",
+      "acceptance": "Reference anchors, oversized right Play, all buttons bound",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R005"
+      ]
+    },
+    {
+      "order": 7,
+      "id": "V5-05",
+      "task": "Profile",
+      "acceptance": "Actual nickname/XP/best score, preserve existing data",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R006"
+      ]
+    },
+    {
+      "order": 8,
+      "id": "V5-06",
+      "task": "Settings",
+      "acceptance": "Two food/pit previews, existing interior behavior, audio/privacy",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R007"
+      ]
+    },
+    {
+      "order": 9,
+      "id": "V5-07",
+      "task": "Help",
+      "acceptance": "Five modes only, own snake diagrams",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R008"
+      ]
+    },
+    {
+      "order": 10,
+      "id": "V5-08",
+      "task": "Mode selector",
+      "acceptance": "Five-card layout; 0/0/500/800/1200 fresh-profile unlocks",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_ECONOMY_AND_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R009"
+      ]
+    },
+    {
+      "order": 11,
+      "id": "V5-09",
+      "task": "Gameplay HUD",
+      "acceptance": "Preserve own HUD, pause, no split/drain controls",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R010"
+      ]
+    },
+    {
+      "order": 12,
+      "id": "V5-10",
+      "task": "Quick Play",
+      "acceptance": "Preserve 120s, 25 bots/600 food",
+      "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R011"
+      ]
+    },
+    {
+      "order": 13,
+      "id": "V5-11",
+      "task": "Infinity",
+      "acceptance": "Preserve endless mode behavior",
+      "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R012"
+      ]
+    },
+    {
+      "order": 14,
+      "id": "V5-12",
+      "task": "Battle Royale",
+      "acceptance": "Preserve 80 bots/500 food, distributed spawn",
+      "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R013"
+      ]
+    },
+    {
+      "order": 15,
+      "id": "V5-13",
+      "task": "Boss Hunt",
+      "acceptance": "Preserve 100 starting parts/no food",
+      "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R014"
+      ]
+    },
+    {
+      "order": 16,
+      "id": "V5-14",
+      "task": "Ghetto",
+      "acceptance": "Preserve 300 nonreplenishing food",
+      "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R015"
+      ]
+    },
+    {
+      "order": 17,
+      "id": "V5-18",
+      "task": "AI and movement",
+      "acceptance": "P13 behavior protected, no new combat mechanics",
+      "original_status": "PARTIAL_EXECUTABLE_PRESERVATION_GATE_IMPLEMENTED_PRIVATE_COMPARISON_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R016"
+      ]
+    },
+    {
+      "order": 18,
+      "id": "V5-19",
+      "task": "Food and pits",
+      "acceptance": "6 themes/67 graphics, 8 pits, actual preview/persistence",
+      "original_status": "PARTIAL_ORIGINAL_RESOURCE_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R017"
+      ]
+    },
+    {
+      "order": 19,
+      "id": "V5-20",
+      "task": "Skin selection",
+      "acceptance": "13 own skins, blue/green/purple states, drag suppression",
+      "original_status": "PARTIAL_ORIGINAL_SKIN_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_AND_ECONOMY_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R018"
+      ]
+    },
+    {
+      "order": 20,
+      "id": "V5-21",
+      "task": "Booster shop",
+      "acceptance": "Four counters, alternating coin/ad cards, unknown speed price gate",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_ECONOMY_AND_REWARDED_VIDEO_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R019"
+      ]
+    },
+    {
+      "order": 21,
+      "id": "V5-22",
+      "task": "Wheel",
+      "acceptance": "Existing 16 slots and 3600s cooldown; optional earned video",
+      "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_ECONOMY_AND_REWARDED_VIDEO_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R020"
+      ]
+    },
+    {
+      "order": 22,
+      "id": "V5-23",
+      "task": "Result",
+      "acceptance": "Actual rank/score/XP and exactly-once settlement",
+      "original_status": "PARTIAL_ORIGINAL_RESULT_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_AND_DURABLE_SETTLEMENT_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R021"
+      ]
+    },
+    {
+      "order": 23,
+      "id": "V5-24",
+      "task": "Motion and VFX",
+      "acceptance": "Licensed UI/booster transitions, no deferred effects",
+      "original_status": "PARTIAL_ORIGINAL_VISUAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R022"
+      ]
+    },
+    {
+      "order": 24,
+      "id": "V5-25",
+      "task": "Audio",
+      "acceptance": "Own/licensed loops and cues, mute/pause compatibility",
+      "original_status": "PARTIAL_ORIGINAL_AUDIO_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R023"
+      ]
+    },
+    {
+      "order": 25,
+      "id": "V5-27",
+      "task": "Ads and consent",
+      "acceptance": "Own SDK IDs/test ads, no screenshot banner creative or mid-match ad",
+      "original_status": "PARTIAL_EXECUTABLE_ADS_LIFECYCLE_IMPLEMENTED_PRIVATE_SDK_AND_POLICY_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R025"
+      ]
+    },
+    {
+      "order": 26,
+      "id": "V5-28",
+      "task": "Rewarded videos",
+      "acceptance": "100 coins / 1 corresponding booster on earned event, no duplicate grant",
+      "original_status": "PARTIAL_EXECUTABLE_REWARD_JOURNAL_IMPLEMENTED_PRIVATE_PROVIDER_AND_DURABLE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R026"
+      ]
+    },
+    {
+      "order": 27,
+      "id": "V5-29",
+      "task": "IAP shop",
+      "acceptance": "8 paid offers + free coins, localized prices, verified purchase/restore",
+      "original_status": "PARTIAL_EXECUTABLE_PAID_FULFILLMENT_AND_SHOP_COMPONENTS_IMPLEMENTED_PRIVATE_BILLING_PROVIDER_DURABLE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R027"
+      ]
+    },
+    {
+      "order": 28,
+      "id": "V5-30",
+      "task": "Play Games",
+      "acceptance": "PGS v2 auto auth, offline save, conflict isolation, deletion",
+      "original_status": "PARTIAL_EXECUTABLE_CLOUD_DECISION_AND_RESTORE_GUARDS_IMPLEMENTED_PRIVATE_PGS_AND_DURABLE_BINDING_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R028"
+      ]
+    },
+    {
+      "order": 29,
+      "id": "V5-31",
+      "task": "Release engineering",
+      "acceptance": "Actual signed AAB, target36, ARM64/16KB, manifest and policy gates",
+      "original_status": "PARTIAL_ORIGINAL_RELEASE_BUILD_ENTRYPOINT_AND_VERIFIER_IMPLEMENTED_PRIVATE_NATIVE_BUILD_AND_POLICY_EVIDENCE_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R029"
+      ]
+    },
+    {
+      "order": 30,
+      "id": "V5-32",
+      "task": "Targeted QA",
+      "acceptance": "Five-mode impacted paths and all changed screens, APK hash, release handoff",
+      "original_status": "PARTIAL_QA_EVIDENCE_GATE_IMPLEMENTED_NATIVE_EXECUTION_PENDING",
+      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "remediation": [
+        "V5-R030",
+        "V5-R031"
+      ]
+    },
+    {
+      "id": "V5-15",
+      "task": "Fish.io",
+      "audit_status": "DEFERRED_OWNER",
+      "original_status": "DEFERRED_OWNER",
+      "remediation": []
+    },
+    {
+      "id": "V5-16",
+      "task": "Dragon Mass IO/Agar",
+      "audit_status": "DEFERRED_OWNER",
+      "original_status": "DEFERRED_OWNER",
+      "remediation": []
+    },
+    {
+      "id": "V5-17",
+      "task": "Horn IO/Mosquito",
+      "audit_status": "DEFERRED_OWNER",
+      "original_status": "DEFERRED_OWNER",
+      "remediation": []
+    }
+  ],
+  "remediation": [
+    {
+      "id": "V5-R001",
+      "task": "V5-00/V5-01",
+      "batch": "F01",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        52,
+        55,
+        58,
+        61,
+        64,
+        67,
+        70,
+        73,
+        76,
+        79,
+        82,
+        85,
+        91,
+        94,
+        97,
+        100,
+        103,
+        106,
+        109,
+        112,
+        115,
+        118,
+        121,
+        124,
+        127,
+        130,
+        133,
+        136,
+        139
+      ],
+      "original_excerpt": "V5-R001: inspect original archive, validate SHA/manifest, inventory actual Unity project, match exact object/file IDs and licensed assets; compare live layout and resolve nested-card and mode reflow. V5-R002: execute new CI and repair failures. Next independent work V5-02 splash implementation preparation; V5-26 remains required before dependent economy integration. No runtime scene changes, APK/AAB or merge claimed.",
+      "implementation_evidence": "tools/v5/verify_r4_baseline.py; tools/v5/verify_r2_inputs.py; tools/v5/audit_reference_layout.py",
+      "closure": "Actual ZIP SHA-256, manifest path/size/hash parity, asset/GUID/scene inventory, licenses and safe disposable workspace."
+    },
+    {
+      "id": "V5-R002",
+      "task": "ALL",
+      "batch": "F11",
+      "status": "CHECKPOINT_CI_PASS_FINAL_RECHECK_OPEN",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        52,
+        61,
+        67,
+        70,
+        73,
+        76,
+        79,
+        82,
+        85,
+        88,
+        91,
+        94,
+        97,
+        100,
+        103,
+        106,
+        109,
+        112,
+        115,
+        118,
+        121,
+        124,
+        127
+      ],
+      "original_excerpt": "V5-R002: execute new CI and repair failures. Next independent work V5-02 splash implementation preparation; V5-26 remains required before dependent economy integration. No runtime scene changes, APK/AAB or merge claimed.",
+      "implementation_evidence": ".github/workflows/",
+      "closure": "Reconcile historical and final exact-head CI, keep 32 checkpoint successes, verify any new/changed workflows and actual native results; no silent cancellation or inferred PASS."
+    },
+    {
+      "id": "V5-R003",
+      "task": "V5-02",
+      "batch": "F04",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        55,
+        58
+      ],
+      "original_excerpt": "V5-R003: actual source import and exact Init/InitManager/mute/cue binding, licensed shine/cue clearance, native compile, startup/skip/pause/offline and viewport QA, curve CI result. Next V5-03; V5-26 prerequisite unchanged. No merge before final implementation and release gates.",
+      "implementation_evidence": "SplashRevealCurve.cs; V5SplashReveal.cs",
+      "closure": "Actual Init binding, original licensed cues, compile and cold start/skip/offline."
+    },
+    {
+      "id": "V5-R004",
+      "task": "V5-03",
+      "batch": "F04",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        58
+      ],
+      "original_excerpt": "V5-R004: private source import, exact UI/loader bindings, actual scene readiness/activation, failure/retry and offline lifecycle, compile and native viewport QA; close standalone test portion when verified. Preserve old readiness/activation authority, five-mode rules, R4 and V5-02. Next independent V5-04; V5-26 required before economy wiring. No merge until all final gates pass.",
+      "implementation_evidence": "LoadingProgressState.cs; V5LoadingView.cs",
+      "closure": "Native loader readiness/activation, retry and offline no-stall evidence."
+    },
+    {
+      "id": "V5-R005",
+      "task": "V5-04",
+      "batch": "F04",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        61
+      ],
+      "original_excerpt": "V5-R005: private scene/asset mapping, exact MenuManager/DemoSnake and all button/state bindings, visual layout/safe area and native compilation/device tests. Prior V5-R001/R003/R004 native gates remain; V5-R002 retained with historical result and current-head release checks. V5-26 must precede economic transaction wiring. Next independent V5-05; no early merge.",
+      "implementation_evidence": "HomeDashboardState.cs; V5HomeDashboard.cs",
+      "closure": "Exact 17-region home, all real actions, values, previews and safe areas."
+    },
+    {
+      "id": "V5-R006",
+      "task": "V5-05",
+      "batch": "F04",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        64
+      ],
+      "original_excerpt": "V5-R006: real profile/home and XpManager bindings, existing nickname validation and durable save transaction, profile isolation, rename/relaunch/offline and native QA. Preserve V5-R001–005 and V5-26 dependency. Next independent V5-06. No merge until final gates pass.",
+      "implementation_evidence": "ProfileViewState.cs; V5PlayerProfile.cs",
+      "closure": "Original name validation, XP/profile identity and durable rename on relaunch."
+    },
+    {
+      "id": "V5-R007",
+      "task": "V5-06",
+      "batch": "F04",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        67
+      ],
+      "original_excerpt": "V5-R007: actual catalog/67 graphics/8 pit preservation, original settings controller and Home previews, audio/save authority, verified privacy/support/deletion confirmation and cloud status entry, Unity compile/device QA. Preserve V5-R001–006 and V5-26 dependency; next independent V5-07. No merge until all final implementation and release gates pass.",
+      "implementation_evidence": "SettingsViewState.cs; V5SettingsPanel.cs",
+      "closure": "Actual settings binding, verified catalog, durable audio/selection/privacy routes."
+    },
+    {
+      "id": "V5-R008",
+      "task": "V5-07",
+      "batch": "F04",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        70
+      ],
+      "original_excerpt": "V5-R008: verify real existing completion/back policy and save authority, own art and scene bindings, manual/first-run/upgrade/offline lifecycle and safe-area QA. Preserve V5-R001–007 and V5-26 prerequisite; next V5-08 independent presentation only, unlock mutations require V5-26. No merge or native release claim.",
+      "implementation_evidence": "HelpTutorialState.cs; V5HelpTutorial.cs",
+      "closure": "Original first-run/back policy, own art, five modes only, persisted completion."
+    },
+    {
+      "id": "V5-R009",
+      "task": "V5-08",
+      "batch": "F04",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        73
+      ],
+      "original_excerpt": "V5-R009: actual selector, fixed-header overflow layout, art/scene mapping, GameController dispatch, drag/tap and native QA; V5-26 verified economy and access migration required before purchase activation. UI tokens and snapshots are not actual transaction authority. Preserve all V5-R001–008, existing saves and five modes, no deferred modes. Next independent V5-09 HUD/pause; no merge before final gates.",
+      "implementation_evidence": "ModeSelectionState.cs; V5ModeSelector.cs; V5ModeScrollGuard.cs",
+      "closure": "Native layout, original GameController dispatch, exact lock costs and grandfathering, drag protection."
+    },
+    {
+      "id": "V5-R010",
+      "task": "V5-09",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        76
+      ],
+      "original_excerpt": "V5-R010: actual HUD/controller and input bindings, minimap/leaderboard, pause/resume/home, booster lifecycle, native compile, affected-path QA. Retain V5-R001–009 and V5-26 dependency. Next independent V5-10 Quick Play. No merge or release until all required final gates.",
+      "implementation_evidence": "GameplayHudState.cs; V5GameplayHud.cs",
+      "closure": "Original HUD input, pause, booster lifecycle, leaderboard/minimap and device checks."
+    },
+    {
+      "id": "V5-R011",
+      "task": "V5-10",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        79
+      ],
+      "original_excerpt": "V5-R011: actual Quick Play source binding, initial counts, clock/pause/termination, durable settlement/relaunch/rematch and affected-path device verification. Preserve V5-R001–010, V5-23/26 prerequisites, original saves and other modes. Next independent V5-11 Infinity. No merge before final gates.",
+      "implementation_evidence": "QuickPlayLifecycle.cs; QuickPlayHudProjection.cs",
+      "closure": "Actual 120s/25 bots/600 food, pause, end and idempotent settlement."
+    },
+    {
+      "id": "V5-R012",
+      "task": "V5-11",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        82
+      ],
+      "original_excerpt": "V5-R012: actual Infinity timer/spawn/food/HUD binding, indefinite gameplay/performance, pause/exit/rematch, durable settlement and affected native QA. Preserve V5-R001–011 and V5-23/26 dependencies. Next V5-12 Battle Royale. No merge until final gates pass.",
+      "implementation_evidence": "InfinityLifecycle.cs",
+      "closure": "Actual endless spawning, lifecycle/performance and durable settlement."
+    },
+    {
+      "id": "V5-R013",
+      "task": "V5-12",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        85,
+        88,
+        91
+      ],
+      "original_excerpt": "V5-R013: actual R4 source mapping, 80/500 initialization, no-respawn and rank/terminal rules, HUD, pause/rematch, durable settlement and native affected-path QA. Preserve V5-R001–012 and V5-23/26 prerequisites. Next independent V5-13 Boss Hunt. No merge before final gates.",
+      "implementation_evidence": "RoyaleLifecycle.cs",
+      "closure": "80 bots/500 food, distributed spawn, no respawn, terminal/rank rules and settlement."
+    },
+    {
+      "id": "V5-R014",
+      "task": "V5-13",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        91
+      ],
+      "original_excerpt": "V5-R014: verify actual 100-part definition, food spawn exclusion, growth credit and timer/result, native binding/compile/device evidence. Retain V5-R001–013 and V5-23/26 dependencies. Next independent V5-14 Ghetto. No merge before final gates.",
+      "implementation_evidence": "BossHuntLifecycle.cs",
+      "closure": "Source definition of 100 parts, no ordinary food, growth credit and end."
+    },
+    {
+      "id": "V5-R015",
+      "task": "V5-14",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        94
+      ],
+      "original_excerpt": "V5-R015: actual initial 300 food, all replenishment paths, single claim, timer/result/HUD and durable settlement, native integration and device evidence. Preserve V5-R001–014, V5-23/26 dependencies. V5-15–17 remain DEFERRED_OWNER, no runtime scope additions; next active independent V5-18 AI/movement. No merge before final gates.",
+      "implementation_evidence": "GhettoLifecycle.cs",
+      "closure": "300 unique nonreplenishing food, claim/end/HUD and settlement."
+    },
+    {
+      "id": "V5-R016",
+      "task": "V5-18",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        97
+      ],
+      "original_excerpt": "V5-R016: actual R4/V5 comparison, review legitimate integration changes, source-backed AI/movement/collision/pooling and 25/80-bot long-body native regression evidence. Preserve V5-R001–015, V5-15–17 DEFERRED_OWNER and V5-23/26 dependencies. Next active independent V5-19. No merge before final gates.",
+      "implementation_evidence": "tools/v5/verify_ai_movement_preservation.py",
+      "closure": "Compare actual R4/V5 and original AI, movement/collision/pools; native 25/80-bot regressions."
+    },
+    {
+      "id": "V5-R017",
+      "task": "V5-19",
+      "batch": "F06",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        100
+      ],
+      "original_excerpt": "V5-R017: actual catalog identity/provenance, settings/Home/game rendering and persistence, pool lifecycle/claim/appearance and native QA. Preserve V5-R001–016, V5-15–17 DEFERRED_OWNER, V5-26 dependency before economic mutations. Next independent V5-20 skin selection. No merge before final gates.",
+      "implementation_evidence": "FoodPitResources.cs",
+      "closure": "Actual six themes/67 graphics and eight pits, licensed IDs/previews/pooling/persistence."
+    },
+    {
+      "id": "V5-R018",
+      "task": "V5-20",
+      "batch": "F06",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        103
+      ],
+      "original_excerpt": "V5-R018: actual thirteen-pair catalog and price mapping, scene/scroll guard, preview/grown body consistency, durable purchase/equip and native compile/device QA. Preserve V5-R001–017, V5-15–17 DEFERRED_OWNER, V5-26 prerequisite. Next independent V5-21 booster shop; unknown speed price remains gated. No merge before final gates.",
+      "implementation_evidence": "SkinShopState.cs; V5SkinShop.cs",
+      "closure": "13 original head/body pairs, actual prices/ownership, scroll and durable buy/equip."
+    },
+    {
+      "id": "V5-R019",
+      "task": "V5-21",
+      "batch": "F06",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        106
+      ],
+      "original_excerpt": "V5-R019: real catalog/inventory mapping, native layout and touch, Speed price evidence, V5-26 atomic transactions and V5-27/28 consent/earned callback integration, native QA. Preserve V5-R001–018, V5-15–17 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-22 Lucky Wheel; preserve 16 slots, 3600s cooldown and existing probabilities. No merge before final gates.",
+      "implementation_evidence": "BoosterShopState.cs; V5BoosterShop.cs",
+      "closure": "Approved speed price, original inventory/activation, atomic purchase and earned ad; final closure after F07."
+    },
+    {
+      "id": "V5-R020",
+      "task": "V5-22",
+      "batch": "F06",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        109
+      ],
+      "original_excerpt": "V5-R020: native wheel and pointer mapping, real cooldown/time anomalies, extra-spin policy, animation/result recovery, V5-26/27/28 atomic reward/consent/earned event verification. Preserve V5-R001–019, V5-15–17 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-23 result and reward; no invented reward formula, base settlement before UI/ad. No merge before final gates.",
+      "implementation_evidence": "WheelViewState.cs; V5LuckyWheel.cs",
+      "closure": "Real slots/cooldown/time anomalies, animation and recovery; earned extra spin closure after F07."
+    },
+    {
+      "id": "V5-R021",
+      "task": "V5-23",
+      "batch": "F05",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        112
+      ],
+      "original_excerpt": "V5-R021: native result/XP/rank mapping, actual V5-26 atomic receipt/settlement/recovery, replay/home routes, scene and device verification. Preserve V5-R001–020, V5-15–17 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-24 motion/VFX; own/licensed only, existing animation and pooling. No merge before final gates.",
+      "implementation_evidence": "MatchResultState.cs; V5MatchResult.cs; EconomyBindings.cs",
+      "closure": "Real rank/XP/results and exactly-once durable receipt before route; implement before gameplay settlement checks."
+    },
+    {
+      "id": "V5-R022",
+      "task": "V5-24",
+      "batch": "F06",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        115
+      ],
+      "original_excerpt": "V5-R022: actual asset/provenance mapping, scene bindings, native effect/camera/pool cleanup and changed-path QA. Preserve V5-R001–021, V5-15–17 DEFERRED_OWNER and outstanding prerequisites; V5-26 not yet implemented. Next independent V5-25 Audio. No merge before final gates.",
+      "implementation_evidence": "VisualMotionState.cs; V5PanelReveal.cs; V5PooledParticleCleanup.cs",
+      "closure": "Licensed effects, camera/pool cleanup, no deferred mechanics."
+    },
+    {
+      "id": "V5-R023",
+      "task": "V5-25",
+      "batch": "F06",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        118
+      ],
+      "original_excerpt": "V5-R023: actual audio catalog/rights, original playback/mute/scene policy, real host/ad interruption and native device verification. Preserve V5-R001–022 and V5-15–17 DEFERRED_OWNER. Next V5-26 economy/catalog foundation remains mandatory before enabling purchases/grants/settlement, reconcile all dependent component contracts; no merge before final gates.",
+      "implementation_evidence": "AudioLifecycleState.cs; V5AudioLifecycle.cs",
+      "closure": "Own licensed cues, mute/pause/ad interruption native verification."
+    },
+    {
+      "id": "V5-R024",
+      "task": "V5-26",
+      "batch": "F03",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        121
+      ],
+      "original_excerpt": "V5-R024: concrete existing P07 durable CAS + non-destructive schema/receipt migration, all legacy and cloud writers unified, real evidence/SDK global dedupe and original reward/activation/cooldown mapping, all dependent actual owner bindings, real process-death/disk faults/upgrade and native QA. Preserve V5-R001–023, V5-15–17 DEFERRED_OWNER, all prior purchase/settlement gates stay closed until verified. Next independent V5-27 Ads and consent; no live SDK config presumed and no mid-match ads. No merge before final gates.",
+      "implementation_evidence": "EconomyAuthority.cs; EconomyBindings.cs",
+      "closure": "Concrete existing P07 whole-state CAS, all legacy/cloud writers, migration, global event IDs, process death/disk faults and exact receipts."
+    },
+    {
+      "id": "V5-R025",
+      "task": "V5-27",
+      "batch": "F07",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        124
+      ],
+      "original_excerpt": "V5-R025: real SDK/UMP/config and native UI/audio/host integration, approved privacy/audience/frequency policy, test ad and device evidence. Preserve V5-R001–024, V5-15–17 DEFERRED_OWNER and prior production gates. Next V5-28 rewarded videos with stable earned event identity, correct grants and durable dedupe; no reward on impression or close. No merge before final gates.",
+      "implementation_evidence": "AdsLifecycle.cs",
+      "closure": "Actual owned SDK/UMP/consent configuration, surface/host/audio/frequency and no-fill tests."
+    },
+    {
+      "id": "V5-R026",
+      "task": "V5-28",
+      "batch": "F07",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        127
+      ],
+      "original_excerpt": "V5-R026: actual provider proof, durable journal and original profile/placement mapping, reliable earned recovery, V5-26/27 native bindings and QA. Preserve V5-R001–025, V5-15–17 DEFERRED_OWNER and all production gates. Next V5-29 IAP shop, eight paid offers + free coins with actual verified purchase/restore; no guessed product IDs/prices. No merge before final gates.",
+      "implementation_evidence": "RewardJournal.cs",
+      "closure": "Verified provider earned events, globally durable journal, recovery and negative/duplicate events."
+    },
+    {
+      "id": "V5-R027",
+      "task": "V5-29",
+      "batch": "F07",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        130
+      ],
+      "original_excerpt": "V5-R027 tracks all these native and provider gates, actual localized UI/scroll and license testing. Preserve V5-R001–026, V5-15–17 DEFERRED_OWNER and all production gates. Next independent V5-30 PGS/cloud, separate billing authority and explicit conflict isolation. No merge before final gates.",
+      "implementation_evidence": "CoinShopState.cs; ObservedPaidCatalog.cs; EconomyAuthority.cs; V5CoinShop.cs",
+      "closure": "Approved Play products/localized prices, proof and global tokens, durable confirmation outbox, refund/restore and entitlements."
+    },
+    {
+      "id": "V5-R028",
+      "task": "V5-30",
+      "batch": "F08",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        133
+      ],
+      "original_excerpt": "V5-R028 tracks native PGS/config, real save and profile partition binding, actual manual conflict/retry, billing separation, durable deletion and targeted QA. Preserve V5-R001–027, V5-15–17 DEFERRED_OWNER, all production gates. Next V5-31 release engineering; actual signed AAB/target36/ARM64/16KB/manifest and policy evidence required; no fabricated artifact or merge.",
+      "implementation_evidence": "CloudSyncState.cs; CloudRestoreGuard.cs; V5CloudStatus.cs",
+      "closure": "Actual PGS SDK/Console, offline save, full parser/CAS, conflicts/deletion/partition and billing separation."
+    },
+    {
+      "id": "V5-R029",
+      "task": "V5-31",
+      "batch": "F10",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        136
+      ],
+      "original_excerpt": "V5-R029: private source and all pending native bindings, approved production identity/key/version, actual native build and artifact checks, device/Play splits, 40-control policy review, actual owned screenshots/listing/Console evidence. Preserve V5-R001–028, V5-15–17 DEFERRED_OWNER and all production gates. Next V5-32 targeted changed-path QA and release handoff, then consolidated FULL AUDIT/FIX IT, no unrelated R4 soak or unauthorized merge/upload.",
+      "implementation_evidence": "unity-integration/v5/Editor/V5ProductionBuild.cs; tools/v5/release/verify_v5_release.py",
+      "closure": "Approved production identity/version, native build compatibility, actual manifest/dependencies, ARM64/16KB, 40-control policy, real screenshots/Console; signed artifact remains blocked without separate owner authorization."
+    },
+    {
+      "id": "V5-R030",
+      "task": "V5-32",
+      "batch": "F09",
+      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "source": "docs/v5/EXECUTION_LEDGER_R2.md",
+      "source_lines": [
+        139
+      ],
+      "original_excerpt": "V5-R030: actual source-bound QA APK, all targeted native cases, five screenshot comparisons, interaction evidence and final release handoff. All V5-R001–029 retained; V5-15/16/17 DEFERRED_OWNER. Next consolidated FULL AUDIT and FIX IT, no signing, merge, upload or publication.",
+      "implementation_evidence": "tools/v5/qa/verify_qa.py",
+      "closure": "Actual source-bound QA APK, 34 cases, five screenshot families, real logs/devices and reproducibility."
+    },
+    {
+      "id": "V5-R031",
+      "task": "V5-32",
+      "batch": "F02",
+      "status": "OPEN_CONFIRMED_EVIDENCE_SCHEMA_GAP",
+      "source": "tools/v5/qa/verify_qa.py",
+      "source_lines": [
+        54,
+        62,
+        83,
+        86,
+        103,
+        110
+      ],
+      "implementation_evidence": "PASS schema accepts device string and a hash-checked nonempty log, without structured expected/observed results, OS, build variant, time or required coverage of distinct device/aspect configurations. Screenshot verification uses file suffix rather than decoded media. Fixture tests deliberately reuse synthetic evidence. Existing release_gate BLOCKED prevents certification.",
+      "closure": "Add versioned structured native evidence contract and negative tests: case-specific evidence, observed/expected, device/OS/aspect/ABI, execution date, candidate/manifest binding, media decode/signature validation and explicit coverage matrix; keep human review and release hold. No claim that a false release was permitted."
+    }
+  ],
+  "batches": [
+    {
+      "id": "F01",
+      "title": "Private source recovery and immutable baseline",
+      "depends_on": [],
+      "records": [
+        "V5-R001"
+      ],
+      "acceptance": "Obtain independent archive SHA/manifest and actual private baseline; otherwise stop native-dependent work.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F02",
+      "title": "Evidence integrity and native acceptance instrumentation",
+      "depends_on": [],
+      "records": [
+        "V5-R031"
+      ],
+      "acceptance": "Harden evidence schema and test fixtures independently; verify exact source references, retain review gate.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F03",
+      "title": "Durable economy and migration",
+      "depends_on": [
+        "F01"
+      ],
+      "records": [
+        "V5-R024"
+      ],
+      "acceptance": "One P07 transaction authority for all actual writers and verified crash/recovery before enabling money or access mutations.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F04",
+      "title": "Startup, menus, profile, settings, tutorial and selection",
+      "depends_on": [
+        "F01",
+        "F03"
+      ],
+      "records": [
+        "V5-R003",
+        "V5-R004",
+        "V5-R005",
+        "V5-R006",
+        "V5-R007",
+        "V5-R008",
+        "V5-R009"
+      ],
+      "acceptance": "Actual scene/prefab/owner bindings, compile and device interaction; settings resource closure coordinated with F06, cloud/privacy routes with F08.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F05",
+      "title": "Five-mode simulation, HUD, AI and settlement",
+      "depends_on": [
+        "F01",
+        "F03",
+        "F04"
+      ],
+      "records": [
+        "V5-R021",
+        "V5-R010",
+        "V5-R011",
+        "V5-R012",
+        "V5-R013",
+        "V5-R014",
+        "V5-R015",
+        "V5-R016"
+      ],
+      "acceptance": "Bind settlement first; preserve R4 behavior and prove real impacted five-mode flows.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F06",
+      "title": "Resources, shops, wheel, motion and audio",
+      "depends_on": [
+        "F01",
+        "F03",
+        "F04"
+      ],
+      "records": [
+        "V5-R017",
+        "V5-R018",
+        "V5-R019",
+        "V5-R020",
+        "V5-R022",
+        "V5-R023"
+      ],
+      "acceptance": "Bind original art/catalog and transactions; ad-dependent booster/wheel closure waits for F07.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F07",
+      "title": "Ads, consent, rewarded journal and billing",
+      "depends_on": [
+        "F03",
+        "F04",
+        "F06"
+      ],
+      "records": [
+        "V5-R025",
+        "V5-R026",
+        "V5-R027"
+      ],
+      "acceptance": "F06 presentation/core completion is sufficient to start; complete provider-dependent R019/R020 only after actual approved SDK verification.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F08",
+      "title": "PGS, cloud, account isolation and deletion",
+      "depends_on": [
+        "F03",
+        "F07"
+      ],
+      "records": [
+        "V5-R028"
+      ],
+      "acceptance": "Actual SDK and durable conflict/deletion tests; finish dependent F04 settings routes.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F09",
+      "title": "Native targeted QA and regression",
+      "depends_on": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ],
+      "records": [
+        "V5-R030"
+      ],
+      "acceptance": "Real QA build and 34 targeted cases, candidate-hash evidence, 5 reference families, multiple actual device configurations.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F10",
+      "title": "Release readiness and compliance",
+      "depends_on": [
+        "F09"
+      ],
+      "records": [
+        "V5-R029"
+      ],
+      "acceptance": "Review production identity and 40 policy controls; prepare candidate without signing/upload/publication under current authorization. Any signed evidence remains blocked until separate approval.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "F11",
+      "title": "Final independent acceptance and CI",
+      "depends_on": [
+        "F10"
+      ],
+      "records": [
+        "V5-R002"
+      ],
+      "acceptance": "Reconcile all 31 remediation IDs and final CI, no unresolved mandatory gate; no merge, sign, upload or publish under this command.",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "limits": [
+    "Static source/contract inspection and CI results only; not exhaustive line-by-line review of 172 files.",
+    "Actual Unity private source, scenes, original archive and device tests inaccessible.",
+    "CI success does not verify source licensing, native integration, durable provider bindings, real production build or final policy.",
+    "No signing, merge, upload or publication."
+  ]
+}
