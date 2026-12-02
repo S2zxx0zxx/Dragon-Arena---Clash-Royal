@@ -281,6 +281,9 @@ export class DragonWebGLEngine {
     const gl = this.canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance', depth: true });
     if (!gl) throw new Error('WebGL2 unavailable');
     this.gl = gl;
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const rendererStr = String((dbg && gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || '');
+    this.isSoftware = /swiftshader|llvmpipe|software|basic render/i.test(rendererStr);
 
     this.stdProg = linkProg(gl, VSH_STD, FSH_MAIN);
     this.instProg = linkProg(gl, VSH_INST, FSH_INST);
@@ -379,7 +382,7 @@ export class DragonWebGLEngine {
   }
 
   resize() {
-    const dprCap = this.quality === 'low' ? 0.85 : this.quality === 'medium' ? 1.15 : this.quality === 'high' ? 1.5 : 2.0;
+    const dprCap = this.isSoftware ? 1.0 : this.quality === 'low' ? 0.85 : this.quality === 'medium' ? 1.15 : this.quality === 'high' ? 1.5 : 2.0;
     const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
     const w = Math.max(1, Math.round(this.canvas.clientWidth * dpr));
     const h = Math.max(1, Math.round(this.canvas.clientHeight * dpr));
@@ -543,7 +546,7 @@ export class DragonWebGLEngine {
     if (this.roarTimer > 0) this.roarTimer = Math.max(0, this.roarTimer - dt);
     if (this.shakeTime > 0) this.shakeTime = Math.max(0, this.shakeTime - dt);
 
-    const useBloom = this.quality === 'high' || this.quality === 'ultra';
+    const useBloom = !this.isSoftware && (this.quality === 'high' || this.quality === 'ultra');
     if (useBloom) {
       this.ensureFBO(w, h);
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);

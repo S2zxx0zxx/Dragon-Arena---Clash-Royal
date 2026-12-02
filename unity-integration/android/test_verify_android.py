@@ -111,4 +111,46 @@ class ReleaseOutputTests(unittest.TestCase):
             main()
         self.assertEqual(self.output.read_bytes(), b'previous APK')
 
+
+class QaGenerationIdentityTests(unittest.TestCase):
+    def setUp(self):
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        root = Path(workspace.name)
+        self.apk = root / 'qa.apk'
+        self.apk.write_bytes(b'apk fixture')
+        self.report = root / 'qa-report.json'
+
+    def _run_qa(self, extra_args):
+        argv = [
+            'verify_android_artifact', str(self.apk), '--track', 'qa',
+            '--package', 'io.dragonarena.unityqa',
+            '--aapt', 'aapt', '--apksigner', 'apksigner', '--zipalign', 'zipalign',
+            '--report', str(self.report),
+        ] + extra_args
+        with patch.object(sys, 'argv', argv), patch('builtins.print'):
+            main()
+
+    def test_v4_qa_preserved_and_rejects_v5_code(self):
+        with patch('verify_android_artifact.verify_apk', return_value={'sha256': 'x'}) as mock_v:
+            self._run_qa(['--code', '15', '--version', '4.0.0'])
+        self.assertEqual(mock_v.call_args.kwargs['qa_target_sdk'], 30)
+        self.report.unlink()
+        with self.assertRaisesRegex(SystemExit, 'Wrong QA identity'):
+            self._run_qa(['--code', '17', '--version', '5.0.0-qa', '--qa-target-sdk', '36'])
+
+    def test_v5_qa_requires_explicit_identity_and_target36(self):
+        with patch('verify_android_artifact.verify_apk', return_value={'sha256': 'y'}) as mock_v:
+            self._run_qa(['--qa-generation', 'v5', '--code', '17', '--version', '5.0.0-qa', '--qa-target-sdk', '36'])
+        self.assertEqual(mock_v.call_args.kwargs['qa_target_sdk'], 36)
+        self.assertTrue(mock_v.call_args.kwargs['verify_16kb'])
+        self.report.unlink()
+        for bad in (
+            ['--qa-generation', 'v5', '--code', '15', '--version', '5.0.0-qa', '--qa-target-sdk', '36'],
+            ['--qa-generation', 'v5', '--code', '17', '--version', '4.0.0', '--qa-target-sdk', '36'],
+            ['--qa-generation', 'v5', '--code', '17', '--version', '5.0.0-qa', '--qa-target-sdk', '30'],
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(SystemExit, 'Wrong V5 QA identity'):
+                self._run_qa(bad)
+
 if __name__=='__main__':unittest.main()

@@ -83,6 +83,7 @@ namespace DragonArena.EditorTools
             t.resizeTextForBestFit = true;
             t.resizeTextMinSize = 10;
             t.resizeTextMaxSize = fontSize;
+            t.raycastTarget = false;
             var ol = EnsureComponent<Outline>(go);
             ol.effectColor = new Color(0f, 0f, 0f, 0.85f);
             ol.effectDistance = new Vector2(1.5f, -1.5f);
@@ -290,10 +291,10 @@ namespace DragonArena.EditorTools
                 // Ensure Coins+ button and BestScore button exist on rightData
                 var coinsPlus = CreateStyledButton(rightData, "V5CoinsPlusBtn", "+", LoadSprite("UI/button_green.png"), Color.white, 20);
                 var cprt = coinsPlus.GetComponent<RectTransform>();
-                cprt.anchorMin = new Vector2(0.76f, 0.56f);
-                cprt.anchorMax = new Vector2(0.98f, 0.96f);
-                cprt.offsetMin = Vector2.zero;
-                cprt.offsetMax = Vector2.zero;
+                cprt.anchorMin = new Vector2(0.5f, 0.5f);
+                cprt.anchorMax = new Vector2(0.5f, 0.5f);
+                cprt.anchoredPosition = new Vector2(-132f, 11f);
+                cprt.sizeDelta = new Vector2(52f, 52f);
 
                 var bestGo = rightData.Find("BestScoreBack")?.gameObject ?? rightData.gameObject;
                 var bestBtn = EnsureComponent<Button>(bestGo);
@@ -331,33 +332,80 @@ namespace DragonArena.EditorTools
                 }
             }
 
+            // Normalize legacy SkinsButton children so its icon & label stay inside its HomeRegion bounds
+            var skinsRt = canvas.Find("SkinsButton") as RectTransform;
+            if (skinsRt)
+            {
+                var skinIcon = skinsRt.Find("SkinIcon") as RectTransform;
+                if (skinIcon)
+                {
+                    skinIcon.anchorMin = new Vector2(0.08f, 0.36f);
+                    skinIcon.anchorMax = new Vector2(0.92f, 0.94f);
+                    skinIcon.offsetMin = Vector2.zero; skinIcon.offsetMax = Vector2.zero;
+                    var ski = skinIcon.GetComponent<Image>();
+                    if (ski) { ski.preserveAspect = true; ski.raycastTarget = false; }
+                }
+                var skinLbl = skinsRt.Find("Label") as RectTransform;
+                if (skinLbl)
+                {
+                    skinLbl.anchorMin = new Vector2(0.04f, 0.04f);
+                    skinLbl.anchorMax = new Vector2(0.96f, 0.34f);
+                    skinLbl.offsetMin = Vector2.zero; skinLbl.offsetMax = Vector2.zero;
+                    var slt = skinLbl.GetComponent<Text>();
+                    if (slt)
+                    {
+                        slt.alignment = TextAnchor.MiddleCenter;
+                        slt.resizeTextForBestFit = true;
+                        slt.resizeTextMinSize = 10;
+                        slt.resizeTextMaxSize = 22;
+                        slt.raycastTarget = false;
+                    }
+                }
+            }
+
             // New Home buttons: RemoveAds, Shop, Boosters, FreeCoins
-            var removeAdsBtn = CreateStyledButton(canvas, "V5RemoveAdsButton", "NO ADS", LoadSprite("UI/button_purple.png"), Color.white, 15);
+            var removeAdsBtn = CreateStyledButton(canvas, "V5RemoveAdsButton", "NO ADS", LoadSprite("UI/button_purple.png"), Color.white, 18);
             SetAnchors(removeAdsBtn.GetComponent<RectTransform>(), HomeLayout.Get(HomeRegion.RemoveAds));
 
             var shopBtn = CreateStyledButton(canvas, "V5ShopButton", "SHOP", LoadSprite("UI/button_yellow.png"), Color.white, 18);
             SetAnchors(shopBtn.GetComponent<RectTransform>(), HomeLayout.Get(HomeRegion.Shop));
+            var shopLbl = shopBtn.transform.Find("Label") as RectTransform;
+            if (shopLbl)
+            {
+                shopLbl.anchorMin = new Vector2(0.04f, 0.04f);
+                shopLbl.anchorMax = new Vector2(0.96f, 0.34f);
+                shopLbl.offsetMin = Vector2.zero; shopLbl.offsetMax = Vector2.zero;
+            }
             var shopIcon = EnsureChild(shopBtn.transform, "Icon");
             var shopIconImg = EnsureComponent<Image>(shopIcon);
             shopIconImg.sprite = LoadSprite("Menu/Coin-v1.png");
             shopIconImg.preserveAspect = true;
+            shopIconImg.raycastTarget = false;
             var sirt = shopIcon.GetComponent<RectTransform>();
-            sirt.anchorMin = new Vector2(0.15f, 0.35f);
-            sirt.anchorMax = new Vector2(0.85f, 0.92f);
+            sirt.anchorMin = new Vector2(0.14f, 0.38f);
+            sirt.anchorMax = new Vector2(0.86f, 0.92f);
             sirt.offsetMin = Vector2.zero; sirt.offsetMax = Vector2.zero;
 
-            var boostersBtn = CreateStyledButton(canvas, "V5BoostersButton", "BOOSTERS", LoadSprite("UI/button_blue.png"), Color.white, 16);
+            var boostersBtn = CreateStyledButton(canvas, "V5BoostersButton", "BOOSTERS", LoadSprite("UI/button_blue.png"), Color.white, 18);
             SetAnchors(boostersBtn.GetComponent<RectTransform>(), HomeLayout.Get(HomeRegion.Boosters));
+            var bstLbl = boostersBtn.transform.Find("Label") as RectTransform;
+            if (bstLbl)
+            {
+                bstLbl.anchorMin = new Vector2(0.04f, 0.04f);
+                bstLbl.anchorMax = new Vector2(0.96f, 0.34f);
+                bstLbl.offsetMin = Vector2.zero; bstLbl.offsetMax = Vector2.zero;
+            }
             var bstIcon = EnsureChild(boostersBtn.transform, "Icon");
             var bstIconImg = EnsureComponent<Image>(bstIcon);
             bstIconImg.sprite = LoadSprite("Menu/BoostersMenuIcon.png");
             bstIconImg.preserveAspect = true;
+            bstIconImg.raycastTarget = false;
             var birt = bstIcon.GetComponent<RectTransform>();
-            birt.anchorMin = new Vector2(0.15f, 0.35f);
-            birt.anchorMax = new Vector2(0.85f, 0.92f);
+            birt.anchorMin = new Vector2(0.14f, 0.38f);
+            birt.anchorMax = new Vector2(0.86f, 0.92f);
             birt.offsetMin = Vector2.zero; birt.offsetMax = Vector2.zero;
 
-            var freeCoinsBtn = CreateStyledButton(canvas, "V5FreeCoinsButton", "FREE COINS\n(Ad N/A)", LoadSprite("UI/button_gray.png"), new Color(0.8f, 0.8f, 0.8f, 0.95f), 14);
+            var freeCoinsBtn = CreateStyledButton(canvas, "V5FreeCoinsButton", "FREE COINS\n(Ad N/A)", LoadSprite("UI/button_gray.png"), new Color(0.8f, 0.8f, 0.8f, 0.95f), 18);
             SetAnchors(freeCoinsBtn.GetComponent<RectTransform>(), HomeLayout.Get(HomeRegion.FreeCoins));
             freeCoinsBtn.interactable = false;
 
@@ -433,34 +481,44 @@ namespace DragonArena.EditorTools
                 rt.anchorMin = new Vector2(0.5f, 0.5f);
                 rt.anchorMax = new Vector2(0.5f, 0.5f);
                 rt.anchoredPosition = new Vector2(2000f * i, 0f);
-                rt.sizeDelta = new Vector2(900f, 380f);
+                rt.sizeDelta = new Vector2(1180f, 520f);
 
-                // Reuse existing children if present, otherwise create clean image + description
+                // Normalize image + description anchors across ALL 6 slides (including existing DataHolder-0..3)
                 var existingImg = slideGo.GetComponentInChildren<Image>(true);
                 if (!existingImg)
                 {
                     var imgGo = EnsureChild(slideGo.transform, "Image");
-                    var imgRt = imgGo.GetComponent<RectTransform>();
-                    imgRt.anchorMin = new Vector2(0.1f, 0.35f);
-                    imgRt.anchorMax = new Vector2(0.9f, 0.95f);
-                    imgRt.offsetMin = Vector2.zero; imgRt.offsetMax = Vector2.zero;
                     existingImg = EnsureComponent<Image>(imgGo);
                 }
+                var imgRt = existingImg.GetComponent<RectTransform>();
+                imgRt.anchorMin = new Vector2(0.12f, 0.44f);
+                imgRt.anchorMax = new Vector2(0.88f, 0.96f);
+                imgRt.offsetMin = Vector2.zero; imgRt.offsetMax = Vector2.zero;
                 if (slideSprites[i])
                 {
                     existingImg.sprite = slideSprites[i];
                     existingImg.preserveAspect = true;
+                    existingImg.raycastTarget = false;
                 }
 
                 var existingTxt = slideGo.GetComponentInChildren<Text>(true);
                 if (!existingTxt)
                 {
-                    existingTxt = CreateText(slideGo.transform, "Description", string.Empty, 22, Color.white);
-                    var trt = existingTxt.GetComponent<RectTransform>();
-                    trt.anchorMin = new Vector2(0.05f, 0.02f);
-                    trt.anchorMax = new Vector2(0.95f, 0.32f);
-                    trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+                    existingTxt = CreateText(slideGo.transform, "Description", string.Empty, 24, Color.white);
                 }
+                var trt = existingTxt.GetComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0.04f, 0.02f);
+                trt.anchorMax = new Vector2(0.96f, 0.39f);
+                trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+                existingTxt.alignment = TextAnchor.MiddleCenter;
+                existingTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+                existingTxt.verticalOverflow = VerticalWrapMode.Truncate;
+                existingTxt.resizeTextForBestFit = true;
+                existingTxt.resizeTextMinSize = 12;
+                existingTxt.resizeTextMaxSize = 24;
+                existingTxt.raycastTarget = false;
+                existingTxt.resizeTextMaxSize = 24;
+                existingTxt.raycastTarget = false;
                 existingTxt.text = page.Title.ToUpperInvariant() + ": " + page.Instructions;
             }
         }
@@ -473,27 +531,37 @@ namespace DragonArena.EditorTools
 
             cloudBtn = CreateStyledButton(holder, "V5CloudBackupBtn", "Cloud Backup", LoadSprite("UI/button_blue.png"), Color.white, 16);
             var crt = cloudBtn.GetComponent<RectTransform>();
-            crt.anchorMin = new Vector2(0.05f, 0.04f);
-            crt.anchorMax = new Vector2(0.28f, 0.12f);
+            crt.anchorMin = new Vector2(0.16f, 0.035f);
+            crt.anchorMax = new Vector2(0.37f, 0.115f);
             crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
 
             privacyBtn = CreateStyledButton(holder, "V5PrivacyPolicyBtn", "Privacy Policy", LoadSprite("UI/button_sky.png"), Color.white, 16);
             var prt = privacyBtn.GetComponent<RectTransform>();
-            prt.anchorMin = new Vector2(0.30f, 0.04f);
-            prt.anchorMax = new Vector2(0.53f, 0.12f);
+            prt.anchorMin = new Vector2(0.39f, 0.035f);
+            prt.anchorMax = new Vector2(0.60f, 0.115f);
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
 
             deleteBtn = CreateStyledButton(holder, "V5DeleteProgressBtn", "Delete Progress", LoadSprite("UI/button_red.png"), Color.white, 16);
             var drt = deleteBtn.GetComponent<RectTransform>();
-            drt.anchorMin = new Vector2(0.55f, 0.04f);
-            drt.anchorMax = new Vector2(0.78f, 0.12f);
+            drt.anchorMin = new Vector2(0.62f, 0.035f);
+            drt.anchorMax = new Vector2(0.83f, 0.115f);
             drt.offsetMin = Vector2.zero; drt.offsetMax = Vector2.zero;
 
             statusTxt = CreateText(holder, "V5PrivacyStatus", string.Empty, 14, Color.yellow);
             var srt = statusTxt.GetComponent<RectTransform>();
-            srt.anchorMin = new Vector2(0.05f, 0.125f);
-            srt.anchorMax = new Vector2(0.95f, 0.17f);
+            srt.anchorMin = new Vector2(0.16f, 0.12f);
+            srt.anchorMax = new Vector2(0.83f, 0.165f);
             srt.offsetMin = Vector2.zero; srt.offsetMax = Vector2.zero;
+
+            foreach (var tabName in new[] { "FoodSkinTabButton", "PitSkinTabButton" })
+            {
+                var tabRt = holder.Find(tabName) as RectTransform;
+                if (!tabRt) continue;
+                var ap = tabRt.anchoredPosition;
+                if (ap.x > -120f) tabRt.anchoredPosition = new Vector2(-120f, ap.y);
+                var tabTxt = tabRt.Find("Text") as RectTransform;
+                if (tabTxt) tabTxt.anchoredPosition = new Vector2(-15f, 0f);
+            }
         }
 
         private static V5ModeSelector UpgradeModeSelectionPanel(MenuManager mgr)
@@ -501,9 +569,12 @@ namespace DragonArena.EditorTools
             var panel = mgr.modeSelectionPanel;
             if (!panel) throw new Exception("ModeSelectionPanel missing");
 
-            // Hide legacy horizontal Holder so V5ModeSelector owns the exact R2 5-card 2-row mosaic cleanly
-            var oldHolder = panel.transform.Find("MainHolder/Holder");
-            if (oldHolder) oldHolder.gameObject.SetActive(false);
+            // Hide legacy Holder, Title, Line, and CloseButton so V5ModeSelector owns the exact R2 5-card 2-row mosaic cleanly
+            foreach (var legacyName in new[] { "MainHolder/Holder", "MainHolder/Title", "MainHolder/Line", "MainHolder/CloseButton" })
+            {
+                var legacy = panel.transform.Find(legacyName);
+                if (legacy) legacy.gameObject.SetActive(false);
+            }
 
             var mainHolder = panel.transform.Find("MainHolder") as RectTransform;
             if (!mainHolder) throw new Exception("ModeSelectionPanel/MainHolder missing");

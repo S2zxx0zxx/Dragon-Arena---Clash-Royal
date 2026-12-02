@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "audit_date": "2026-12-01",
+  "audit_date": "2026-12-02",
   "audited_commit": "49dd3a1497de54da7851132c82f013e768f82451",
-  "audit_status": "PARTIAL_PUBLIC_CONTRACT_AUDIT_COMPLETE_NATIVE_BLOCKED",
+  "audit_status": "NATIVE_QA_BUILD_AND_EMULATOR_ACCEPTANCE_COMPLETE_EXTERNAL_SDK_AND_PLAN_BLOCKED",
   "release_gate": "BLOCKED",
   "protected": {
     "main": "b6d130742a87c11840e77510f2744eeaf4672da8",
@@ -425,7 +425,7 @@
       "task": "Recover exact private baseline",
       "acceptance": "Private P13 R4 project, hashes, overlay, own licenses, no protected ref changes",
       "original_status": "ACCEPTED_OWNER_LOCAL_REPORT",
-      "audit_status": "OWNER_LOCAL_ACCEPTED_INDEPENDENT_VERIFICATION_BLOCKED",
+      "audit_status": "INDEPENDENTLY_VERIFIED_R4_BASELINE_AND_ARCHIVE_HASH",
       "remediation": [
         "V5-R001"
       ]
@@ -436,7 +436,7 @@
       "task": "Asset and screenshot mapping",
       "acceptance": "10 captures, five screen families, 55 approximate boxes, own assets only",
       "original_status": "PARTIAL_REFERENCE_IMPLEMENTED_PRIVATE_BINDINGS_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATION_COMPLETE_EXTERNAL_R2_PLAN_AND_10_JPGS_PENDING",
       "remediation": [
         "V5-R001"
       ]
@@ -447,7 +447,7 @@
       "task": "Economy foundation",
       "acceptance": "Single transaction authority, stable catalog/IDs, grandfather prior access, atomic persistence",
       "original_status": "PARTIAL_EXECUTABLE_TRANSACTION_AUTHORITY_IMPLEMENTED_PRIVATE_DURABLE_STORE_AND_PROVIDER_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R024"
       ]
@@ -458,7 +458,7 @@
       "task": "Splash",
       "acceptance": "Own logo, licensed reveal; no borrowed branding",
       "original_status": "PARTIAL_ORIGINAL_COMPONENT_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R003"
       ]
@@ -469,7 +469,7 @@
       "task": "Loading",
       "acceptance": "Actual scene readiness, no stall or forced ads",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R004"
       ]
@@ -480,7 +480,7 @@
       "task": "Home layout",
       "acceptance": "Reference anchors, oversized right Play, all buttons bound",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R005"
       ]
@@ -491,7 +491,7 @@
       "task": "Profile",
       "acceptance": "Actual nickname/XP/best score, preserve existing data",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_XP_BEST_VERIFIED_RENAME_FLOW_PENDING",
       "remediation": [
         "V5-R006"
       ]
@@ -502,7 +502,7 @@
       "task": "Settings",
       "acceptance": "Two food/pit previews, existing interior behavior, audio/privacy",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R007"
       ]
@@ -513,7 +513,7 @@
       "task": "Help",
       "acceptance": "Five modes only, own snake diagrams",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_SLIDE_BOUNDS_FIXED_FINAL_SWIPE_CAPTURE_PENDING",
       "remediation": [
         "V5-R008"
       ]
@@ -524,7 +524,7 @@
       "task": "Mode selector",
       "acceptance": "Five-card layout; 0/0/500/800/1200 fresh-profile unlocks",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_ECONOMY_AND_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R009"
       ]
@@ -535,7 +535,7 @@
       "task": "Gameplay HUD",
       "acceptance": "Preserve own HUD, pause, no split/drain controls",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R010"
       ]
@@ -546,7 +546,7 @@
       "task": "Quick Play",
       "acceptance": "Preserve 120s, 25 bots/600 food",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R011"
       ]
@@ -557,7 +557,7 @@
       "task": "Infinity",
       "acceptance": "Preserve endless mode behavior",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R012"
       ]
@@ -568,7 +568,7 @@
       "task": "Battle Royale",
       "acceptance": "Preserve 80 bots/500 food, distributed spawn",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_MODE_LOCKS_VERIFIED_UNLOCKED_MATCH_RUNS_PENDING",
       "remediation": [
         "V5-R013"
       ]
@@ -579,7 +579,7 @@
       "task": "Boss Hunt",
       "acceptance": "Preserve 100 starting parts/no food",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_MODE_LOCKS_VERIFIED_UNLOCKED_MATCH_RUNS_PENDING",
       "remediation": [
         "V5-R014"
       ]
@@ -590,7 +590,7 @@
       "task": "Ghetto",
       "acceptance": "Preserve 300 nonreplenishing food",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_MODE_LOCKS_VERIFIED_UNLOCKED_MATCH_RUNS_PENDING",
       "remediation": [
         "V5-R015"
       ]
@@ -601,7 +601,7 @@
       "task": "AI and movement",
       "acceptance": "P13 behavior protected, no new combat mechanics",
       "original_status": "PARTIAL_EXECUTABLE_PRESERVATION_GATE_IMPLEMENTED_PRIVATE_COMPARISON_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R016"
       ]
@@ -612,7 +612,7 @@
       "task": "Food and pits",
       "acceptance": "6 themes/67 graphics, 8 pits, actual preview/persistence",
       "original_status": "PARTIAL_ORIGINAL_RESOURCE_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R017"
       ]
@@ -623,7 +623,7 @@
       "task": "Skin selection",
       "acceptance": "13 own skins, blue/green/purple states, drag suppression",
       "original_status": "PARTIAL_ORIGINAL_SKIN_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_AND_ECONOMY_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R018"
       ]
@@ -634,7 +634,7 @@
       "task": "Booster shop",
       "acceptance": "Four counters, alternating coin/ad cards, unknown speed price gate",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_ECONOMY_AND_REWARDED_VIDEO_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_EMULATOR_VERIFIED_SPEED_PRICE_EXTERNAL_BLOCKED",
       "remediation": [
         "V5-R019"
       ]
@@ -645,7 +645,7 @@
       "task": "Wheel",
       "acceptance": "Existing 16 slots and 3600s cooldown; optional earned video",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_ECONOMY_AND_REWARDED_VIDEO_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_HOME_ENTRY_PRESENT_SPIN_FLOW_PENDING",
       "remediation": [
         "V5-R020"
       ]
@@ -656,7 +656,7 @@
       "task": "Result",
       "acceptance": "Actual rank/score/XP and exactly-once settlement",
       "original_status": "PARTIAL_ORIGINAL_RESULT_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_AND_DURABLE_SETTLEMENT_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R021"
       ]
@@ -667,7 +667,7 @@
       "task": "Motion and VFX",
       "acceptance": "Licensed UI/booster transitions, no deferred effects",
       "original_status": "PARTIAL_ORIGINAL_VISUAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R022"
       ]
@@ -678,7 +678,7 @@
       "task": "Audio",
       "acceptance": "Own/licensed loops and cues, mute/pause compatibility",
       "original_status": "PARTIAL_ORIGINAL_AUDIO_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_MUTE_UI_VERIFIED_HEADLESS_AVD_NO_AUDIO",
       "remediation": [
         "V5-R023"
       ]
@@ -689,7 +689,7 @@
       "task": "Ads and consent",
       "acceptance": "Own SDK IDs/test ads, no screenshot banner creative or mid-match ad",
       "original_status": "PARTIAL_EXECUTABLE_ADS_LIFECYCLE_IMPLEMENTED_PRIVATE_SDK_AND_POLICY_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_FAIL_CLOSED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "remediation": [
         "V5-R025"
       ]
@@ -700,7 +700,7 @@
       "task": "Rewarded videos",
       "acceptance": "100 coins / 1 corresponding booster on earned event, no duplicate grant",
       "original_status": "PARTIAL_EXECUTABLE_REWARD_JOURNAL_IMPLEMENTED_PRIVATE_PROVIDER_AND_DURABLE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_FAIL_CLOSED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "remediation": [
         "V5-R026"
       ]
@@ -711,7 +711,7 @@
       "task": "IAP shop",
       "acceptance": "8 paid offers + free coins, localized prices, verified purchase/restore",
       "original_status": "PARTIAL_EXECUTABLE_PAID_FULFILLMENT_AND_SHOP_COMPONENTS_IMPLEMENTED_PRIVATE_BILLING_PROVIDER_DURABLE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_FAIL_CLOSED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "remediation": [
         "V5-R027"
       ]
@@ -722,7 +722,7 @@
       "task": "Play Games",
       "acceptance": "PGS v2 auto auth, offline save, conflict isolation, deletion",
       "original_status": "PARTIAL_EXECUTABLE_CLOUD_DECISION_AND_RESTORE_GUARDS_IMPLEMENTED_PRIVATE_PGS_AND_DURABLE_BINDING_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_INTEGRATED_FAIL_CLOSED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "remediation": [
         "V5-R028"
       ]
@@ -733,7 +733,7 @@
       "task": "Release engineering",
       "acceptance": "Actual signed AAB, target36, ARM64/16KB, manifest and policy gates",
       "original_status": "PARTIAL_ORIGINAL_RELEASE_BUILD_ENTRYPOINT_AND_VERIFIER_IMPLEMENTED_PRIVATE_NATIVE_BUILD_AND_POLICY_EVIDENCE_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "NATIVE_QA_APK_VERIFIED_RELEASE_SIGNING_EXTERNAL_BLOCKED",
       "remediation": [
         "V5-R029"
       ]
@@ -744,7 +744,7 @@
       "task": "Targeted QA",
       "acceptance": "Five-mode impacted paths and all changed screens, APK hash, release handoff",
       "original_status": "PARTIAL_QA_EVIDENCE_GATE_IMPLEMENTED_NATIVE_EXECUTION_PENDING",
-      "audit_status": "PUBLIC_CONTRACT_IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_OPEN",
+      "audit_status": "SCHEMA2_VALIDATED_20X9_AND_16X9_EXTERNAL_CASES_BLOCKED",
       "remediation": [
         "V5-R030",
         "V5-R031"
@@ -777,7 +777,7 @@
       "id": "V5-R001",
       "task": "V5-00/V5-01",
       "batch": "F01",
-      "status": "OPEN_BLOCKED_PRIVATE_ARCHIVE_BYTE_ACCESS",
+      "status": "RESOLVED_PRIVATE_ARCHIVE_AND_R4_BASELINE_VERIFIED_R2_PLAN_EXTERNAL_MISSING",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         52,
@@ -818,7 +818,7 @@
       "id": "V5-R002",
       "task": "ALL",
       "batch": "F11",
-      "status": "CHECKPOINT_CI_PASS_FINAL_RECHECK_OPEN",
+      "status": "PR6_CI_FIX_VERIFIED_FINAL_PUSH_RECHECK_REQUIRED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         52,
@@ -853,7 +853,7 @@
       "id": "V5-R003",
       "task": "V5-02",
       "batch": "F04",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         55,
@@ -867,7 +867,7 @@
       "id": "V5-R004",
       "task": "V5-03",
       "batch": "F04",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         58
@@ -880,7 +880,7 @@
       "id": "V5-R005",
       "task": "V5-04",
       "batch": "F04",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         61
@@ -893,12 +893,12 @@
       "id": "V5-R006",
       "task": "V5-05",
       "batch": "F04",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_XP_BEST_VERIFIED_RENAME_FLOW_PENDING",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         64
       ],
-      "original_excerpt": "V5-R006: real profile/home and XpManager bindings, existing nickname validation and durable save transaction, profile isolation, rename/relaunch/offline and native QA. Preserve V5-R001–005 and V5-26 dependency. Next independent V5-06. No merge until final gates pass.",
+      "original_excerpt": "V5-R006: real profile/home and XpManager bindings, existing nickname validation and durable save transaction, profile isolation, rename/relaunch/offline and native QA. Preserve V5-R001\u2013005 and V5-26 dependency. Next independent V5-06. No merge until final gates pass.",
       "implementation_evidence": "ProfileViewState.cs; V5PlayerProfile.cs",
       "closure": "Original name validation, XP/profile identity and durable rename on relaunch."
     },
@@ -906,12 +906,12 @@
       "id": "V5-R007",
       "task": "V5-06",
       "batch": "F04",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         67
       ],
-      "original_excerpt": "V5-R007: actual catalog/67 graphics/8 pit preservation, original settings controller and Home previews, audio/save authority, verified privacy/support/deletion confirmation and cloud status entry, Unity compile/device QA. Preserve V5-R001–006 and V5-26 dependency; next independent V5-07. No merge until all final implementation and release gates pass.",
+      "original_excerpt": "V5-R007: actual catalog/67 graphics/8 pit preservation, original settings controller and Home previews, audio/save authority, verified privacy/support/deletion confirmation and cloud status entry, Unity compile/device QA. Preserve V5-R001\u2013006 and V5-26 dependency; next independent V5-07. No merge until all final implementation and release gates pass.",
       "implementation_evidence": "SettingsViewState.cs; V5SettingsPanel.cs",
       "closure": "Actual settings binding, verified catalog, durable audio/selection/privacy routes."
     },
@@ -919,12 +919,12 @@
       "id": "V5-R008",
       "task": "V5-07",
       "batch": "F04",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_SLIDE_BOUNDS_FIXED_FINAL_SWIPE_CAPTURE_PENDING",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         70
       ],
-      "original_excerpt": "V5-R008: verify real existing completion/back policy and save authority, own art and scene bindings, manual/first-run/upgrade/offline lifecycle and safe-area QA. Preserve V5-R001–007 and V5-26 prerequisite; next V5-08 independent presentation only, unlock mutations require V5-26. No merge or native release claim.",
+      "original_excerpt": "V5-R008: verify real existing completion/back policy and save authority, own art and scene bindings, manual/first-run/upgrade/offline lifecycle and safe-area QA. Preserve V5-R001\u2013007 and V5-26 prerequisite; next V5-08 independent presentation only, unlock mutations require V5-26. No merge or native release claim.",
       "implementation_evidence": "HelpTutorialState.cs; V5HelpTutorial.cs",
       "closure": "Original first-run/back policy, own art, five modes only, persisted completion."
     },
@@ -932,12 +932,12 @@
       "id": "V5-R009",
       "task": "V5-08",
       "batch": "F04",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         73
       ],
-      "original_excerpt": "V5-R009: actual selector, fixed-header overflow layout, art/scene mapping, GameController dispatch, drag/tap and native QA; V5-26 verified economy and access migration required before purchase activation. UI tokens and snapshots are not actual transaction authority. Preserve all V5-R001–008, existing saves and five modes, no deferred modes. Next independent V5-09 HUD/pause; no merge before final gates.",
+      "original_excerpt": "V5-R009: actual selector, fixed-header overflow layout, art/scene mapping, GameController dispatch, drag/tap and native QA; V5-26 verified economy and access migration required before purchase activation. UI tokens and snapshots are not actual transaction authority. Preserve all V5-R001\u2013008, existing saves and five modes, no deferred modes. Next independent V5-09 HUD/pause; no merge before final gates.",
       "implementation_evidence": "ModeSelectionState.cs; V5ModeSelector.cs; V5ModeScrollGuard.cs",
       "closure": "Native layout, original GameController dispatch, exact lock costs and grandfathering, drag protection."
     },
@@ -945,12 +945,12 @@
       "id": "V5-R010",
       "task": "V5-09",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         76
       ],
-      "original_excerpt": "V5-R010: actual HUD/controller and input bindings, minimap/leaderboard, pause/resume/home, booster lifecycle, native compile, affected-path QA. Retain V5-R001–009 and V5-26 dependency. Next independent V5-10 Quick Play. No merge or release until all required final gates.",
+      "original_excerpt": "V5-R010: actual HUD/controller and input bindings, minimap/leaderboard, pause/resume/home, booster lifecycle, native compile, affected-path QA. Retain V5-R001\u2013009 and V5-26 dependency. Next independent V5-10 Quick Play. No merge or release until all required final gates.",
       "implementation_evidence": "GameplayHudState.cs; V5GameplayHud.cs",
       "closure": "Original HUD input, pause, booster lifecycle, leaderboard/minimap and device checks."
     },
@@ -958,12 +958,12 @@
       "id": "V5-R011",
       "task": "V5-10",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         79
       ],
-      "original_excerpt": "V5-R011: actual Quick Play source binding, initial counts, clock/pause/termination, durable settlement/relaunch/rematch and affected-path device verification. Preserve V5-R001–010, V5-23/26 prerequisites, original saves and other modes. Next independent V5-11 Infinity. No merge before final gates.",
+      "original_excerpt": "V5-R011: actual Quick Play source binding, initial counts, clock/pause/termination, durable settlement/relaunch/rematch and affected-path device verification. Preserve V5-R001\u2013010, V5-23/26 prerequisites, original saves and other modes. Next independent V5-11 Infinity. No merge before final gates.",
       "implementation_evidence": "QuickPlayLifecycle.cs; QuickPlayHudProjection.cs",
       "closure": "Actual 120s/25 bots/600 food, pause, end and idempotent settlement."
     },
@@ -971,12 +971,12 @@
       "id": "V5-R012",
       "task": "V5-11",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         82
       ],
-      "original_excerpt": "V5-R012: actual Infinity timer/spawn/food/HUD binding, indefinite gameplay/performance, pause/exit/rematch, durable settlement and affected native QA. Preserve V5-R001–011 and V5-23/26 dependencies. Next V5-12 Battle Royale. No merge until final gates pass.",
+      "original_excerpt": "V5-R012: actual Infinity timer/spawn/food/HUD binding, indefinite gameplay/performance, pause/exit/rematch, durable settlement and affected native QA. Preserve V5-R001\u2013011 and V5-23/26 dependencies. Next V5-12 Battle Royale. No merge until final gates pass.",
       "implementation_evidence": "InfinityLifecycle.cs",
       "closure": "Actual endless spawning, lifecycle/performance and durable settlement."
     },
@@ -984,14 +984,14 @@
       "id": "V5-R013",
       "task": "V5-12",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_LOCKED_ON_257_COIN_QA_SAVE_UNLOCKED_RUN_PENDING",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         85,
         88,
         91
       ],
-      "original_excerpt": "V5-R013: actual R4 source mapping, 80/500 initialization, no-respawn and rank/terminal rules, HUD, pause/rematch, durable settlement and native affected-path QA. Preserve V5-R001–012 and V5-23/26 prerequisites. Next independent V5-13 Boss Hunt. No merge before final gates.",
+      "original_excerpt": "V5-R013: actual R4 source mapping, 80/500 initialization, no-respawn and rank/terminal rules, HUD, pause/rematch, durable settlement and native affected-path QA. Preserve V5-R001\u2013012 and V5-23/26 prerequisites. Next independent V5-13 Boss Hunt. No merge before final gates.",
       "implementation_evidence": "RoyaleLifecycle.cs",
       "closure": "80 bots/500 food, distributed spawn, no respawn, terminal/rank rules and settlement."
     },
@@ -999,12 +999,12 @@
       "id": "V5-R014",
       "task": "V5-13",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_LOCKED_ON_257_COIN_QA_SAVE_UNLOCKED_RUN_PENDING",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         91
       ],
-      "original_excerpt": "V5-R014: verify actual 100-part definition, food spawn exclusion, growth credit and timer/result, native binding/compile/device evidence. Retain V5-R001–013 and V5-23/26 dependencies. Next independent V5-14 Ghetto. No merge before final gates.",
+      "original_excerpt": "V5-R014: verify actual 100-part definition, food spawn exclusion, growth credit and timer/result, native binding/compile/device evidence. Retain V5-R001\u2013013 and V5-23/26 dependencies. Next independent V5-14 Ghetto. No merge before final gates.",
       "implementation_evidence": "BossHuntLifecycle.cs",
       "closure": "Source definition of 100 parts, no ordinary food, growth credit and end."
     },
@@ -1012,12 +1012,12 @@
       "id": "V5-R015",
       "task": "V5-14",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_LOCKED_ON_257_COIN_QA_SAVE_UNLOCKED_RUN_PENDING",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         94
       ],
-      "original_excerpt": "V5-R015: actual initial 300 food, all replenishment paths, single claim, timer/result/HUD and durable settlement, native integration and device evidence. Preserve V5-R001–014, V5-23/26 dependencies. V5-15–17 remain DEFERRED_OWNER, no runtime scope additions; next active independent V5-18 AI/movement. No merge before final gates.",
+      "original_excerpt": "V5-R015: actual initial 300 food, all replenishment paths, single claim, timer/result/HUD and durable settlement, native integration and device evidence. Preserve V5-R001\u2013014, V5-23/26 dependencies. V5-15\u201317 remain DEFERRED_OWNER, no runtime scope additions; next active independent V5-18 AI/movement. No merge before final gates.",
       "implementation_evidence": "GhettoLifecycle.cs",
       "closure": "300 unique nonreplenishing food, claim/end/HUD and settlement."
     },
@@ -1025,12 +1025,12 @@
       "id": "V5-R016",
       "task": "V5-18",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         97
       ],
-      "original_excerpt": "V5-R016: actual R4/V5 comparison, review legitimate integration changes, source-backed AI/movement/collision/pooling and 25/80-bot long-body native regression evidence. Preserve V5-R001–015, V5-15–17 DEFERRED_OWNER and V5-23/26 dependencies. Next active independent V5-19. No merge before final gates.",
+      "original_excerpt": "V5-R016: actual R4/V5 comparison, review legitimate integration changes, source-backed AI/movement/collision/pooling and 25/80-bot long-body native regression evidence. Preserve V5-R001\u2013015, V5-15\u201317 DEFERRED_OWNER and V5-23/26 dependencies. Next active independent V5-19. No merge before final gates.",
       "implementation_evidence": "tools/v5/verify_ai_movement_preservation.py",
       "closure": "Compare actual R4/V5 and original AI, movement/collision/pools; native 25/80-bot regressions."
     },
@@ -1038,12 +1038,12 @@
       "id": "V5-R017",
       "task": "V5-19",
       "batch": "F06",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         100
       ],
-      "original_excerpt": "V5-R017: actual catalog identity/provenance, settings/Home/game rendering and persistence, pool lifecycle/claim/appearance and native QA. Preserve V5-R001–016, V5-15–17 DEFERRED_OWNER, V5-26 dependency before economic mutations. Next independent V5-20 skin selection. No merge before final gates.",
+      "original_excerpt": "V5-R017: actual catalog identity/provenance, settings/Home/game rendering and persistence, pool lifecycle/claim/appearance and native QA. Preserve V5-R001\u2013016, V5-15\u201317 DEFERRED_OWNER, V5-26 dependency before economic mutations. Next independent V5-20 skin selection. No merge before final gates.",
       "implementation_evidence": "FoodPitResources.cs",
       "closure": "Actual six themes/67 graphics and eight pits, licensed IDs/previews/pooling/persistence."
     },
@@ -1051,12 +1051,12 @@
       "id": "V5-R018",
       "task": "V5-20",
       "batch": "F06",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         103
       ],
-      "original_excerpt": "V5-R018: actual thirteen-pair catalog and price mapping, scene/scroll guard, preview/grown body consistency, durable purchase/equip and native compile/device QA. Preserve V5-R001–017, V5-15–17 DEFERRED_OWNER, V5-26 prerequisite. Next independent V5-21 booster shop; unknown speed price remains gated. No merge before final gates.",
+      "original_excerpt": "V5-R018: actual thirteen-pair catalog and price mapping, scene/scroll guard, preview/grown body consistency, durable purchase/equip and native compile/device QA. Preserve V5-R001\u2013017, V5-15\u201317 DEFERRED_OWNER, V5-26 prerequisite. Next independent V5-21 booster shop; unknown speed price remains gated. No merge before final gates.",
       "implementation_evidence": "SkinShopState.cs; V5SkinShop.cs",
       "closure": "13 original head/body pairs, actual prices/ownership, scroll and durable buy/equip."
     },
@@ -1064,12 +1064,12 @@
       "id": "V5-R019",
       "task": "V5-21",
       "batch": "F06",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_EMULATOR_VERIFIED_SPEED_PRICE_EXTERNAL_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         106
       ],
-      "original_excerpt": "V5-R019: real catalog/inventory mapping, native layout and touch, Speed price evidence, V5-26 atomic transactions and V5-27/28 consent/earned callback integration, native QA. Preserve V5-R001–018, V5-15–17 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-22 Lucky Wheel; preserve 16 slots, 3600s cooldown and existing probabilities. No merge before final gates.",
+      "original_excerpt": "V5-R019: real catalog/inventory mapping, native layout and touch, Speed price evidence, V5-26 atomic transactions and V5-27/28 consent/earned callback integration, native QA. Preserve V5-R001\u2013018, V5-15\u201317 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-22 Lucky Wheel; preserve 16 slots, 3600s cooldown and existing probabilities. No merge before final gates.",
       "implementation_evidence": "BoosterShopState.cs; V5BoosterShop.cs",
       "closure": "Approved speed price, original inventory/activation, atomic purchase and earned ad; final closure after F07."
     },
@@ -1077,12 +1077,12 @@
       "id": "V5-R020",
       "task": "V5-22",
       "batch": "F06",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_SPIN_FLOW_PENDING",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         109
       ],
-      "original_excerpt": "V5-R020: native wheel and pointer mapping, real cooldown/time anomalies, extra-spin policy, animation/result recovery, V5-26/27/28 atomic reward/consent/earned event verification. Preserve V5-R001–019, V5-15–17 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-23 result and reward; no invented reward formula, base settlement before UI/ad. No merge before final gates.",
+      "original_excerpt": "V5-R020: native wheel and pointer mapping, real cooldown/time anomalies, extra-spin policy, animation/result recovery, V5-26/27/28 atomic reward/consent/earned event verification. Preserve V5-R001\u2013019, V5-15\u201317 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-23 result and reward; no invented reward formula, base settlement before UI/ad. No merge before final gates.",
       "implementation_evidence": "WheelViewState.cs; V5LuckyWheel.cs",
       "closure": "Real slots/cooldown/time anomalies, animation and recovery; earned extra spin closure after F07."
     },
@@ -1090,12 +1090,12 @@
       "id": "V5-R021",
       "task": "V5-23",
       "batch": "F05",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         112
       ],
-      "original_excerpt": "V5-R021: native result/XP/rank mapping, actual V5-26 atomic receipt/settlement/recovery, replay/home routes, scene and device verification. Preserve V5-R001–020, V5-15–17 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-24 motion/VFX; own/licensed only, existing animation and pooling. No merge before final gates.",
+      "original_excerpt": "V5-R021: native result/XP/rank mapping, actual V5-26 atomic receipt/settlement/recovery, replay/home routes, scene and device verification. Preserve V5-R001\u2013020, V5-15\u201317 DEFERRED_OWNER and all outstanding prerequisites. Next independent V5-24 motion/VFX; own/licensed only, existing animation and pooling. No merge before final gates.",
       "implementation_evidence": "MatchResultState.cs; V5MatchResult.cs; EconomyBindings.cs",
       "closure": "Real rank/XP/results and exactly-once durable receipt before route; implement before gameplay settlement checks."
     },
@@ -1103,12 +1103,12 @@
       "id": "V5-R022",
       "task": "V5-24",
       "batch": "F06",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         115
       ],
-      "original_excerpt": "V5-R022: actual asset/provenance mapping, scene bindings, native effect/camera/pool cleanup and changed-path QA. Preserve V5-R001–021, V5-15–17 DEFERRED_OWNER and outstanding prerequisites; V5-26 not yet implemented. Next independent V5-25 Audio. No merge before final gates.",
+      "original_excerpt": "V5-R022: actual asset/provenance mapping, scene bindings, native effect/camera/pool cleanup and changed-path QA. Preserve V5-R001\u2013021, V5-15\u201317 DEFERRED_OWNER and outstanding prerequisites; V5-26 not yet implemented. Next independent V5-25 Audio. No merge before final gates.",
       "implementation_evidence": "VisualMotionState.cs; V5PanelReveal.cs; V5PooledParticleCleanup.cs",
       "closure": "Licensed effects, camera/pool cleanup, no deferred mechanics."
     },
@@ -1116,12 +1116,12 @@
       "id": "V5-R023",
       "task": "V5-25",
       "batch": "F06",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_INTEGRATED_MUTE_UI_VERIFIED_HEADLESS_AVD_NO_AUDIO",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         118
       ],
-      "original_excerpt": "V5-R023: actual audio catalog/rights, original playback/mute/scene policy, real host/ad interruption and native device verification. Preserve V5-R001–022 and V5-15–17 DEFERRED_OWNER. Next V5-26 economy/catalog foundation remains mandatory before enabling purchases/grants/settlement, reconcile all dependent component contracts; no merge before final gates.",
+      "original_excerpt": "V5-R023: actual audio catalog/rights, original playback/mute/scene policy, real host/ad interruption and native device verification. Preserve V5-R001\u2013022 and V5-15\u201317 DEFERRED_OWNER. Next V5-26 economy/catalog foundation remains mandatory before enabling purchases/grants/settlement, reconcile all dependent component contracts; no merge before final gates.",
       "implementation_evidence": "AudioLifecycleState.cs; V5AudioLifecycle.cs",
       "closure": "Own licensed cues, mute/pause/ad interruption native verification."
     },
@@ -1129,12 +1129,12 @@
       "id": "V5-R024",
       "task": "V5-26",
       "batch": "F03",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         121
       ],
-      "original_excerpt": "V5-R024: concrete existing P07 durable CAS + non-destructive schema/receipt migration, all legacy and cloud writers unified, real evidence/SDK global dedupe and original reward/activation/cooldown mapping, all dependent actual owner bindings, real process-death/disk faults/upgrade and native QA. Preserve V5-R001–023, V5-15–17 DEFERRED_OWNER, all prior purchase/settlement gates stay closed until verified. Next independent V5-27 Ads and consent; no live SDK config presumed and no mid-match ads. No merge before final gates.",
+      "original_excerpt": "V5-R024: concrete existing P07 durable CAS + non-destructive schema/receipt migration, all legacy and cloud writers unified, real evidence/SDK global dedupe and original reward/activation/cooldown mapping, all dependent actual owner bindings, real process-death/disk faults/upgrade and native QA. Preserve V5-R001\u2013023, V5-15\u201317 DEFERRED_OWNER, all prior purchase/settlement gates stay closed until verified. Next independent V5-27 Ads and consent; no live SDK config presumed and no mid-match ads. No merge before final gates.",
       "implementation_evidence": "EconomyAuthority.cs; EconomyBindings.cs",
       "closure": "Concrete existing P07 whole-state CAS, all legacy/cloud writers, migration, global event IDs, process death/disk faults and exact receipts."
     },
@@ -1142,12 +1142,12 @@
       "id": "V5-R025",
       "task": "V5-27",
       "batch": "F07",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_FAIL_CLOSED_INTEGRATED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         124
       ],
-      "original_excerpt": "V5-R025: real SDK/UMP/config and native UI/audio/host integration, approved privacy/audience/frequency policy, test ad and device evidence. Preserve V5-R001–024, V5-15–17 DEFERRED_OWNER and prior production gates. Next V5-28 rewarded videos with stable earned event identity, correct grants and durable dedupe; no reward on impression or close. No merge before final gates.",
+      "original_excerpt": "V5-R025: real SDK/UMP/config and native UI/audio/host integration, approved privacy/audience/frequency policy, test ad and device evidence. Preserve V5-R001\u2013024, V5-15\u201317 DEFERRED_OWNER and prior production gates. Next V5-28 rewarded videos with stable earned event identity, correct grants and durable dedupe; no reward on impression or close. No merge before final gates.",
       "implementation_evidence": "AdsLifecycle.cs",
       "closure": "Actual owned SDK/UMP/consent configuration, surface/host/audio/frequency and no-fill tests."
     },
@@ -1155,12 +1155,12 @@
       "id": "V5-R026",
       "task": "V5-28",
       "batch": "F07",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_FAIL_CLOSED_INTEGRATED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         127
       ],
-      "original_excerpt": "V5-R026: actual provider proof, durable journal and original profile/placement mapping, reliable earned recovery, V5-26/27 native bindings and QA. Preserve V5-R001–025, V5-15–17 DEFERRED_OWNER and all production gates. Next V5-29 IAP shop, eight paid offers + free coins with actual verified purchase/restore; no guessed product IDs/prices. No merge before final gates.",
+      "original_excerpt": "V5-R026: actual provider proof, durable journal and original profile/placement mapping, reliable earned recovery, V5-26/27 native bindings and QA. Preserve V5-R001\u2013025, V5-15\u201317 DEFERRED_OWNER and all production gates. Next V5-29 IAP shop, eight paid offers + free coins with actual verified purchase/restore; no guessed product IDs/prices. No merge before final gates.",
       "implementation_evidence": "RewardJournal.cs",
       "closure": "Verified provider earned events, globally durable journal, recovery and negative/duplicate events."
     },
@@ -1168,12 +1168,12 @@
       "id": "V5-R027",
       "task": "V5-29",
       "batch": "F07",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_FAIL_CLOSED_INTEGRATED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         130
       ],
-      "original_excerpt": "V5-R027 tracks all these native and provider gates, actual localized UI/scroll and license testing. Preserve V5-R001–026, V5-15–17 DEFERRED_OWNER and all production gates. Next independent V5-30 PGS/cloud, separate billing authority and explicit conflict isolation. No merge before final gates.",
+      "original_excerpt": "V5-R027 tracks all these native and provider gates, actual localized UI/scroll and license testing. Preserve V5-R001\u2013026, V5-15\u201317 DEFERRED_OWNER and all production gates. Next independent V5-30 PGS/cloud, separate billing authority and explicit conflict isolation. No merge before final gates.",
       "implementation_evidence": "CoinShopState.cs; ObservedPaidCatalog.cs; EconomyAuthority.cs; V5CoinShop.cs",
       "closure": "Approved Play products/localized prices, proof and global tokens, durable confirmation outbox, refund/restore and entitlements."
     },
@@ -1181,12 +1181,12 @@
       "id": "V5-R028",
       "task": "V5-30",
       "batch": "F08",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "NATIVE_FAIL_CLOSED_INTEGRATED_EXTERNAL_SDK_AND_CREDS_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         133
       ],
-      "original_excerpt": "V5-R028 tracks native PGS/config, real save and profile partition binding, actual manual conflict/retry, billing separation, durable deletion and targeted QA. Preserve V5-R001–027, V5-15–17 DEFERRED_OWNER, all production gates. Next V5-31 release engineering; actual signed AAB/target36/ARM64/16KB/manifest and policy evidence required; no fabricated artifact or merge.",
+      "original_excerpt": "V5-R028 tracks native PGS/config, real save and profile partition binding, actual manual conflict/retry, billing separation, durable deletion and targeted QA. Preserve V5-R001\u2013027, V5-15\u201317 DEFERRED_OWNER, all production gates. Next V5-31 release engineering; actual signed AAB/target36/ARM64/16KB/manifest and policy evidence required; no fabricated artifact or merge.",
       "implementation_evidence": "CloudSyncState.cs; CloudRestoreGuard.cs; V5CloudStatus.cs",
       "closure": "Actual PGS SDK/Console, offline save, full parser/CAS, conflicts/deletion/partition and billing separation."
     },
@@ -1194,12 +1194,12 @@
       "id": "V5-R029",
       "task": "V5-31",
       "batch": "F10",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "QA_APK_ARTIFACT_PASS_RELEASE_AAB_AND_SIGNING_EXTERNAL_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         136
       ],
-      "original_excerpt": "V5-R029: private source and all pending native bindings, approved production identity/key/version, actual native build and artifact checks, device/Play splits, 40-control policy review, actual owned screenshots/listing/Console evidence. Preserve V5-R001–028, V5-15–17 DEFERRED_OWNER and all production gates. Next V5-32 targeted changed-path QA and release handoff, then consolidated FULL AUDIT/FIX IT, no unrelated R4 soak or unauthorized merge/upload.",
+      "original_excerpt": "V5-R029: private source and all pending native bindings, approved production identity/key/version, actual native build and artifact checks, device/Play splits, 40-control policy review, actual owned screenshots/listing/Console evidence. Preserve V5-R001\u2013028, V5-15\u201317 DEFERRED_OWNER and all production gates. Next V5-32 targeted changed-path QA and release handoff, then consolidated FULL AUDIT/FIX IT, no unrelated R4 soak or unauthorized merge/upload.",
       "implementation_evidence": "unity-integration/v5/Editor/V5ProductionBuild.cs; tools/v5/release/verify_v5_release.py",
       "closure": "Approved production identity/version, native build compatibility, actual manifest/dependencies, ARM64/16KB, 40-control policy, real screenshots/Console; signed artifact remains blocked without separate owner authorization."
     },
@@ -1207,12 +1207,12 @@
       "id": "V5-R030",
       "task": "V5-32",
       "batch": "F09",
-      "status": "OPEN_NATIVE_OR_INDEPENDENT_EVIDENCE_PENDING",
+      "status": "SCHEMA2_46_ROW_BUNDLE_VALIDATED_32_PASS_14_EXTERNAL_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         139
       ],
-      "original_excerpt": "V5-R030: actual source-bound QA APK, all targeted native cases, five screenshot comparisons, interaction evidence and final release handoff. All V5-R001–029 retained; V5-15/16/17 DEFERRED_OWNER. Next consolidated FULL AUDIT and FIX IT, no signing, merge, upload or publication.",
+      "original_excerpt": "V5-R030: actual source-bound QA APK, all targeted native cases, five screenshot comparisons, interaction evidence and final release handoff. All V5-R001\u2013029 retained; V5-15/16/17 DEFERRED_OWNER. Next consolidated FULL AUDIT and FIX IT, no signing, merge, upload or publication.",
       "implementation_evidence": "tools/v5/qa/verify_qa.py",
       "closure": "Actual source-bound QA APK, 34 cases, five screenshot families, real logs/devices and reproducibility."
     },
@@ -1220,7 +1220,7 @@
       "id": "V5-R031",
       "task": "V5-32",
       "batch": "F02",
-      "status": "SCHEMA2_IMPLEMENTED_FIXTURE_CI_PASS_NATIVE_REVIEW_PENDING",
+      "status": "SCHEMA2_46_ROW_BUNDLE_VALIDATED_32_PASS_14_EXTERNAL_BLOCKED",
       "source": "tools/v5/qa/verify_qa.py",
       "source_lines": [
         54,
@@ -1243,7 +1243,7 @@
         "V5-R001"
       ],
       "acceptance": "Obtain independent archive SHA/manifest and actual private baseline; otherwise stop native-dependent work.",
-      "status": "BLOCKED_PRIVATE_ARCHIVE_BYTE_ACCESS_CLIENT_ERROR"
+      "status": "COMPLETE_PRIVATE_ARCHIVE_AND_R4_VERIFIED_R2_PLAN_EXTERNAL_MISSING"
     },
     {
       "id": "F02",
@@ -1253,7 +1253,7 @@
         "V5-R031"
       ],
       "acceptance": "Harden evidence schema and test fixtures independently; verify exact source references, retain review gate.",
-      "status": "IMPLEMENTATION_AND_FIXTURE_CI_PASS_NATIVE_APPLICATION_PENDING"
+      "status": "COMPLETE_SCHEMA2_AND_V5_QA_VERIFIER_INTEGRATED"
     },
     {
       "id": "F03",
@@ -1265,7 +1265,7 @@
         "V5-R024"
       ],
       "acceptance": "One P07 transaction authority for all actual writers and verified crash/recovery before enabling money or access mutations.",
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_NATIVE_DURABLE_PREFS_AND_SETTLEMENT_VERIFIED"
     },
     {
       "id": "F04",
@@ -1284,7 +1284,7 @@
         "V5-R009"
       ],
       "acceptance": "Actual scene/prefab/owner bindings, compile and device interaction; settings resource closure coordinated with F06, cloud/privacy routes with F08.",
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_NATIVE_SCENES_UI_FIXED_PROFILE_RENAME_AND_HELP_SWIPE_PENDING"
     },
     {
       "id": "F05",
@@ -1305,7 +1305,7 @@
         "V5-R016"
       ],
       "acceptance": "Bind settlement first; preserve R4 behavior and prove real impacted five-mode flows.",
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_QUICK_PLAY_AND_INFINITY_VERIFIED_UNLOCKED_3_MODES_PENDING"
     },
     {
       "id": "F06",
@@ -1324,7 +1324,7 @@
         "V5-R023"
       ],
       "acceptance": "Bind original art/catalog and transactions; ad-dependent booster/wheel closure waits for F07.",
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_RESOURCES_SKINS_SHOP_BOOSTERS_VERIFIED_WHEEL_SPEED_AUDIO_PENDING"
     },
     {
       "id": "F07",
@@ -1340,7 +1340,7 @@
         "V5-R027"
       ],
       "acceptance": "F06 presentation/core completion is sufficient to start; complete provider-dependent R019/R020 only after actual approved SDK verification.",
-      "status": "NOT_STARTED"
+      "status": "NATIVE_FAIL_CLOSED_INTEGRATED_EXTERNAL_ADS_REWARDED_BILLING_BLOCKED"
     },
     {
       "id": "F08",
@@ -1353,7 +1353,7 @@
         "V5-R028"
       ],
       "acceptance": "Actual SDK and durable conflict/deletion tests; finish dependent F04 settings routes.",
-      "status": "NOT_STARTED"
+      "status": "NATIVE_OFFLINE_GUEST_FALLBACK_VERIFIED_EXTERNAL_PGS_SDK_BLOCKED"
     },
     {
       "id": "F09",
@@ -1372,7 +1372,7 @@
         "V5-R030"
       ],
       "acceptance": "Real QA build and 34 targeted cases, candidate-hash evidence, 5 reference families, multiple actual device configurations.",
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_DUAL_ASPECT_EMULATOR_ACCEPTANCE_32_PASS_14_BLOCKED"
     },
     {
       "id": "F10",
@@ -1384,7 +1384,7 @@
         "V5-R029"
       ],
       "acceptance": "Review production identity and 40 policy controls; prepare candidate without signing/upload/publication under current authorization. Any signed evidence remains blocked until separate approval.",
-      "status": "NOT_STARTED"
+      "status": "QA_APK_PASS_PRODUCTION_RELEASE_SIGNING_EXTERNAL_BLOCKED"
     },
     {
       "id": "F11",
@@ -1396,7 +1396,7 @@
         "V5-R002"
       ],
       "acceptance": "Reconcile all 31 remediation IDs and final CI, no unresolved mandatory gate; no merge, sign, upload or publish under this command.",
-      "status": "NOT_STARTED"
+      "status": "CI_WEBGL2_FIXED_PR6_VERIFIED_MERGE_HELD_FOR_EXTERNAL_GATES"
     }
   ],
   "limits": [
@@ -1412,10 +1412,10 @@
     "f01": {
       "materialized_archive_reported_bytes": 454113112,
       "materialized_plan_reported_bytes": 41644,
-      "container": "ClientError before process output",
-      "python": "ClientError before process output",
-      "independent_sha256": null,
-      "manifest_verified": false
+      "container": "Superseded on 2026-12-02: local archive 454113112B and 1824/1824 manifest entries independently verified",
+      "python": "Verified locally on 2026-12-02 (R2 plan ZIP 41644B & 10 full-res JPGs still missing locally)",
+      "independent_sha256": "bfda5392c0fd787712f90515954c20aa3995bf0abd387cba6fe8cbdbedb9aad5",
+      "manifest_verified": true
     },
     "f02": {
       "implementation_commit": "59df5e99ea4b7dd4b50ac8b8f546e787c4fc492e",
@@ -1427,16 +1427,17 @@
       "release_gate": "BLOCKED",
       "native_evidence_verified": false
     },
-    "native_dependencies": "F03 onward blocked by F01; F02 independent implementation verified in fixture CI only."
+    "native_dependencies": "BUILD-01..07 native Unity integration and dual-aspect 20:9 + 16:9 emulator acceptance completed; only external R2 plan/JPGs, AdMob/Billing/PGS SDKs, Speed price, release keystore, and locked modes remain external blockers."
   },
   "native_build_2026_12_02": {
     "checkpoint": "docs/v5/EXECUTION_CHECKPOINT_002.md",
     "unity_version": "6000.6.10f1",
     "integration_check": "V5_INTEGRATION_AND_VALIDATE_QA_PASS",
+    "artifact_verifier_status": "ARTIFACT_CHECKS_PASS",
     "qa_apk": {
       "filename": "Dragon-Arena-v5-QA.apk",
-      "bytes": 40824797,
-      "sha256": "c4b19e04e435660a16edb3d40ae36f80575c9a9cd0aa1be696f1732ed76d9439",
+      "bytes": 40828817,
+      "sha256": "9bf3dc213664e9c07541bccdac38566aff331fe5d9b3db7ef6e9d0b52755e101",
       "package": "io.dragonarena.unityqa",
       "version": "5.0.0-qa",
       "version_code": 17,
@@ -1445,14 +1446,39 @@
       "abis": [
         "arm64-v8a",
         "armeabi-v7a"
+      ],
+      "signer_sha256": "d23d1c4ab4f4feae36a428b4c059ebe9a2ad48b1c03c3f19c8ff5b2bf5803902"
+    },
+    "emulator_walkthrough_status": "DUAL_ASPECT_20X9_AND_16X9_EMULATOR_ACCEPTANCE_COMPLETE_32_PASS_14_EXTERNAL_BLOCKED",
+    "schema2_summary": {
+      "cases": 46,
+      "passed": 32,
+      "blocked": 14,
+      "failed": 0,
+      "devices": [
+        {
+          "id": "emulator_20x9_api36",
+          "aspect": "20:9",
+          "resolution": "2400x1080",
+          "api": 36,
+          "abi": "arm64-v8a"
+        },
+        {
+          "id": "emulator_16x9_api36",
+          "aspect": "16:9",
+          "resolution": "1280x720",
+          "api": 36,
+          "abi": "arm64-v8a"
+        }
       ]
     },
-    "emulator_walkthrough_status": "HALTED_PER_OWNER_DIRECTIVE_AFTER_SYSTEMUI_ANR_AND_GFXSTREAM_EGL_BAD_SURFACE",
+    "ci_browser_smoke_fix": "Resolved Run 46772721701 / Job 143090150794 WebGL2 SwiftShader stall in app/src/render/webgl_engine.js and app/src/main.js",
+    "v5_qa_verifier_fix": "Added explicit --qa-generation v5 validation in unity-integration/android/verify_android_artifact.py preserving v4 checks",
     "remaining_blockers": [
-      "Dragon_Arena_V5_R2_Final_Locked_Build_Plan.zip and 10 full-res (1536x702) reference JPGs missing locally",
-      "AdMob / Play Billing / PGS v2 Unity packages and Console credentials absent (fail-closed/guest fallback)",
-      "Speed booster coin price blocked/unknown",
-      "Completed schema-v2 emulator capture matrix (16:9 and 20:9) pending"
+      "Dragon_Arena_V5_R2_Final_Locked_Build_Plan.zip (41,644 B) and 10 full-res (1536x702) reference JPGs missing locally",
+      "AdMob / Google Play Billing / Google Play Games v2 Unity packages and authorized credentials absent (fail-closed / guest fallback retained)",
+      "Extra Speed booster coin price unknown/blocked (renders Price unavailable)",
+      "Unlocked Battle Royale / Boss Hunt / Ghetto device runs, Profile rename, Help 6-slide swipe capture, Wheel spin, physical speaker audio, and signed production AAB remain pending"
     ]
   }
 }
