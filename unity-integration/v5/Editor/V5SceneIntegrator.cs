@@ -277,16 +277,35 @@ namespace DragonArena.EditorTools
                 audioPopup.offsetMax = Vector2.zero;
             }
 
-            // Place PlayerDataRight cleanly across Coins + BestScore right column
+            // Place PlayerDataRight cleanly across Coins + BestScore right column without right-edge clipping on 16:9 or 20:9
             var rightData = canvas.Find("PlayerDataRight") as RectTransform;
             if (rightData)
             {
                 var c = HomeLayout.Get(HomeRegion.Coins);
                 var b = HomeLayout.Get(HomeRegion.BestScore);
-                rightData.anchorMin = new Vector2(Mathf.Min(c.XMin, b.XMin), b.YMin);
-                rightData.anchorMax = new Vector2(Mathf.Max(c.XMax, b.XMax), c.YMax);
+                rightData.anchorMin = new Vector2(Mathf.Min(0.810f, Mathf.Min(c.XMin, b.XMin)), b.YMin);
+                rightData.anchorMax = new Vector2(Mathf.Min(0.985f, Mathf.Max(c.XMax, b.XMax) + 0.008f), c.YMax);
                 rightData.offsetMin = Vector2.zero;
                 rightData.offsetMax = Vector2.zero;
+
+                void FitRightChild(string childName, float xPos, float? width = null, float? height = null)
+                {
+                    var ch = rightData.Find(childName) as RectTransform;
+                    if (!ch) return;
+                    ch.anchoredPosition = new Vector2(xPos, ch.anchoredPosition.y);
+                    if (width.HasValue || height.HasValue)
+                    {
+                        ch.sizeDelta = new Vector2(width ?? ch.sizeDelta.x, height ?? ch.sizeDelta.y);
+                    }
+                }
+                FitRightChild("MoneyBack", 24f, 205f, 68f);
+                FitRightChild("PlayerMoneyUI", 32f, 150f, 36f);
+                FitRightChild("MoneyIcon", -76f, 72f, 72f);
+                FitRightChild("BestScoreBack", 24f, 205f, 68f);
+                FitRightChild("PlayerBestScoreUI", 32f, 150f, 36f);
+                FitRightChild("ScoreIcon", -76f, 72f, 72f);
+                FitRightChild("Cell", 24f, 170f, 40f);
+                FitRightChild("BestScoreLabel", 24f, 160f, 30f);
 
                 // Ensure Coins+ button and BestScore button exist on rightData
                 var coinsPlus = CreateStyledButton(rightData, "V5CoinsPlusBtn", "+", LoadSprite("UI/button_green.png"), Color.white, 20);
@@ -294,7 +313,7 @@ namespace DragonArena.EditorTools
                 cprt.anchorMin = new Vector2(0.5f, 0.5f);
                 cprt.anchorMax = new Vector2(0.5f, 0.5f);
                 cprt.anchoredPosition = new Vector2(-132f, 11f);
-                cprt.sizeDelta = new Vector2(52f, 52f);
+                cprt.sizeDelta = new Vector2(48f, 48f);
 
                 var bestGo = rightData.Find("BestScoreBack")?.gameObject ?? rightData.gameObject;
                 var bestBtn = EnsureComponent<Button>(bestGo);
@@ -355,9 +374,11 @@ namespace DragonArena.EditorTools
                     if (slt)
                     {
                         slt.alignment = TextAnchor.MiddleCenter;
+                        slt.horizontalOverflow = HorizontalWrapMode.Wrap;
+                        slt.verticalOverflow = VerticalWrapMode.Truncate;
                         slt.resizeTextForBestFit = true;
-                        slt.resizeTextMinSize = 10;
-                        slt.resizeTextMaxSize = 22;
+                        slt.resizeTextMinSize = 9;
+                        slt.resizeTextMaxSize = 18;
                         slt.raycastTarget = false;
                     }
                 }
@@ -531,26 +552,26 @@ namespace DragonArena.EditorTools
 
             cloudBtn = CreateStyledButton(holder, "V5CloudBackupBtn", "Cloud Backup", LoadSprite("UI/button_blue.png"), Color.white, 16);
             var crt = cloudBtn.GetComponent<RectTransform>();
-            crt.anchorMin = new Vector2(0.16f, 0.035f);
-            crt.anchorMax = new Vector2(0.37f, 0.115f);
+            crt.anchorMin = new Vector2(0.20f, 0.035f);
+            crt.anchorMax = new Vector2(0.39f, 0.115f);
             crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
 
             privacyBtn = CreateStyledButton(holder, "V5PrivacyPolicyBtn", "Privacy Policy", LoadSprite("UI/button_sky.png"), Color.white, 16);
             var prt = privacyBtn.GetComponent<RectTransform>();
-            prt.anchorMin = new Vector2(0.39f, 0.035f);
+            prt.anchorMin = new Vector2(0.41f, 0.035f);
             prt.anchorMax = new Vector2(0.60f, 0.115f);
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
 
             deleteBtn = CreateStyledButton(holder, "V5DeleteProgressBtn", "Delete Progress", LoadSprite("UI/button_red.png"), Color.white, 16);
             var drt = deleteBtn.GetComponent<RectTransform>();
             drt.anchorMin = new Vector2(0.62f, 0.035f);
-            drt.anchorMax = new Vector2(0.83f, 0.115f);
+            drt.anchorMax = new Vector2(0.81f, 0.115f);
             drt.offsetMin = Vector2.zero; drt.offsetMax = Vector2.zero;
 
             statusTxt = CreateText(holder, "V5PrivacyStatus", string.Empty, 14, Color.yellow);
             var srt = statusTxt.GetComponent<RectTransform>();
-            srt.anchorMin = new Vector2(0.16f, 0.12f);
-            srt.anchorMax = new Vector2(0.83f, 0.165f);
+            srt.anchorMin = new Vector2(0.20f, 0.12f);
+            srt.anchorMax = new Vector2(0.81f, 0.165f);
             srt.offsetMin = Vector2.zero; srt.offsetMax = Vector2.zero;
 
             foreach (var tabName in new[] { "FoodSkinTabButton", "PitSkinTabButton" })
@@ -558,9 +579,10 @@ namespace DragonArena.EditorTools
                 var tabRt = holder.Find(tabName) as RectTransform;
                 if (!tabRt) continue;
                 var ap = tabRt.anchoredPosition;
-                if (ap.x > -120f) tabRt.anchoredPosition = new Vector2(-120f, ap.y);
+                tabRt.sizeDelta = new Vector2(260f, 108f);
+                tabRt.anchoredPosition = new Vector2(-155f, ap.y);
                 var tabTxt = tabRt.Find("Text") as RectTransform;
-                if (tabTxt) tabTxt.anchoredPosition = new Vector2(-15f, 0f);
+                if (tabTxt) tabTxt.anchoredPosition = new Vector2(-10f, 0f);
             }
         }
 

@@ -128,9 +128,27 @@ namespace DragonArena.V5
             return store.Read(V5EconomyStore.DefaultProfileId);
         }
 
+        private static bool IsQaModeFixtureActive()
+        {
+#if DRAGON_ARENA_QA_FIXTURE
+            if (Application.identifier != "io.dragonarena.unityqa") return false;
+            try
+            {
+                return System.IO.File.Exists(System.IO.Path.Combine(Application.persistentDataPath, "qa_unlock_modes.flag"));
+            }
+            catch
+            {
+                return false;
+            }
+#else
+            return false;
+#endif
+        }
+
         public static bool CanPlayMode(int gameModeId)
         {
             if (gameModeId < 0 || gameModeId > 4) return false;
+            if (IsQaModeFixtureActive()) return true;
             var s = ReadState();
             return s.Owns(V5EconomyStore.IntToMode(gameModeId));
         }
@@ -169,7 +187,13 @@ namespace DragonArena.V5
 
         public static ModeAccessSnapshot GetModeSnapshot()
         {
-            return ReadState().Modes(profileContext, NextProjectionRevision());
+            var baseSnap = ReadState().Modes(profileContext, NextProjectionRevision());
+            if (!IsQaModeFixtureActive()) return baseSnap;
+            return new ModeAccessSnapshot(
+                baseSnap.Context,
+                baseSnap.Revision,
+                baseSnap.Coins,
+                new[] { ModeCard.QuickPlay, ModeCard.Infinity, ModeCard.BossHunt, ModeCard.Ghetto, ModeCard.BattleRoyale });
         }
 
         public static SkinSnapshot GetSkinSnapshot()

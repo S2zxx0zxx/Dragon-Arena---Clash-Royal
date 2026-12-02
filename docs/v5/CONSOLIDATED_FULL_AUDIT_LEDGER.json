@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "audit_date": "2026-12-02",
+  "audit_date": "2026-12-03",
   "audited_commit": "49dd3a1497de54da7851132c82f013e768f82451",
-  "audit_status": "NATIVE_QA_BUILD_AND_EMULATOR_ACCEPTANCE_COMPLETE_EXTERNAL_SDK_AND_PLAN_BLOCKED",
+  "audit_status": "NATIVE_QA_BUILD_AND_DUAL_ASPECT_5_MODE_ACCEPTANCE_COMPLETE_EXTERNAL_SDK_AND_PLAN_BLOCKED",
   "release_gate": "BLOCKED",
   "protected": {
     "main": "b6d130742a87c11840e77510f2744eeaf4672da8",
@@ -491,7 +491,7 @@
       "task": "Profile",
       "acceptance": "Actual nickname/XP/best score, preserve existing data",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "NATIVE_INTEGRATED_XP_BEST_VERIFIED_RENAME_FLOW_PENDING",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R006"
       ]
@@ -513,7 +513,7 @@
       "task": "Help",
       "acceptance": "Five modes only, own snake diagrams",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "NATIVE_INTEGRATED_SLIDE_BOUNDS_FIXED_FINAL_SWIPE_CAPTURE_PENDING",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R008"
       ]
@@ -568,7 +568,7 @@
       "task": "Battle Royale",
       "acceptance": "Preserve 80 bots/500 food, distributed spawn",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "NATIVE_INTEGRATED_MODE_LOCKS_VERIFIED_UNLOCKED_MATCH_RUNS_PENDING",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R013"
       ]
@@ -579,7 +579,7 @@
       "task": "Boss Hunt",
       "acceptance": "Preserve 100 starting parts/no food",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "NATIVE_INTEGRATED_MODE_LOCKS_VERIFIED_UNLOCKED_MATCH_RUNS_PENDING",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R014"
       ]
@@ -590,7 +590,7 @@
       "task": "Ghetto",
       "acceptance": "Preserve 300 nonreplenishing food",
       "original_status": "PARTIAL_ORIGINAL_LIFECYCLE_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "NATIVE_INTEGRATED_MODE_LOCKS_VERIFIED_UNLOCKED_MATCH_RUNS_PENDING",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R015"
       ]
@@ -645,7 +645,7 @@
       "task": "Wheel",
       "acceptance": "Existing 16 slots and 3600s cooldown; optional earned video",
       "original_status": "PARTIAL_ORIGINAL_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_ECONOMY_AND_REWARDED_VIDEO_PENDING",
-      "audit_status": "NATIVE_INTEGRATED_HOME_ENTRY_PRESENT_SPIN_FLOW_PENDING",
+      "audit_status": "NATIVE_INTEGRATED_AND_EMULATOR_RUNTIME_VERIFIED",
       "remediation": [
         "V5-R020"
       ]
@@ -678,7 +678,7 @@
       "task": "Audio",
       "acceptance": "Own/licensed loops and cues, mute/pause compatibility",
       "original_status": "PARTIAL_ORIGINAL_AUDIO_COMPONENTS_IMPLEMENTED_PRIVATE_BINDING_PENDING",
-      "audit_status": "NATIVE_INTEGRATED_MUTE_UI_VERIFIED_HEADLESS_AVD_NO_AUDIO",
+      "audit_status": "NATIVE_INTEGRATED_MUTE_UI_AND_AUDIOFLINGER_TRACK_VERIFIED_PHYSICAL_SPEAKER_NO_AUDIO_BLOCKED",
       "remediation": [
         "V5-R023"
       ]
@@ -744,7 +744,7 @@
       "task": "Targeted QA",
       "acceptance": "Five-mode impacted paths and all changed screens, APK hash, release handoff",
       "original_status": "PARTIAL_QA_EVIDENCE_GATE_IMPLEMENTED_NATIVE_EXECUTION_PENDING",
-      "audit_status": "SCHEMA2_VALIDATED_20X9_AND_16X9_EXTERNAL_CASES_BLOCKED",
+      "audit_status": "SCHEMA2_VALIDATED_20X9_AND_16X9_41_PASS_5_EXTERNAL_BLOCKED",
       "remediation": [
         "V5-R030",
         "V5-R031"
@@ -893,7 +893,7 @@
       "id": "V5-R006",
       "task": "V5-05",
       "batch": "F04",
-      "status": "NATIVE_INTEGRATED_XP_BEST_VERIFIED_RENAME_FLOW_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         64
@@ -919,7 +919,7 @@
       "id": "V5-R008",
       "task": "V5-07",
       "batch": "F04",
-      "status": "NATIVE_INTEGRATED_SLIDE_BOUNDS_FIXED_FINAL_SWIPE_CAPTURE_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         70
@@ -984,7 +984,7 @@
       "id": "V5-R013",
       "task": "V5-12",
       "batch": "F05",
-      "status": "NATIVE_INTEGRATED_LOCKED_ON_257_COIN_QA_SAVE_UNLOCKED_RUN_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         85,
@@ -999,7 +999,7 @@
       "id": "V5-R014",
       "task": "V5-13",
       "batch": "F05",
-      "status": "NATIVE_INTEGRATED_LOCKED_ON_257_COIN_QA_SAVE_UNLOCKED_RUN_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         91
@@ -1012,7 +1012,7 @@
       "id": "V5-R015",
       "task": "V5-14",
       "batch": "F05",
-      "status": "NATIVE_INTEGRATED_LOCKED_ON_257_COIN_QA_SAVE_UNLOCKED_RUN_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         94
@@ -1077,7 +1077,7 @@
       "id": "V5-R020",
       "task": "V5-22",
       "batch": "F06",
-      "status": "NATIVE_INTEGRATED_SPIN_FLOW_PENDING",
+      "status": "RESOLVED_IN_NATIVE_V5_QA_APK_AND_EMULATOR_VERIFIED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         109
@@ -1116,7 +1116,7 @@
       "id": "V5-R023",
       "task": "V5-25",
       "batch": "F06",
-      "status": "NATIVE_INTEGRATED_MUTE_UI_VERIFIED_HEADLESS_AVD_NO_AUDIO",
+      "status": "NATIVE_INTEGRATED_MUTE_UI_AND_AUDIOFLINGER_VERIFIED_PHYSICAL_SPEAKER_NO_AUDIO_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         118
@@ -1207,7 +1207,7 @@
       "id": "V5-R030",
       "task": "V5-32",
       "batch": "F09",
-      "status": "SCHEMA2_46_ROW_BUNDLE_VALIDATED_32_PASS_14_EXTERNAL_BLOCKED",
+      "status": "SCHEMA2_46_ROW_BUNDLE_VALIDATED_41_PASS_5_EXTERNAL_BLOCKED",
       "source": "docs/v5/EXECUTION_LEDGER_R2.md",
       "source_lines": [
         139
@@ -1220,7 +1220,7 @@
       "id": "V5-R031",
       "task": "V5-32",
       "batch": "F02",
-      "status": "SCHEMA2_46_ROW_BUNDLE_VALIDATED_32_PASS_14_EXTERNAL_BLOCKED",
+      "status": "SCHEMA2_46_ROW_BUNDLE_VALIDATED_41_PASS_5_EXTERNAL_BLOCKED",
       "source": "tools/v5/qa/verify_qa.py",
       "source_lines": [
         54,
@@ -1284,7 +1284,7 @@
         "V5-R009"
       ],
       "acceptance": "Actual scene/prefab/owner bindings, compile and device interaction; settings resource closure coordinated with F06, cloud/privacy routes with F08.",
-      "status": "COMPLETE_NATIVE_SCENES_UI_FIXED_PROFILE_RENAME_AND_HELP_SWIPE_PENDING"
+      "status": "COMPLETE_NATIVE_SCENES_UI_FIXED_PROFILE_RENAME_AND_6_SLIDE_HELP_VERIFIED"
     },
     {
       "id": "F05",
@@ -1305,7 +1305,7 @@
         "V5-R016"
       ],
       "acceptance": "Bind settlement first; preserve R4 behavior and prove real impacted five-mode flows.",
-      "status": "COMPLETE_QUICK_PLAY_AND_INFINITY_VERIFIED_UNLOCKED_3_MODES_PENDING"
+      "status": "COMPLETE_ALL_FIVE_MODES_VERIFIED_ON_20X9_AND_16X9_VIA_QA_FIXTURE"
     },
     {
       "id": "F06",
@@ -1324,7 +1324,7 @@
         "V5-R023"
       ],
       "acceptance": "Bind original art/catalog and transactions; ad-dependent booster/wheel closure waits for F07.",
-      "status": "COMPLETE_RESOURCES_SKINS_SHOP_BOOSTERS_VERIFIED_WHEEL_SPEED_AUDIO_PENDING"
+      "status": "COMPLETE_RESOURCES_SKINS_SHOP_BOOSTERS_WHEEL_VERIFIED_SPEED_PRICE_AUDIO_EXTERNAL_BLOCKED"
     },
     {
       "id": "F07",
@@ -1372,7 +1372,7 @@
         "V5-R030"
       ],
       "acceptance": "Real QA build and 34 targeted cases, candidate-hash evidence, 5 reference families, multiple actual device configurations.",
-      "status": "COMPLETE_DUAL_ASPECT_EMULATOR_ACCEPTANCE_32_PASS_14_BLOCKED"
+      "status": "COMPLETE_DUAL_ASPECT_EMULATOR_ACCEPTANCE_41_PASS_5_BLOCKED"
     },
     {
       "id": "F10",
@@ -1436,8 +1436,8 @@
     "artifact_verifier_status": "ARTIFACT_CHECKS_PASS",
     "qa_apk": {
       "filename": "Dragon-Arena-v5-QA.apk",
-      "bytes": 40828817,
-      "sha256": "9bf3dc213664e9c07541bccdac38566aff331fe5d9b3db7ef6e9d0b52755e101",
+      "bytes": 40830757,
+      "sha256": "dbf806a13195ea002b79b661de370093c709611ca3d2e033e2532cbb36743840",
       "package": "io.dragonarena.unityqa",
       "version": "5.0.0-qa",
       "version_code": 17,
@@ -1449,11 +1449,11 @@
       ],
       "signer_sha256": "d23d1c4ab4f4feae36a428b4c059ebe9a2ad48b1c03c3f19c8ff5b2bf5803902"
     },
-    "emulator_walkthrough_status": "DUAL_ASPECT_20X9_AND_16X9_EMULATOR_ACCEPTANCE_COMPLETE_32_PASS_14_EXTERNAL_BLOCKED",
+    "emulator_walkthrough_status": "DUAL_ASPECT_20X9_AND_16X9_EMULATOR_ACCEPTANCE_COMPLETE_41_PASS_5_EXTERNAL_BLOCKED",
     "schema2_summary": {
       "cases": 46,
-      "passed": 32,
-      "blocked": 14,
+      "passed": 41,
+      "blocked": 5,
       "failed": 0,
       "devices": [
         {
@@ -1478,7 +1478,7 @@
       "Dragon_Arena_V5_R2_Final_Locked_Build_Plan.zip (41,644 B) and 10 full-res (1536x702) reference JPGs missing locally",
       "AdMob / Google Play Billing / Google Play Games v2 Unity packages and authorized credentials absent (fail-closed / guest fallback retained)",
       "Extra Speed booster coin price unknown/blocked (renders Price unavailable)",
-      "Unlocked Battle Royale / Boss Hunt / Ghetto device runs, Profile rename, Help 6-slide swipe capture, Wheel spin, physical speaker audio, and signed production AAB remain pending"
+      "Physical device hardware speaker audio output (emulator ran with -no-audio; AudioFlinger active track and mute toggles verified) and production signing / Play Console keystore remain external"
     ]
   }
 }

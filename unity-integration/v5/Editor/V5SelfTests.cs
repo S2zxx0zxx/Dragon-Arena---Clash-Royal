@@ -31,9 +31,14 @@ namespace DragonArena.EditorTools
             var prevCode = PlayerSettings.Android.bundleVersionCode;
             var prevBundle = EditorUserBuildSettings.buildAppBundle;
             var prevDev = EditorUserBuildSettings.development;
+            var namedAndroid = UnityEditor.Build.NamedBuildTarget.Android;
+            var prevDefines = PlayerSettings.GetScriptingDefineSymbols(namedAndroid);
             try
             {
                 P13CombinedBuild.ApplySettings();
+                if (!prevDefines.Contains("DRAGON_ARENA_QA_FIXTURE"))
+                    PlayerSettings.SetScriptingDefineSymbols(namedAndroid,
+                        string.IsNullOrEmpty(prevDefines) ? "DRAGON_ARENA_QA_FIXTURE" : prevDefines + ";DRAGON_ARENA_QA_FIXTURE");
                 PlayerSettings.productName = "Dragon Arena";
                 PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "io.dragonarena.unityqa");
                 PlayerSettings.bundleVersion = "5.0.0-qa";
@@ -64,6 +69,7 @@ namespace DragonArena.EditorTools
             }
             finally
             {
+                PlayerSettings.SetScriptingDefineSymbols(namedAndroid, prevDefines);
                 PlayerSettings.bundleVersion = prevVersion;
                 PlayerSettings.Android.bundleVersionCode = prevCode;
                 EditorUserBuildSettings.buildAppBundle = prevBundle;

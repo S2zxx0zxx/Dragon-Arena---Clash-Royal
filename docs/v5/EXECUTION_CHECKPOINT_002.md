@@ -28,8 +28,8 @@ Unity Editor: `6000.6.10f1 (40e81493c67d)`
 - Locations:
   - `C:\DA4\artifacts\Dragon-Arena-v5-QA.apk`
   - `C:\DA4\artifacts\Dragon-Arena-v5-QA-20261202.apk`
-- Size: `40,828,817` bytes
-- SHA-256: `9bf3dc213664e9c07541bccdac38566aff331fe5d9b3db7ef6e9d0b52755e101`
+- Size: `40,830,757` bytes
+- SHA-256: `dbf806a13195ea002b79b661de370093c709611ca3d2e033e2532cbb36743840`
 - Package identity: `io.dragonarena.unityqa`, `versionName='5.0.0-qa'`, `versionCode='17'`
 - Android SDK & ABIs: `minSdkVersion='26'`, `targetSdkVersion='36'`, `native-code: 'arm64-v8a' 'armeabi-v7a'`, `launchable-activity='io.dragonarena.platform.MigrationActivity'`
 - Packaging & Signing: `verify_android_artifact.py --track qa --qa-generation v5 --qa-target-sdk 36 --package io.dragonarena.unityqa --version 5.0.0-qa --code 17` -> `ARTIFACT_CHECKS_PASS`; APK Signature Scheme v2 (`CN=Android Debug`, SHA-256 cert digest `d23d1c4ab4f4feae36a428b4c059ebe9a2ad48b1c03c3f19c8ff5b2bf5803902`); all four 64-bit ELF `PT_LOAD` segments across `libil2cpp.so`, `libmain.so`, and `libunity.so` aligned (`6` total libraries).
@@ -42,9 +42,9 @@ Unity Editor: `6000.6.10f1 (40e81493c67d)`
   - `tools/v5/release` (`test_*.py` with OpenJDK `keytool`): `13` passed
   - `unity-integration` (`test_*.py`): `11` passed; `unity-integration/android` (`test_verify_android.py`): `13` passed; `tools/play_compliance` (`test_*.py`): `4` passed
 - Dual-aspect native emulator acceptance (`API 36`, `arm64-v8a`, private `C:\DA4\v5-work\qa_evidence_v2` verified via `tools/v5/qa/verify_qa_v2.py`):
-  - `20:9` (`Medium_Phone_API_36.1`, `2400x1080`) + `16:9` (`DragonArena_QA_API36`, `1280x720`): `46` required Schema-2 rows checked (`32` `PASS`, `0` `FAIL`, `14` `BLOCKED`).
-  - Verified live runtime flows on final APK: cold offline launch, Home (`257` coins, `6` best score, `60/200` XP persisted across relaunch), Settings (`6` food themes, `PITS` tab, privacy/delete), Mode Selector (`5` cards `0/0/500/800/1200`), Coin Shop (fail-closed Paid Offers), Boosters (Zoom Out coin purchase `x1->x2`, Extra Speed `Price unavailable`), Skin Selection (cow/ninja live preview, `13` skins), Quick Play (`25` bots / `600` food, HUD steering/pause/resume, result settlement & XP/coin persistence), and Infinity (`37` snakes, live food pickup/score/timer, death settlement on `16:9`).
+  - `20:9` (`Medium_Phone_API_36.1`, `2400x1080`) + `16:9` (`Medium_Phone_API_36.1`, `wm size 720x1280` -> `1280x720`): `46` required Schema-2 rows checked (`41` `PASS`, `0` `FAIL`, `5` `BLOCKED`).
+  - Verified live runtime flows on final rebuilt APK: cold offline launch, Home (`QA5Hero`, `264` coins, `6` best score, `120/200` XP persisted across relaunch with zero `16:9` right-edge clipping or dock label truncation), Profile rename (`You -> QA5Hero`) + stats modal (`GAMES PLAYED 1`), Wheel of Fortune (`16` slots Spin -> `x1 Unzoom Booster` + `00:59:52` cooldown), Help all `6/6` slides overlap-free, Settings (`6` food themes, `8` pits, privacy/delete, `FOODS`/`PITS` & footer clear of borders), Mode Selector (`5` cards `0/0/500/800/1200` real locks verified after deleting `qa_unlock_modes.flag`), Coin Shop (fail-closed Paid Offers), Boosters (`500/750/1,000` coin prices, `Price unavailable` on Extra Speed), Skin Selection (`13` skins, live preview), and **all 5 gameplay modes** (`Quick Play`, `Infinity`, plus `Boss Hunt` `100` starting parts/`0` food, `Ghetto` sparse initial food, and `Battle Royale` `80` bots/`ENEMIES` HUD via isolated `qa_unlock_modes.flag`) across both `20:9` and `16:9`.
 - Remaining external blockers before `main` merge / production release (`V5-R001`..`V5-R031`):
   1. Missing external owner inputs: `Dragon_Arena_V5_R2_Final_Locked_Build_Plan.zip` (`41,644` bytes), the `10` full-res `1536x702` reference JPGs, AdMob / Play Billing / Play Games v2 Unity packages & Console credentials, and Extra Speed booster coin price (`null`/blocked). `V5Services` operates fail-closed / offline guest fallback.
-  2. Unexecuted / gated interactive cases in Schema-2 (`14` `BLOCKED`): `BOSS_HUNT` (`500`c), `GHETTO` (`800`c), `ROYALE` (`1,200`c) locked on `257`-coin QA save; `ADS`, `REWARDED`, `IAP`, `CLOUD` blocked on external SDKs/creds; `AUDIO` physical playback (`-no-audio` AVD); `PROFILE` rename flow; `WHEEL` spin flow; post-rebuild 6-slide `HELP` swipe capture.
-  3. Production signing, Play Store AAB build, and `main` merge remain held pending resolution of (1) and (2). Protected `main`, PR `#4`, and PR `#5` remain untouched.
+  2. External / hardware gated cases in Schema-2 (`5` `BLOCKED`): `ADS`, `REWARDED`, `IAP`, `CLOUD` blocked on missing external SDKs/creds; `AUDIO` physical acoustic speaker output (`-no-audio` AVD; `AudioFlinger` active `48000 Hz` virtual track and Music/SFX mute UI toggles verified).
+  3. Production signing key, Play Store AAB build, and `main` merge remain held pending resolution of (1) and (2). Protected `main`, PR `#4`, and PR `#5` remain untouched.
