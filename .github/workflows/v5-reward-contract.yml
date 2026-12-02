@@ -1,0 +1,19 @@
+name: V5 rewarded video tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/**'
+      - 'tools/v5/reward-tests/**'
+      - '.github/workflows/v5-reward-contract.yml'
+permissions:
+  contents: read
+jobs:
+  reward-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/reward-tests/RewardTests.csproj --configuration Release

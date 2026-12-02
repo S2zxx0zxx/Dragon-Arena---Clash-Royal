@@ -1,0 +1,22 @@
+name: V5 Infinity contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/HomeDashboardState.cs'
+      - 'unity-integration/v5/Runtime/ModeSelectionState.cs'
+      - 'unity-integration/v5/Runtime/GameplayHudState.cs'
+      - 'unity-integration/v5/Runtime/InfinityLifecycle.cs'
+      - 'tools/v5/infinity-tests/**'
+      - '.github/workflows/v5-infinity-contract.yml'
+permissions:
+  contents: read
+jobs:
+  infinity-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/infinity-tests/InfinityTests.csproj --configuration Release

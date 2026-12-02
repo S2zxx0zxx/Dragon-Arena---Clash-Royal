@@ -1,0 +1,1294 @@
+{
+  "schema": 1,
+  "referenceSize": [
+    1536,
+    702
+  ],
+  "contentSize": [
+    1536,
+    597
+  ],
+  "coordinateOrigin": "Unity normalized bottom-left; reference regions, not scene bindings",
+  "source": "Owner-approved R2 V5_SCREEN_GEOMETRY.csv",
+  "restrictions": [
+    "Own licensed assets only",
+    "No reference character/branding",
+    "No ad creative",
+    "No Fish/Mass/Horn mode additions",
+    "Mode card reflow and nested card coordinates require actual scene inspection; do not blindly apply root-space anchors"
+  ],
+  "counts": {
+    "HOME": 17,
+    "MODES": 9,
+    "SHOP": 10,
+    "BOOSTERS": 10,
+    "SKINS": 9
+  },
+  "anchors": [
+    {
+      "id": 0,
+      "screen": "HOME",
+      "element": "Profile",
+      "referencePixels": [
+        7,
+        14,
+        302,
+        102
+      ],
+      "anchorMin": [
+        0.004557291666666667,
+        0.8291457286432161
+      ],
+      "anchorMax": [
+        0.19661458333333334,
+        0.9765494137353434
+      ],
+      "behavior": "badge/name/edit/XP",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 1,
+      "screen": "HOME",
+      "element": "Logo",
+      "referencePixels": [
+        643,
+        20,
+        912,
+        205
+      ],
+      "anchorMin": [
+        0.4186197916666667,
+        0.6566164154103853
+      ],
+      "anchorMax": [
+        0.59375,
+        0.966499162479062
+      ],
+      "behavior": "own logo only",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 2,
+      "screen": "HOME",
+      "element": "Coins",
+      "referencePixels": [
+        1315,
+        26,
+        1500,
+        77
+      ],
+      "anchorMin": [
+        0.8561197916666666,
+        0.8710217755443886
+      ],
+      "anchorMax": [
+        0.9765625,
+        0.9564489112227805
+      ],
+      "behavior": "live balance + shop",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 3,
+      "screen": "HOME",
+      "element": "Best score",
+      "referencePixels": [
+        1315,
+        100,
+        1500,
+        166
+      ],
+      "anchorMin": [
+        0.8561197916666666,
+        0.7219430485762144
+      ],
+      "anchorMax": [
+        0.9765625,
+        0.8324958123953099
+      ],
+      "behavior": "actual best score / profile route",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 4,
+      "screen": "HOME",
+      "element": "Audio",
+      "referencePixels": [
+        29,
+        126,
+        86,
+        190
+      ],
+      "anchorMin": [
+        0.018880208333333332,
+        0.6817420435510888
+      ],
+      "anchorMax": [
+        0.055989583333333336,
+        0.7889447236180904
+      ],
+      "behavior": "toggle existing audio",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 5,
+      "screen": "HOME",
+      "element": "Spin wheel",
+      "referencePixels": [
+        17,
+        219,
+        96,
+        318
+      ],
+      "anchorMin": [
+        0.011067708333333334,
+        0.46733668341708545
+      ],
+      "anchorMax": [
+        0.0625,
+        0.6331658291457287
+      ],
+      "behavior": "open existing wheel",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 6,
+      "screen": "HOME",
+      "element": "Remove ads",
+      "referencePixels": [
+        19,
+        338,
+        98,
+        424
+      ],
+      "anchorMin": [
+        0.012369791666666666,
+        0.2897822445561139
+      ],
+      "anchorMax": [
+        0.06380208333333333,
+        0.43383584589614743
+      ],
+      "behavior": "open own offer",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 7,
+      "screen": "HOME",
+      "element": "How to play",
+      "referencePixels": [
+        15,
+        448,
+        208,
+        484
+      ],
+      "anchorMin": [
+        0.009765625,
+        0.18927973199329984
+      ],
+      "anchorMax": [
+        0.13541666666666666,
+        0.24958123953098832
+      ],
+      "behavior": "help",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 8,
+      "screen": "HOME",
+      "element": "Settings",
+      "referencePixels": [
+        15,
+        489,
+        208,
+        591
+      ],
+      "anchorMin": [
+        0.009765625,
+        0.01005025125628145
+      ],
+      "anchorMax": [
+        0.13541666666666666,
+        0.18090452261306533
+      ],
+      "behavior": "food and pit preview buttons",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 9,
+      "screen": "HOME",
+      "element": "Food tile",
+      "referencePixels": [
+        39,
+        514,
+        105,
+        574
+      ],
+      "anchorMin": [
+        0.025390625,
+        0.038525963149078746
+      ],
+      "anchorMax": [
+        0.068359375,
+        0.1390284757118928
+      ],
+      "behavior": "food selection",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 10,
+      "screen": "HOME",
+      "element": "Pit tile",
+      "referencePixels": [
+        119,
+        514,
+        184,
+        574
+      ],
+      "anchorMin": [
+        0.07747395833333333,
+        0.038525963149078746
+      ],
+      "anchorMax": [
+        0.11979166666666667,
+        0.1390284757118928
+      ],
+      "behavior": "pit selection",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 11,
+      "screen": "HOME",
+      "element": "Shop",
+      "referencePixels": [
+        230,
+        489,
+        304,
+        592
+      ],
+      "anchorMin": [
+        0.14973958333333334,
+        0.008375209380234505
+      ],
+      "anchorMax": [
+        0.19791666666666666,
+        0.18090452261306533
+      ],
+      "behavior": "store",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 12,
+      "screen": "HOME",
+      "element": "Boosters",
+      "referencePixels": [
+        321,
+        489,
+        410,
+        592
+      ],
+      "anchorMin": [
+        0.208984375,
+        0.008375209380234505
+      ],
+      "anchorMax": [
+        0.2669270833333333,
+        0.18090452261306533
+      ],
+      "behavior": "booster store",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 13,
+      "screen": "HOME",
+      "element": "Skins",
+      "referencePixels": [
+        429,
+        489,
+        501,
+        592
+      ],
+      "anchorMin": [
+        0.279296875,
+        0.008375209380234505
+      ],
+      "anchorMax": [
+        0.326171875,
+        0.18090452261306533
+      ],
+      "behavior": "skin selection",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 14,
+      "screen": "HOME",
+      "element": "Snake preview",
+      "referencePixels": [
+        329,
+        245,
+        913,
+        405
+      ],
+      "anchorMin": [
+        0.21419270833333334,
+        0.321608040201005
+      ],
+      "anchorMax": [
+        0.5944010416666666,
+        0.5896147403685092
+      ],
+      "behavior": "own animated snake only",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 15,
+      "screen": "HOME",
+      "element": "Free coins",
+      "referencePixels": [
+        1300,
+        236,
+        1517,
+        319
+      ],
+      "anchorMin": [
+        0.8463541666666666,
+        0.4656616415410385
+      ],
+      "anchorMax": [
+        0.9876302083333334,
+        0.6046901172529313
+      ],
+      "behavior": "100 coins rewarded offer",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 16,
+      "screen": "HOME",
+      "element": "Play",
+      "referencePixels": [
+        1295,
+        340,
+        1522,
+        585
+      ],
+      "anchorMin": [
+        0.8430989583333334,
+        0.02010050251256279
+      ],
+      "anchorMax": [
+        0.9908854166666666,
+        0.43048576214405365
+      ],
+      "behavior": "mode selection",
+      "capture": "94860/94861",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 17,
+      "screen": "MODES",
+      "element": "Back",
+      "referencePixels": [
+        11,
+        14,
+        171,
+        70
+      ],
+      "anchorMin": [
+        0.007161458333333333,
+        0.8827470686767169
+      ],
+      "anchorMax": [
+        0.111328125,
+        0.9765494137353434
+      ],
+      "behavior": "back",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 18,
+      "screen": "MODES",
+      "element": "Title",
+      "referencePixels": [
+        587,
+        12,
+        949,
+        80
+      ],
+      "anchorMin": [
+        0.3821614583333333,
+        0.8659966499162479
+      ],
+      "anchorMax": [
+        0.6178385416666666,
+        0.9798994974874372
+      ],
+      "behavior": "select a game mode",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 19,
+      "screen": "MODES",
+      "element": "Coins",
+      "referencePixels": [
+        1315,
+        26,
+        1500,
+        77
+      ],
+      "anchorMin": [
+        0.8561197916666666,
+        0.8710217755443886
+      ],
+      "anchorMax": [
+        0.9765625,
+        0.9564489112227805
+      ],
+      "behavior": "balance +",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 20,
+      "screen": "MODES",
+      "element": "Quick Play",
+      "referencePixels": [
+        15,
+        125,
+        306,
+        327
+      ],
+      "anchorMin": [
+        0.009765625,
+        0.4522613065326633
+      ],
+      "anchorMax": [
+        0.19921875,
+        0.7906197654941374
+      ],
+      "behavior": "free",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 21,
+      "screen": "MODES",
+      "element": "Infinity",
+      "referencePixels": [
+        15,
+        348,
+        306,
+        550
+      ],
+      "anchorMin": [
+        0.009765625,
+        0.07872696817420433
+      ],
+      "anchorMax": [
+        0.19921875,
+        0.4170854271356784
+      ],
+      "behavior": "free",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 22,
+      "screen": "MODES",
+      "element": "Boss Hunt",
+      "referencePixels": [
+        322,
+        125,
+        527,
+        550
+      ],
+      "anchorMin": [
+        0.20963541666666666,
+        0.07872696817420433
+      ],
+      "anchorMax": [
+        0.3430989583333333,
+        0.7906197654941374
+      ],
+      "behavior": "500 coins lock",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 23,
+      "screen": "MODES",
+      "element": "Ghetto",
+      "referencePixels": [
+        541,
+        125,
+        832,
+        327
+      ],
+      "anchorMin": [
+        0.3522135416666667,
+        0.4522613065326633
+      ],
+      "anchorMax": [
+        0.5416666666666666,
+        0.7906197654941374
+      ],
+      "behavior": "800 coins lock",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 24,
+      "screen": "MODES",
+      "element": "Battle Royale",
+      "referencePixels": [
+        846,
+        125,
+        1138,
+        327
+      ],
+      "anchorMin": [
+        0.55078125,
+        0.4522613065326633
+      ],
+      "anchorMax": [
+        0.7408854166666666,
+        0.7906197654941374
+      ],
+      "behavior": "1200 coins lock",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 25,
+      "screen": "MODES",
+      "element": "Scrollbar",
+      "referencePixels": [
+        0,
+        566,
+        1536,
+        578
+      ],
+      "anchorMin": [
+        0,
+        0.031825795644891075
+      ],
+      "anchorMax": [
+        1,
+        0.051926298157453976
+      ],
+      "behavior": "horizontal scroll if overflow",
+      "capture": "94856/94857/94862",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 26,
+      "screen": "SHOP",
+      "element": "Back",
+      "referencePixels": [
+        11,
+        14,
+        171,
+        70
+      ],
+      "anchorMin": [
+        0.007161458333333333,
+        0.8827470686767169
+      ],
+      "anchorMax": [
+        0.111328125,
+        0.9765494137353434
+      ],
+      "behavior": "return",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 27,
+      "screen": "SHOP",
+      "element": "Title",
+      "referencePixels": [
+        626,
+        20,
+        908,
+        84
+      ],
+      "anchorMin": [
+        0.4075520833333333,
+        0.8592964824120604
+      ],
+      "anchorMax": [
+        0.5911458333333334,
+        0.966499162479062
+      ],
+      "behavior": "screen heading",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 28,
+      "screen": "SHOP",
+      "element": "Coins",
+      "referencePixels": [
+        1315,
+        26,
+        1500,
+        77
+      ],
+      "anchorMin": [
+        0.8561197916666666,
+        0.8710217755443886
+      ],
+      "anchorMax": [
+        0.9765625,
+        0.9564489112227805
+      ],
+      "behavior": "actual currency",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 29,
+      "screen": "SHOP",
+      "element": "Inventory row",
+      "referencePixels": [
+        610,
+        112,
+        930,
+        179
+      ],
+      "anchorMin": [
+        0.3971354166666667,
+        0.7001675041876048
+      ],
+      "anchorMax": [
+        0.60546875,
+        0.8123953098827471
+      ],
+      "behavior": "4 actual counters",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 30,
+      "screen": "SHOP",
+      "element": "Card reference",
+      "referencePixels": [
+        22,
+        210,
+        238,
+        563
+      ],
+      "anchorMin": [
+        0.014322916666666666,
+        0.05695142378559459
+      ],
+      "anchorMax": [
+        0.15494791666666666,
+        0.6482412060301508
+      ],
+      "behavior": "white outline, inner art, info rows, action",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 31,
+      "screen": "SHOP",
+      "element": "Card artwork",
+      "referencePixels": [
+        37,
+        226,
+        222,
+        428
+      ],
+      "anchorMin": [
+        0.024088541666666668,
+        0.28308207705192634
+      ],
+      "anchorMax": [
+        0.14453125,
+        0.6214405360134003
+      ],
+      "behavior": "own icon/art",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 32,
+      "screen": "SHOP",
+      "element": "Info row 1",
+      "referencePixels": [
+        39,
+        435,
+        221,
+        467
+      ],
+      "anchorMin": [
+        0.025390625,
+        0.21775544388609713
+      ],
+      "anchorMax": [
+        0.14388020833333334,
+        0.27135678391959794
+      ],
+      "behavior": "actual quantity/price",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 33,
+      "screen": "SHOP",
+      "element": "Info row 2",
+      "referencePixels": [
+        39,
+        474,
+        221,
+        506
+      ],
+      "anchorMin": [
+        0.025390625,
+        0.15242881072026804
+      ],
+      "anchorMax": [
+        0.14388020833333334,
+        0.20603015075376885
+      ],
+      "behavior": "price/count",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 34,
+      "screen": "SHOP",
+      "element": "Action",
+      "referencePixels": [
+        30,
+        514,
+        229,
+        558
+      ],
+      "anchorMin": [
+        0.01953125,
+        0.0653266331658291
+      ],
+      "anchorMax": [
+        0.14908854166666666,
+        0.1390284757118928
+      ],
+      "behavior": "buy/watch",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 35,
+      "screen": "SHOP",
+      "element": "Scrollbar",
+      "referencePixels": [
+        0,
+        580,
+        1536,
+        585
+      ],
+      "anchorMin": [
+        0,
+        0.02010050251256279
+      ],
+      "anchorMax": [
+        1,
+        0.028475711892797295
+      ],
+      "behavior": "horizontal scroll",
+      "capture": "94864/94865",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 36,
+      "screen": "BOOSTERS",
+      "element": "Back",
+      "referencePixels": [
+        11,
+        14,
+        171,
+        70
+      ],
+      "anchorMin": [
+        0.007161458333333333,
+        0.8827470686767169
+      ],
+      "anchorMax": [
+        0.111328125,
+        0.9765494137353434
+      ],
+      "behavior": "return",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 37,
+      "screen": "BOOSTERS",
+      "element": "Title",
+      "referencePixels": [
+        626,
+        20,
+        908,
+        84
+      ],
+      "anchorMin": [
+        0.4075520833333333,
+        0.8592964824120604
+      ],
+      "anchorMax": [
+        0.5911458333333334,
+        0.966499162479062
+      ],
+      "behavior": "screen heading",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 38,
+      "screen": "BOOSTERS",
+      "element": "Coins",
+      "referencePixels": [
+        1315,
+        26,
+        1500,
+        77
+      ],
+      "anchorMin": [
+        0.8561197916666666,
+        0.8710217755443886
+      ],
+      "anchorMax": [
+        0.9765625,
+        0.9564489112227805
+      ],
+      "behavior": "actual currency",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 39,
+      "screen": "BOOSTERS",
+      "element": "Inventory row",
+      "referencePixels": [
+        610,
+        112,
+        930,
+        179
+      ],
+      "anchorMin": [
+        0.3971354166666667,
+        0.7001675041876048
+      ],
+      "anchorMax": [
+        0.60546875,
+        0.8123953098827471
+      ],
+      "behavior": "4 actual counters",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 40,
+      "screen": "BOOSTERS",
+      "element": "Card reference",
+      "referencePixels": [
+        22,
+        210,
+        238,
+        563
+      ],
+      "anchorMin": [
+        0.014322916666666666,
+        0.05695142378559459
+      ],
+      "anchorMax": [
+        0.15494791666666666,
+        0.6482412060301508
+      ],
+      "behavior": "white outline, inner art, info rows, action",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 41,
+      "screen": "BOOSTERS",
+      "element": "Card artwork",
+      "referencePixels": [
+        37,
+        226,
+        222,
+        428
+      ],
+      "anchorMin": [
+        0.024088541666666668,
+        0.28308207705192634
+      ],
+      "anchorMax": [
+        0.14453125,
+        0.6214405360134003
+      ],
+      "behavior": "own icon/art",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 42,
+      "screen": "BOOSTERS",
+      "element": "Info row 1",
+      "referencePixels": [
+        39,
+        435,
+        221,
+        467
+      ],
+      "anchorMin": [
+        0.025390625,
+        0.21775544388609713
+      ],
+      "anchorMax": [
+        0.14388020833333334,
+        0.27135678391959794
+      ],
+      "behavior": "actual quantity/price",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 43,
+      "screen": "BOOSTERS",
+      "element": "Info row 2",
+      "referencePixels": [
+        39,
+        474,
+        221,
+        506
+      ],
+      "anchorMin": [
+        0.025390625,
+        0.15242881072026804
+      ],
+      "anchorMax": [
+        0.14388020833333334,
+        0.20603015075376885
+      ],
+      "behavior": "price/count",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 44,
+      "screen": "BOOSTERS",
+      "element": "Action",
+      "referencePixels": [
+        30,
+        514,
+        229,
+        558
+      ],
+      "anchorMin": [
+        0.01953125,
+        0.0653266331658291
+      ],
+      "anchorMax": [
+        0.14908854166666666,
+        0.1390284757118928
+      ],
+      "behavior": "buy/watch",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 45,
+      "screen": "BOOSTERS",
+      "element": "Scrollbar",
+      "referencePixels": [
+        0,
+        580,
+        1536,
+        585
+      ],
+      "anchorMin": [
+        0,
+        0.02010050251256279
+      ],
+      "anchorMax": [
+        1,
+        0.028475711892797295
+      ],
+      "behavior": "horizontal scroll",
+      "capture": "94866",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 46,
+      "screen": "SKINS",
+      "element": "Back",
+      "referencePixels": [
+        11,
+        14,
+        171,
+        70
+      ],
+      "anchorMin": [
+        0.007161458333333333,
+        0.8827470686767169
+      ],
+      "anchorMax": [
+        0.111328125,
+        0.9765494137353434
+      ],
+      "behavior": "return",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 47,
+      "screen": "SKINS",
+      "element": "Title",
+      "referencePixels": [
+        626,
+        10,
+        908,
+        74
+      ],
+      "anchorMin": [
+        0.4075520833333333,
+        0.8760469011725294
+      ],
+      "anchorMax": [
+        0.5911458333333334,
+        0.983249581239531
+      ],
+      "behavior": "Skin Selection",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 48,
+      "screen": "SKINS",
+      "element": "Coins",
+      "referencePixels": [
+        1315,
+        13,
+        1520,
+        61
+      ],
+      "anchorMin": [
+        0.8561197916666666,
+        0.897822445561139
+      ],
+      "anchorMax": [
+        0.9895833333333334,
+        0.9782244556113903
+      ],
+      "behavior": "actual balance +",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 49,
+      "screen": "SKINS",
+      "element": "Scrollbar",
+      "referencePixels": [
+        0,
+        95,
+        1536,
+        102
+      ],
+      "anchorMin": [
+        0,
+        0.8291457286432161
+      ],
+      "anchorMax": [
+        1,
+        0.8408710217755444
+      ],
+      "behavior": "top horizontal scroll",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    },
+    {
+      "id": 50,
+      "screen": "SKINS",
+      "element": "First skin card",
+      "referencePixels": [
+        15,
+        110,
+        191,
+        346
+      ],
+      "anchorMin": [
+        0.009765625,
+        0.4204355108877722
+      ],
+      "anchorMax": [
+        0.12434895833333333,
+        0.8157453936348409
+      ],
+      "behavior": "selected state",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 51,
+      "screen": "SKINS",
+      "element": "Card artwork",
+      "referencePixels": [
+        27,
+        118,
+        177,
+        243
+      ],
+      "anchorMin": [
+        0.017578125,
+        0.592964824120603
+      ],
+      "anchorMax": [
+        0.115234375,
+        0.8023450586264657
+      ],
+      "behavior": "own head icon",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 52,
+      "screen": "SKINS",
+      "element": "Ownership / price",
+      "referencePixels": [
+        25,
+        248,
+        181,
+        299
+      ],
+      "anchorMin": [
+        0.016276041666666668,
+        0.4991624790619765
+      ],
+      "anchorMax": [
+        0.11783854166666667,
+        0.5845896147403685
+      ],
+      "behavior": "live owned/price",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 53,
+      "screen": "SKINS",
+      "element": "Equip / Buy",
+      "referencePixels": [
+        25,
+        300,
+        181,
+        336
+      ],
+      "anchorMin": [
+        0.016276041666666668,
+        0.4371859296482412
+      ],
+      "anchorMax": [
+        0.11783854166666667,
+        0.4974874371859297
+      ],
+      "behavior": "actual action",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_CARD_GEOMETRY"
+    },
+    {
+      "id": 54,
+      "screen": "SKINS",
+      "element": "Snake preview",
+      "referencePixels": [
+        450,
+        412,
+        1040,
+        560
+      ],
+      "anchorMin": [
+        0.29296875,
+        0.061976549413735316
+      ],
+      "anchorMax": [
+        0.6770833333333334,
+        0.3098827470686767
+      ],
+      "behavior": "own selected snake",
+      "capture": "94868",
+      "bindingStatus": "UNBOUND_PRIVATE_SOURCE",
+      "role": "REFERENCE_REGION"
+    }
+  ]
+}

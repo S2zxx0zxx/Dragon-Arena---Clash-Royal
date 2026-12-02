@@ -1,0 +1,19 @@
+name: V5 result contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/**'
+      - 'tools/v5/result-tests/**'
+      - '.github/workflows/v5-result-contract.yml'
+permissions:
+  contents: read
+jobs:
+  result-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/result-tests/ResultTests.csproj --configuration Release

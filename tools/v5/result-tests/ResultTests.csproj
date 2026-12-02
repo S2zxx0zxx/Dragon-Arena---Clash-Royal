@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../unity-integration/v5/Runtime/HomeDashboardState.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/ModeSelectionState.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/GameplayHudState.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/ProfileViewState.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/QuickPlayLifecycle.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/InfinityLifecycle.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/RoyaleLifecycle.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/BossHuntLifecycle.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/GhettoLifecycle.cs" />
+    <Compile Include="../../../unity-integration/v5/Runtime/MatchResultState.cs" />
+  </ItemGroup>
+</Project>

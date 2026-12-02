@@ -1,0 +1,98 @@
+using DragonArena.V5;
+int count=0;
+void Check(bool ok,string name){if(!ok)throw new Exception("FAIL: "+name);count++;Console.WriteLine("PASS: "+name);}
+bool Reject(Action a){try{a();return false;}catch(ArgumentException){return true;}}
+// Synthetic order only; never infer real slot order or probability from it.
+var ordered=Enum.GetValues<WheelPrize>().Concat(Enum.GetValues<WheelPrize>()).ToArray();
+var catalog=new WheelCatalog(ordered);
+WheelSnapshot S(long context,long revision,long? remaining=0,bool eligible=true,long extra=0,long coins=0)
+    =>new WheelSnapshot(new BoosterInventorySnapshot(context,revision,coins,0,0,0,0),remaining,eligible,extra);
+WheelCommit C(WheelRequest r,WheelSnapshot s,int? slot=null,WheelPrize? prize=null,int amount=0,
+    int grant=0,int consume=0,int cooldown=0,bool earned=false,long? token=null,
+    long? baseRevision=null,WheelAction? action=null,string receipt="synthetic")
+    =>new WheelCommit(receipt,token??r.Token,r.Context,baseRevision??r.BaseRevision,action??r.Action,
+        slot,prize,amount,grant,consume,cooldown,earned,s);
+Check(WheelCatalog.Slots==16&&WheelCatalog.CooldownSeconds==3600,"locked slot and cooldown counts");
+Check(Reject(()=>new WheelCatalog(null)),"missing catalog");
+Check(Reject(()=>new WheelCatalog(ordered.Take(15))),"short catalog");
+Check(Reject(()=>new WheelCatalog(ordered.Append(WheelPrize.NoPrize))),"oversized catalog");
+Check(Reject(()=>new WheelCatalog(ordered.Take(15).Append(WheelPrize.ZoomOut))),"wrong multiplicity");
+Check(Reject(()=>new WheelCatalog(ordered.Take(15).Append((WheelPrize)99))),"unknown prize");
+Check(Reject(()=>catalog.At(-1))&&Reject(()=>catalog.At(16)),"slot bounds");
+for(int i=0;i<16;i++)Check(catalog.At(i)==ordered[i],"preserve supplied order "+i);
+int[] values={1,1,1,1,100,250,1000,0};
+for(int i=0;i<8;i++)Check(WheelCatalog.Amount((WheelPrize)i)==values[i],"locked amount "+i);
+Check(Reject(()=>WheelCatalog.Amount((WheelPrize)99)),"unknown amount rejected");
+Check(Reject(()=>S(0,0))&&Reject(()=>S(1,-1)),"snapshot scope bounds");
+Check(Reject(()=>S(1,0,-1,false))&&Reject(()=>S(1,0,0,true,-1)),"negative cooldown or entitlement rejected");
+Check(Reject(()=>S(1,0,1,true))&&Reject(()=>S(1,0,null,true)),"unready time cannot be eligible");
+Check(S(1,0,long.MaxValue,false).RemainingSeconds==long.MaxValue,"clock anomaly remains owner observation");
+var v=new WheelViewState(catalog);
+Check(!v.Refresh(S(1,0))&&!v.CanFreeSpin,"no context");
+Check(v.SwitchContext(1)&&!v.SwitchContext(1),"strict context");
+Check(!v.Refresh(S(2,0))&&v.Refresh(S(1,0)),"context scoped");
+Check(!v.Refresh(S(1,0)),"stale snapshot");
+Check(!v.CanFreeSpin&&!v.CanWatch,"default unavailable");
+v.SetAvailability(false,true,true);
+Check(!v.CanFreeSpin&&!v.CanWatch,"economy prerequisite");
+v.SetAvailability(true,false,true);
+Check(v.CanFreeSpin&&!v.CanWatch&&!v.CanExtraSpin,"free only");
+var free=v.Begin(WheelAction.FreeSpin);
+Check(free!=null&&free.BaseRevision==0&&free.Action==WheelAction.FreeSpin,"free request");
+Check(v.Begin(WheelAction.FreeSpin)==null&&v.Begin(WheelAction.Back)==null,"duplicate and competing action blocked");
+Check(v.Current.FreeEligible&&v.Result==null,"no optimistic reward or cooldown");
+Check(!v.CompleteBack(free.Token,1),"free spin not navigation");
+Check(Reject(()=>C(free,S(1,0),4,WheelPrize.Coins100,100,cooldown:3600)),"receipt revision must advance");
+Check(Reject(()=>C(free,S(1,1),16,WheelPrize.Coins100,100,cooldown:3600)),"invalid slot receipt");
+Check(Reject(()=>C(free,S(1,1),4,WheelPrize.Coins100,100,cooldown:3600,receipt:"")),"receipt identity required");
+var after=S(1,1,3600,false,coins:100);
+Check(!v.CompleteCommitted(C(free,after,4,WheelPrize.Coins250,250,cooldown:3600)),"slot/prize mismatch");
+Check(!v.CompleteCommitted(C(free,after,4,WheelPrize.Coins100,250,cooldown:3600)),"wrong prize amount");
+Check(!v.CompleteCommitted(C(free,after,4,WheelPrize.Coins100,100,cooldown:3599)),"wrong free cooldown");
+Check(!v.CompleteCommitted(C(free,after,4,WheelPrize.Coins100,100,consume:1,cooldown:3600)),"free spin cannot consume extra");
+Check(!v.CompleteCommitted(C(free,after,4,WheelPrize.Coins100,100,cooldown:3600,earned:true)),"spin receipt not earned event");
+Check(!v.CompleteCommitted(C(free,after,4,WheelPrize.Coins100,100,cooldown:3600,token:free.Token+1)),"wrong token");
+Check(!v.CompleteCommitted(C(free,S(1,2,3600,false),4,WheelPrize.Coins100,100,cooldown:3600,baseRevision:1)),"wrong base revision");
+var receipt=C(free,after,4,WheelPrize.Coins100,100,cooldown:3600);
+Check(v.CompleteCommitted(receipt)&&v.Current.Inventory.Coins==100,"owner committed prize before animation");
+Check(!v.CompleteCommitted(receipt)&&!v.ResultVisible&&!v.CanFreeSpin,"duplicate commit rejected; result gated");
+Check(!v.DismissResult(free.Token,1)&&!v.TryTakeAnimation(2,out _),"no early dismiss or foreign animation");
+Check(v.TryTakeAnimation(1,out var animation)&&ReferenceEquals(animation,receipt)&&!v.TryTakeAnimation(1,out _),"one animation handoff");
+Check(!v.CompletePresentation(free.Token+1,1)&&!v.CompletePresentation(free.Token,2),"wrong animation callback");
+Check(v.CompletePresentation(free.Token,1)&&v.ResultVisible&&!v.CompletePresentation(free.Token,1),"presentation once");
+Check(v.Current.Inventory.Coins==100&&v.DismissResult(free.Token,1)&&v.Result==null,"dismiss no extra grant");
+Check(!v.CanFreeSpin&&v.Refresh(S(1,2,1,false,coins:100))&&!v.CanFreeSpin,"cooldown remains owner controlled");
+Check(v.Refresh(S(1,3,0,false,coins:100))&&!v.CanFreeSpin,"zero alone not eligibility");
+Check(v.Refresh(S(1,4,null,false,coins:100))&&!v.CanFreeSpin,"unknown clock fail closed");
+v.SetAvailability(true,true,true);
+var watch=v.Begin(WheelAction.Watch);
+Check(watch!=null&&v.Begin(WheelAction.Watch)==null,"explicit video request single pending");
+var earned=S(1,5,null,false,1,100);
+Check(!v.CompleteCommitted(C(watch,earned,grant:1)),"unearned callback rejected");
+Check(!v.CompleteCommitted(C(watch,earned,grant:2,earned:true)),"one entitlement only");
+Check(!v.CompleteCommitted(C(watch,earned,4,WheelPrize.Coins100,100,grant:1,earned:true)),"video cannot also grant prize");
+Check(!v.CompleteCommitted(C(watch,earned,grant:1,consume:1,earned:true)),"video cannot consume spin");
+Check(v.CompleteCommitted(C(watch,earned,grant:1,earned:true))&&v.Result==null&&v.CanExtraSpin,"earned extra entitlement only");
+var extra=v.Begin(WheelAction.ExtraSpin);
+Check(extra!=null&&!v.CanWatch&&v.Current.ExtraSpins==1,"explicit extra spin no optimistic debit");
+var noPrize=S(1,6,null,false,0,100);
+Check(!v.CompleteCommitted(C(extra,noPrize,7,WheelPrize.NoPrize,0)),"extra must consume one");
+Check(!v.CompleteCommitted(C(extra,noPrize,7,WheelPrize.NoPrize,1,consume:1)),"no-prize amount zero");
+Check(v.CompleteCommitted(C(extra,noPrize,7,WheelPrize.NoPrize,0,consume:1)),"no-prize disposition valid");
+Check(v.CompletePresentation(extra.Token,1)&&v.ResultVisible&&!v.TryTakeAnimation(1,out _),"recovery can show committed result without animation");
+Check(v.DismissResult(extra.Token,1)&&!v.CanExtraSpin,"extra consumed");
+var canceled=v.Begin(WheelAction.Watch);
+Check(v.CompleteRejected(canceled.Token,1)&&!v.CompleteCommitted(C(canceled,S(1,7,null,false,1,100),grant:1,earned:true)),"retired callback cannot mutate view");
+var late=v.Begin(WheelAction.Watch);
+Check(v.Refresh(S(1,8,20,false,0,90)),"newer projection");
+Check(v.CompleteCommitted(C(late,S(1,7,30,false,1,100),grant:1,earned:true))&&v.Current.Revision==8&&v.Current.Inventory.Coins==90,"late acknowledgment no rollback");
+var prior=v.Begin(WheelAction.Watch);
+Check(v.SwitchContext(2)&&v.Current==null&&v.Pending==null&&v.Result==null,"profile switch clears presentation");
+Check(!v.CompleteCommitted(C(prior,S(1,9,0,true,1,100),grant:1,earned:true)),"old profile callback rejected");
+Check(v.Refresh(S(2,0,0,true,long.MaxValue))&&!v.CanWatch,"availability reset");
+v.SetAvailability(true,true,true);
+Check(!v.CanWatch&&v.CanFreeSpin&&v.CanExtraSpin,"extra cap prevents overflow");
+var back=v.Begin(WheelAction.Back);
+Check(back.Token>prior.Token&&!v.CompleteRejected(prior.Token,1),"token monotonic across profile");
+Check(v.CompleteBack(back.Token,2),"navigation acknowledged");
+Console.WriteLine($"All {count} wheel assertions passed; actual Unity, RNG, SDK and durable transaction authority not tested.");

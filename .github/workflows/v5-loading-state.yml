@@ -1,0 +1,20 @@
+name: V5 loading state tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/LoadingProgressState.cs'
+      - 'unity-integration/v5/Runtime/V5LoadingView.cs'
+      - 'tools/v5/loading-tests/**'
+      - '.github/workflows/v5-loading-state.yml'
+permissions:
+  contents: read
+jobs:
+  loading-state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/loading-tests/LoadingTests.csproj --configuration Release

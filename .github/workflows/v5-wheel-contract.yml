@@ -1,0 +1,24 @@
+name: V5 wheel contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/HomeDashboardState.cs'
+      - 'unity-integration/v5/Runtime/ModeSelectionState.cs'
+      - 'unity-integration/v5/Runtime/GameplayHudState.cs'
+      - 'unity-integration/v5/Runtime/BoosterShopState.cs'
+      - 'unity-integration/v5/Runtime/WheelViewState.cs'
+      - 'unity-integration/v5/Runtime/V5LuckyWheel.cs'
+      - 'tools/v5/wheel-tests/**'
+      - '.github/workflows/v5-wheel-contract.yml'
+permissions:
+  contents: read
+jobs:
+  wheel-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/wheel-tests/WheelTests.csproj --configuration Release

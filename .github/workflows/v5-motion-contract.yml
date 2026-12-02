@@ -1,0 +1,22 @@
+name: V5 motion contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/SplashRevealCurve.cs'
+      - 'unity-integration/v5/Runtime/VisualMotionState.cs'
+      - 'unity-integration/v5/Runtime/V5PanelReveal.cs'
+      - 'unity-integration/v5/Runtime/V5PooledParticleCleanup.cs'
+      - 'tools/v5/motion-tests/**'
+      - '.github/workflows/v5-motion-contract.yml'
+permissions:
+  contents: read
+jobs:
+  motion-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/motion-tests/MotionTests.csproj --configuration Release

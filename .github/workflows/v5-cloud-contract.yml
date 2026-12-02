@@ -1,0 +1,19 @@
+name: V5 cloud save contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/**'
+      - 'tools/v5/cloud-tests/**'
+      - '.github/workflows/v5-cloud-contract.yml'
+permissions:
+  contents: read
+jobs:
+  cloud-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/cloud-tests/CloudTests.csproj --configuration Release
