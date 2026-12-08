@@ -1,0 +1,10 @@
+# Dragon Arena Play Store preflight — 2026-12-08 (IST)
+
+- Public baseline: PR #6, aaad30a0cdd1f7ebdda93eca926900db77ac786c. Exact private Unity 6000.6.10f1 V5 project found on Windows. Original project and prior QA artifacts are preserved.
+- Prior V5 QA artifact SHA-256 reverified against its existing manifest; historical dual-aspect QA reports 41 pass, 0 fail, 5 blocked. This is not a production artifact or fresh device test.
+- Fresh verifier runs: 13 release, 23 schema-v2 QA, 4 Play compliance and 13 Android verifier tests passed.
+- The locally recorded production application ID is distinct from the QA identifier. The local upload certificate matches the existing identity record and the key file exists. Neither Play Console registration/highest code nor its upload certificate was verified against Console. No real release signing, no key reset and no upload.
+- Added native release preflight (reject debug / QA fixture, enforce Android/IL2CPP and current build settings, four scenes and resolved private references) and isolated QA-only AAB packaging probe. A packaging probe uses the QA app ID and cannot be submitted to Google Play. Unity batchmode compiled, passed scene/prefab inspection and reached the new source-only preflight PASS marker; packaging probe is separate.
+- Current private project manifest does not include AdMob, Play Billing, or Play Games packages. Do not claim actual ads, purchased coin delivery or cloud restore. Confirm the scope for the first store release (offline-only versus those integrations) before completing Data safety, content rating, policy links and store copy. Physical audio and actual production Android delivery need separate validation.
+
+Official publication checks: [target API](https://support.google.com/googleplay/android-developer/answer/11926878), [16 KB pages](https://developer.android.com/guide/practices/page-sizes), [new personal developer account testing](https://support.google.com/googleplay/android-developer/answer/14151465).
