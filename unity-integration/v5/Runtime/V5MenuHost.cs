@@ -147,23 +147,10 @@ namespace DragonArena.V5
             if (req.Route == ModeRoute.Play && req.Mode.HasValue)
             {
                 int modeId = V5EconomyStore.ModeToInt(req.Mode.Value);
-                modeSelector.CompleteRoute(req.Token, req.Context);
-                if (MenuManager.instance) MenuManager.instance.LoadGame(modeId);
+                if (!V5Services.CanPlayMode(modeId) || !MenuManager.instance ||
+                    !modeSelector.CompleteRoute(req.Token, req.Context)) return false;
+                MenuManager.instance.LoadGame(modeId);
                 return true;
-            }
-            if (req.Route == ModeRoute.Unlock && req.Mode.HasValue)
-            {
-                var res = V5Services.ExecuteUnlockMode(req.Mode.Value);
-                if (res.Status == EconomyStatus.Committed || res.Status == EconomyStatus.Duplicate)
-                {
-                    if (SfxPlayer.instance) SfxPlayer.instance.PlaySfx(11);
-                    modeSelector.CompleteUnlock(req.Token, req.Context, V5Services.GetModeSnapshot());
-                    RefreshAll();
-                    return true;
-                }
-                if (SfxPlayer.instance) SfxPlayer.instance.PlaySfx(12);
-                modeSelector.CompleteRejected(req.Token, req.Context);
-                return false;
             }
             return false;
         }

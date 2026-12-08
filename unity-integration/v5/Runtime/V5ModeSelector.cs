@@ -27,7 +27,7 @@ namespace DragonArena.V5
         [SerializeField] private ScrollRect scroll;
         [SerializeField] private V5ModeScrollGuard scrollGuard;
 
-        private readonly ModeSelectionState state = new ModeSelectionState();
+        private readonly ModeSelectionState state = new ModeSelectionState(enforceReleasePolicy:true);
         private readonly Dictionary<ModeCard,CardBinding> map = new Dictionary<ModeCard,CardBinding>();
         private readonly Dictionary<Button,UnityEngine.Events.UnityAction> listeners =
             new Dictionary<Button,UnityEngine.Events.UnityAction>();
@@ -125,11 +125,11 @@ namespace DragonArena.V5
             if(!bound||!state.Refresh(snapshot))return false;
             Render(); return true;
         }
-        // verifiedEconomy must stay false until V5-26 has been integrated and verified.
         public void SetAvailability(bool navigation,bool verifiedEconomy,bool shop)
         {
             if(!bound)return;
-            state.SetAvailability(navigation,verifiedEconomy,shop); Render();
+            // Coin shop remains available; mode purchases are closed in this release.
+            state.SetAvailability(navigation,false,shop); Render();
         }
         public bool CompleteUnlock(long token,long context,ModeAccessSnapshot committed)
         {
@@ -174,7 +174,6 @@ namespace DragonArena.V5
             {
                 ModeCard mode=pair.Key;
                 Bind(pair.Value.play,()=>{if(CanCardClick())Submit(state.BeginPlay(mode));});
-                Bind(pair.Value.buy,()=>{if(CanCardClick())Submit(state.BeginBuy(mode));});
             }
             attached=true;
         }
@@ -197,18 +196,15 @@ namespace DragonArena.V5
             foreach(var pair in map)
             {
                 var card=pair.Value; var mode=pair.Key;
-                bool known=current!=null;
-                bool owned=known&&current.CanPlay(mode);
+                bool available=state.IsAvailable(mode);
                 card.title.text=ModeSelectionCatalog.Title(mode);
-                card.price.text=known&&!owned?ModeSelectionCatalog.Price(mode).ToString("N0")+" coins":string.Empty;
-                if (card.buyLabel) card.buyLabel.text = known && !owned
-                    ? "BUY FOR " + ModeSelectionCatalog.Price(mode).ToString("N0") + " COINS"
-                    : "BUY";
-                card.lockedOverlay.SetActive(known&&!owned);
-                card.play.gameObject.SetActive(owned);
-                card.buy.gameObject.SetActive(known&&!owned);
+                card.price.text=string.Empty;
+                if (card.buyLabel) card.buyLabel.text=string.Empty;
+                card.lockedOverlay.SetActive(!ModeReleasePolicy.IsPlayable(mode));
+                card.play.gameObject.SetActive(available);
+                card.buy.interactable=false;
+                card.buy.gameObject.SetActive(false);
                 card.play.interactable=active&&state.CanPlay(mode);
-                card.buy.interactable=active&&state.CanBuy(mode);
             }
         }
         private void OnEnable(){Attach();Render();}
