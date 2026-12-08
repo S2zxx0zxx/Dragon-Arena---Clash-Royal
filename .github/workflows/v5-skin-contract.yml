@@ -1,0 +1,22 @@
+name: V5 skin contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/HomeDashboardState.cs'
+      - 'unity-integration/v5/Runtime/SkinShopState.cs'
+      - 'unity-integration/v5/Runtime/V5SkinShop.cs'
+      - 'unity-integration/v5/REFERENCE_LAYOUT_R2.json'
+      - 'tools/v5/skin-tests/**'
+      - '.github/workflows/v5-skin-contract.yml'
+permissions:
+  contents: read
+jobs:
+  skin-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/skin-tests/SkinTests.csproj --configuration Release

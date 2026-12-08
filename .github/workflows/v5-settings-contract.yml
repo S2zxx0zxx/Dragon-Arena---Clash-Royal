@@ -1,0 +1,20 @@
+name: V5 settings contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/SettingsViewState.cs'
+      - 'unity-integration/v5/Runtime/V5SettingsPanel.cs'
+      - 'tools/v5/settings-tests/**'
+      - '.github/workflows/v5-settings-contract.yml'
+permissions:
+  contents: read
+jobs:
+  settings-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/settings-tests/SettingsTests.csproj --configuration Release

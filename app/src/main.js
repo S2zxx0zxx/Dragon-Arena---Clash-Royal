@@ -578,12 +578,13 @@ function drainArenaEvents() {
 }
 
 function loop(now) {
-  const dt = Math.min(0.1, Math.max(0.001, (now - lastTime) / 1000));
+  const rawDt = Math.max(0.001, (now - lastTime) / 1000);
+  const dt = Math.min(0.1, rawDt);
   lastTime = now;
-  fpsSmooth = fpsSmooth * 0.92 + (1 / dt) * 0.08;
+  fpsSmooth = fpsSmooth * 0.92 + (1 / rawDt) * 0.08;
 
-  if (activeScreen === 'arena' && fpsSmooth < 28) {
-    slowFrames++;
+  if (fpsSmooth < 28) {
+    slowFrames += rawDt > 0.08 ? 4 : 1;
     if (slowFrames > 90 && engine && engine.quality === 'ultra') { engine.quality = 'high'; slowFrames = 0; }
     else if (slowFrames > 140 && engine && engine.quality === 'high') { engine.quality = 'medium'; slowFrames = 0; }
   } else slowFrames = Math.max(0, slowFrames - 1);

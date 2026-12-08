@@ -1,0 +1,21 @@
+name: V5 audio contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/Runtime/SettingsViewState.cs'
+      - 'unity-integration/v5/Runtime/AudioLifecycleState.cs'
+      - 'unity-integration/v5/Runtime/V5AudioLifecycle.cs'
+      - 'tools/v5/audio-tests/**'
+      - '.github/workflows/v5-audio-contract.yml'
+permissions:
+  contents: read
+jobs:
+  audio-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/audio-tests/AudioTests.csproj --configuration Release

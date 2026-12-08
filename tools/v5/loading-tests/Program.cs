@@ -1,0 +1,50 @@
+using DragonArena.V5;
+
+int count = 0;
+void Check(bool ok, string name)
+{
+    if (!ok) throw new Exception("FAIL: " + name);
+    count++;
+    Console.WriteLine("PASS: " + name);
+}
+bool Equal(float a, float b) => Math.Abs(a - b) < 0.00001f;
+var state = new LoadingProgressState();
+Check(state.Phase == LoadingPhase.Idle && state.DisplayPercent(0) == -1, "idle has no fabricated percentage");
+Check(!state.MarkReady(0), "no readiness without attempt");
+long first = state.Begin();
+Check(first > 0 && state.IsActive, "start attempt");
+Check(state.Begin() == 0 && state.Attempt == first, "duplicate start rejected");
+Check(state.DisplayPercent(0) == -1, "unknown progress stays unknown");
+Check(!state.ReportNormalized(first, float.NaN), "NaN rejected");
+Check(!state.ReportNormalized(first, float.PositiveInfinity), "infinite progress rejected");
+Check(!state.ReportNormalized(first, -0.1f) && !state.ReportNormalized(first, 1.1f), "out of range rejected");
+Check(!state.ReportNormalized(first + 1, 0.5f), "wrong attempt ignored");
+Check(state.ReportNormalized(first, 0.4f) && Equal(state.Target, 0.4f), "real normalized progress");
+Check(state.ReportNormalized(first, 0.2f) && Equal(state.Target, 0.4f), "no progress regression");
+Check(state.DisplayPercent(0.9f) == 40, "percentage capped at reported work");
+Check(state.ReportNormalized(first, 1f) && Equal(state.Target, 0.99f), "not ready never reaches 100");
+Check(state.DisplayPercent(1f) == 99, "99 cap");
+Check(state.ReportPreparingScene(first) && state.Phase == LoadingPhase.PreparingScene, "preparing scene remains active");
+Check(!state.TryConsumeReady(first), "cannot acknowledge before readiness");
+Check(state.MarkFailed(first) && state.Phase == LoadingPhase.Failed, "actual failure terminal");
+Check(state.DisplayPercent(0.99f) == -1, "failed progress hidden");
+Check(!state.MarkReady(first) && !state.ReportNormalized(first, 0.5f), "late callbacks after failure rejected");
+long second = state.Begin();
+Check(second > first && state.Target == 0f && !state.HasProgress, "retry new attempt resets progress");
+Check(!state.MarkFailed(first) && !state.MarkReady(first), "stale old attempt callbacks ignored");
+Check(state.ReportSceneLoad(second, 0.45f) && Equal(state.Target, 0.5f), "scene load normalization");
+Check(state.ReportSceneLoad(second, 0.9f) && Equal(state.Target, 0.99f), "activation boundary not readiness");
+Check(!state.ReportSceneLoad(second, float.NaN), "invalid scene sample rejected");
+Check(state.MarkReady(second) && state.DisplayPercent(0) == 100, "owner ready signal completes");
+Check(state.TryConsumeReady(second) && !state.TryConsumeReady(second), "once-only readiness acknowledgment");
+Check(!state.MarkFailed(second) && !state.MarkReady(second), "terminal ready immutable");
+long third = state.Begin();
+Check(third > second && !state.TryConsumeReady(second), "new attempt isolates acknowledgments");
+Check(Equal(LoadingProgressState.AdvanceDisplay(0f, 0.4f, 0.1f, 2f), 0.2f), "smooth actual progress");
+Check(Equal(LoadingProgressState.AdvanceDisplay(0.2f, 0.4f, 100f, 2f), 0.4f), "no overshoot after pause");
+Check(Equal(LoadingProgressState.AdvanceDisplay(0.8f, 0.4f, 1f, 2f), 0.4f), "display cannot exceed actual target");
+Check(Equal(LoadingProgressState.AdvanceDisplay(0.2f, 0.4f, float.NaN, 2f), 0.2f), "invalid time ignored");
+Check(Equal(LoadingProgressState.AdvanceDisplay(0.2f, 0.4f, 1f, 0f), 0.2f), "zero smoothing speed safe");
+Check(Equal(LoadingProgressState.AdvanceDisplay(float.NaN, 0.4f, 0.1f, 2f), 0.2f), "invalid display repaired");
+Check(Equal(LoadingProgressState.AdvanceDisplay(0.2f, float.NaN, 1f, 2f), 0f), "invalid target safe");
+Console.WriteLine($"All {count} loading-state assertions passed; Unity view/scene integration not tested.");

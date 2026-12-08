@@ -29,7 +29,7 @@ Old `CrystalArena` and `CrystalRenderer` use GLB assets restored from packed fil
 
 ## Import execution review
 - Live main matched bf3ccb1b311a6be7ec8a321fac23a99774bed586; no open PRs at inspection.
-- Reviewed old asset restoration, mesh generators, server and workflows. All depended on the retired GLB runtime; none are dependencies of the new static procedural runtime. Removed legacy tools, packs, tests, QA output and self-applying patch workflow. Old docs archived under docs/legacy/v0.9.2; all previous source remains in Git history. No license or governance files were present in the baseline tree.
+- Reviewed old asset restoration, mesh generators, server and workflows. All depended on the retired GLB runtime; none are dependencies of the new static procedural runtime. Removed legacy tools, packs, tests, QA output and self-applying patch workflow. Old docs remain available in the [pinned v0.9.2 archive](https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/tree/cf5bbb961fb2119781312d2a2d72dcd6ae9ef8fd/docs/legacy/v0.9.2); all previous source remains in Git history. No license or governance files were present in the baseline tree.
 - Five supplied unit groups passed locally. Static validation initially failed on Windows CP1252; explicit UTF-8 reads fix the failure without removing assertions.
 - Both PR workflows explicitly check out the PR head SHA. Existing v3 release is a publication failure, never a silently successful replacement.
 - Legacy parity gaps remain: 14 legacy test files and custom GLB fidelity are not equivalent to the five procedural test groups. Legacy save migration, online multiplayer, real billing, production security, TWA verification and physical Android QA are unverified. Release is a debug test preview.

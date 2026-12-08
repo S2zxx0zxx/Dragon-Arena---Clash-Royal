@@ -1,0 +1,21 @@
+name: V5 home contract tests
+on:
+  pull_request:
+    paths:
+      - 'unity-integration/v5/REFERENCE_LAYOUT_R2.json'
+      - 'unity-integration/v5/Runtime/HomeDashboardState.cs'
+      - 'unity-integration/v5/Runtime/V5HomeDashboard.cs'
+      - 'tools/v5/home-tests/**'
+      - '.github/workflows/v5-home-contract.yml'
+permissions:
+  contents: read
+jobs:
+  home-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/v5/home-tests/HomeTests.csproj --configuration Release
