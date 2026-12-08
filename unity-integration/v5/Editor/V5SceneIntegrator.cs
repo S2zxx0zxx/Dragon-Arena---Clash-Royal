@@ -42,6 +42,40 @@ namespace DragonArena.EditorTools
             return AssetDatabase.LoadAssetAtPath<Sprite>("Assets/SnakeWarzIO/Textures/" + relPath);
         }
 
+        // Private user-supplied crops are inputs to the licensed Unity handoff,
+        // not a public repository dependency. Require all five or use the stock set.
+        private static Sprite LoadModeArtwork(ModeCard mode)
+        {
+            var path = "Assets/DragonArena/ModeArtwork/" + mode + ".png";
+            if (!System.IO.File.Exists(path)) return null;
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (!importer) throw new InvalidOperationException("Mode artwork was not imported: " + path);
+            const string platform = "Android";
+            var android = importer.GetPlatformTextureSettings(platform);
+            if (importer.textureType != TextureImporterType.Sprite ||
+                importer.spriteImportMode != SpriteImportMode.Single ||
+                importer.mipmapEnabled || importer.isReadable || importer.maxTextureSize != 512 ||
+                importer.wrapMode != TextureWrapMode.Clamp || !android.overridden ||
+                android.maxTextureSize != 512 || android.format != TextureImporterFormat.ETC2_RGB4)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = false;
+                importer.isReadable = false;
+                importer.maxTextureSize = 512;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                android.overridden = true;
+                android.maxTextureSize = 512;
+                android.format = TextureImporterFormat.ETC2_RGB4;
+                android.compressionQuality = 75;
+                importer.SetPlatformTextureSettings(android);
+                importer.SaveAndReimport();
+            }
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (!sprite) throw new InvalidOperationException("Mode artwork sprite missing: " + path);
+            return sprite;
+        }
+
         private static Sprite CreateSolidSprite()
         {
             // Reuse an existing white UI texture so no orphan runtime-only assets remain unreferenced.
@@ -960,6 +994,13 @@ namespace DragonArena.EditorTools
                 { ModeCard.BattleRoyale, "OUTLAST THE OTHER SNAKES" }
             };
             var modes = new[] { ModeCard.QuickPlay, ModeCard.Infinity, ModeCard.BossHunt, ModeCard.Ghetto, ModeCard.BattleRoyale };
+            var artwork = modes.ToDictionary(mode => mode, LoadModeArtwork);
+            var artworkCount = artwork.Values.Count(sprite => sprite != null);
+            if (artworkCount != 0 && artworkCount != modes.Length)
+                throw new InvalidOperationException("Import all five ModeArtwork PNGs, not a partial set.");
+            if (artworkCount == 0 && Environment.GetEnvironmentVariable("DRAGON_ARENA_REQUIRE_MODE_ARTWORK") == "1")
+                throw new InvalidOperationException("Private ModeArtwork inputs are required for this QA build.");
+            if (artworkCount == modes.Length) Debug.Log("V5_MODE_ARTWORK_IMPORTED_5");
             var bindings = new List<V5ModeSelector.CardBinding>();
             foreach (var mode in modes)
             {
@@ -983,43 +1024,63 @@ namespace DragonArena.EditorTools
                 glowImage.raycastTarget = false;
                 EnsureComponent<V5ModeCardAmbience>(glow).Configure(glowImage, (int)mode);
 
+                var cardArt = artwork[mode];
+                glow.SetActive(!cardArt);
                 var iconGo = EnsureChild(cardRt, "Icon");
+                iconGo.transform.SetSiblingIndex(1);
                 var iconImg = EnsureComponent<Image>(iconGo);
-                iconImg.sprite = LoadSprite(cardSprites[mode]);
+                iconImg.sprite = cardArt ? cardArt : LoadSprite(cardSprites[mode]);
+                iconImg.type = Image.Type.Simple;
+                iconImg.color = Color.white;
+                iconImg.raycastTarget = false;
                 iconImg.preserveAspect = true;
-                SetAnchors(iconGo.GetComponent<RectTransform>(), new HomeBounds(0.28f, 0.49f, 0.72f, 0.76f));
+                SetAnchors(iconGo.GetComponent<RectTransform>(), cardArt
+                    ? new HomeBounds(0.025f, 0.35f, 0.975f, 0.98f)
+                    : new HomeBounds(0.28f, 0.42f, 0.72f, 0.76f));
 
                 var titleTxt = CreateText(cardRt, "Title", ModeSelectionCatalog.Title(mode), 38, Color.white);
                 SetAnchors(titleTxt.GetComponent<RectTransform>(), new HomeBounds(0.06f, 0.76f, 0.94f, 0.95f));
+                titleTxt.enabled = !cardArt; // The private crop already contains its matching title ribbon.
 
-                var note = Flat(cardRt, "ModeDetails", new HomeBounds(0.10f, 0.245f, 0.90f, 0.475f),
-                    new Color(0.04f, 0.04f, 0.10f, 0.79f));
-                var details = CreateText(note.transform, "Description", descriptions[mode], 29, Color.white);
-                SetAnchors(details.rectTransform, new HomeBounds(0.045f, 0.04f, 0.955f, 0.96f));
+                var note = Flat(cardRt, "ModeDetails", new HomeBounds(0.05f, 0.216f, 0.95f, 0.35f),
+                    new Color(0.04f, 0.04f, 0.10f, 0.85f));
+                note.sprite = ArcadeFrame();
+                note.type = Image.Type.Sliced;
+                var details = CreateText(note.transform, "Description", descriptions[mode], 26, Color.white);
+                SetAnchors(details.rectTransform, new HomeBounds(0.045f, 0.05f, 0.955f, 0.95f));
 
                 var priceTxt = CreateText(cardRt, "Price", string.Empty, 30, Gold);
                 priceTxt.enabled = false; // The authoritative price is printed on Buy instead.
 
                 // Locked overlay MUST be a separate child, NOT an ancestor of play/buy
                 var lockedOverlay = EnsureChild(cardRt, "LockedOverlay");
-                SetAnchors(lockedOverlay.GetComponent<RectTransform>(), new HomeBounds(0.025f, 0.235f, 0.975f, 0.975f));
-                var dimImg = EnsureComponent<Image>(lockedOverlay);
-                dimImg.color = new Color(0.015f, 0.02f, 0.06f, 0.73f);
-                dimImg.raycastTarget = false;
+                SetAnchors(lockedOverlay.GetComponent<RectTransform>(), new HomeBounds(0f, 0f, 1f, 1f));
+                var oldDim = lockedOverlay.GetComponent<Image>();
+                if (oldDim) oldDim.enabled = false;
+                var shade = Flat(lockedOverlay.transform, "ArtShade", new HomeBounds(0.025f, 0.35f, 0.975f, 0.98f),
+                    new Color(0.015f, 0.02f, 0.06f, 0.54f));
+                shade.sprite = ArcadeFrame();
+                shade.type = Image.Type.Sliced;
+                shade.transform.SetAsFirstSibling();
                 lockedOverlay.transform.SetAsLastSibling();
-                var symbol = Flat(lockedOverlay.transform, "Padlock", new HomeBounds(0.40f, 0.38f, 0.60f, 0.73f), Color.clear);
+                var symbol = Flat(lockedOverlay.transform, "Padlock", new HomeBounds(0.43f, 0.56f, 0.57f, 0.87f), Color.clear);
                 Flat(symbol.transform, "Shackle", new HomeBounds(0.22f, 0.48f, 0.78f, 1f), Paper);
                 Flat(symbol.transform, "Opening", new HomeBounds(0.35f, 0.47f, 0.65f, 0.84f), Ink);
                 Flat(symbol.transform, "LockBase", new HomeBounds(0.12f, 0f, 0.88f, 0.57f), Paper);
                 Flat(symbol.transform, "Keyhole", new HomeBounds(0.44f, 0.12f, 0.56f, 0.38f), Ink);
-                var lockLbl = CreateText(lockedOverlay.transform, "LockedLabel", "LOCKED", 36, Color.white);
-                SetAnchors(lockLbl.rectTransform, new HomeBounds(0.05f, 0.06f, 0.95f, 0.34f));
+                var lockPill = Flat(lockedOverlay.transform, "LockPill", new HomeBounds(0.14f, 0.038f, 0.86f, 0.198f), Ink);
+                lockPill.sprite = ArcadeFrame();
+                lockPill.type = Image.Type.Sliced;
+                var obsoleteLabel = lockedOverlay.transform.Find("LockedLabel");
+                if (obsoleteLabel) obsoleteLabel.gameObject.SetActive(false);
+                var lockLbl = CreateText(lockPill.transform, "LockedLabel", "LOCKED", 31, Paper);
+                SetAnchors(lockLbl.rectTransform, new HomeBounds(0.05f, 0.08f, 0.95f, 0.92f));
 
                 var playBtn = CreateStyledButton(cardRt, "PlayBtn", "PLAY", LoadSprite("UI/button_green.png"), Color.white, 36);
-                SetAnchors(playBtn.GetComponent<RectTransform>(), new HomeBounds(0.12f, 0.04f, 0.88f, 0.24f));
+                SetAnchors(playBtn.GetComponent<RectTransform>(), new HomeBounds(0.12f, 0.036f, 0.88f, 0.202f));
 
                 var buyBtn = CreateStyledButton(cardRt, "BuyBtn", "BUY", LoadSprite("UI/button_orange.png"), Color.white, 35);
-                SetAnchors(buyBtn.GetComponent<RectTransform>(), new HomeBounds(0.12f, 0.04f, 0.88f, 0.24f));
+                SetAnchors(buyBtn.GetComponent<RectTransform>(), new HomeBounds(0.12f, 0.036f, 0.88f, 0.202f));
 
                 bindings.Add(new V5ModeSelector.CardBinding
                 {

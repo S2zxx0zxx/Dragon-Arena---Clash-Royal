@@ -30,10 +30,11 @@ var inf=ModeSelectionLayout.Card(ModeCard.Infinity);
 var boss=ModeSelectionLayout.Card(ModeCard.BossHunt);
 var ghetto=ModeSelectionLayout.Card(ModeCard.Ghetto);
 var br=ModeSelectionLayout.Card(ModeCard.BattleRoyale);
-Check(Near(qp.XMin,inf.XMin)&&Near(qp.XMax,inf.XMax)&&qp.YMin>inf.YMax,"left stack");
-Check(Near(boss.YMin,inf.YMin)&&Near(boss.YMax,qp.YMax),"boss spans rows");
-Check(Near(ghetto.XMin,br.XMin)&&Near(ghetto.XMax,br.XMax)&&ghetto.YMin>br.YMax,"right stack");
-Check(Near(qp.XMin,15f/1536f)&&Near(br.XMax,1521f/1536f),"reflow uses full horizontal area");
+Check(Near(qp.YMin,boss.YMin)&&Near(boss.YMin,ghetto.YMin)&&Near(qp.YMax,ghetto.YMax),"three cards across top");
+Check(qp.XMax<boss.XMin&&boss.XMax<ghetto.XMin,"upper card order");
+Check(Near(inf.YMin,br.YMin)&&Near(inf.YMax,br.YMax)&&inf.XMax<br.XMin,"two cards across bottom");
+Check(br.YMax<qp.YMin&&br.YMin>ModeSelectionLayout.Scrollbar.YMax,"rows and scrollbar remain separated");
+Check(Near(qp.XMin,40f/1672f)&&Near(ghetto.XMax,1632f/1672f),"upper row fits reference margins");
 using var doc=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"REFERENCE_LAYOUT_R2.json")));
 var anchors=doc.RootElement.GetProperty("anchors").EnumerateArray().Where(x=>x.GetProperty("screen").GetString()=="MODES").ToDictionary(x=>x.GetProperty("element").GetString());
 foreach(var item in new[]{("Back",ModeSelectionLayout.Back),("Title",ModeSelectionLayout.Title),("Coins",ModeSelectionLayout.Coins),("Scrollbar",ModeSelectionLayout.Scrollbar)})
@@ -97,4 +98,20 @@ s.SetAvailability(true,false,true);
 var back=s.BeginBack();
 Check(back!=null&&back.Token>old.Token&&!s.CompleteRejected(old.Token,1),"new token isolated");
 Check(s.CompleteRoute(back.Token,2),"new context independent route");
+// The current release policy is independent of purchases, migration and balance.
+var restricted=new ModeSelectionState(enforceReleasePolicy:true);
+Check(restricted.SwitchContext(1)&&restricted.Refresh(S(1,0,0)),"new release profile with zero coins");
+restricted.SetAvailability(true,true,true);
+Check(restricted.IsAvailable(ModeCard.QuickPlay)&&restricted.IsAvailable(ModeCard.BattleRoyale),"both release modes visible to fresh profile");
+Check(restricted.CanPlay(ModeCard.BattleRoyale)&&!restricted.Current.CanPlay(ModeCard.BattleRoyale),"free Royale does not grant durable ownership");
+Check(restricted.CanShop,"global shop remains available");
+var royalePlay=restricted.BeginPlay(ModeCard.BattleRoyale);
+Check(royalePlay!=null&&royalePlay.QuotedPrice==0&&restricted.CompleteRoute(royalePlay.Token,1),"Royale starts without purchase");
+var migrated=S(1,1,2000,ModeCard.BossHunt,ModeCard.Ghetto,ModeCard.BattleRoyale);
+Check(restricted.Refresh(migrated)&&modes.All(migrated.CanPlay),"migrated entitlements preserved unmodified");
+foreach(var mode in new[]{ModeCard.Infinity,ModeCard.BossHunt,ModeCard.Ghetto})
+    Check(!restricted.IsAvailable(mode)&&restricted.BeginPlay(mode)==null&&restricted.BeginBuy(mode)==null,
+        "closed even if grandfathered: "+mode);
+Check(!ModeReleasePolicy.IsPlayable((ModeCard)99)&&!restricted.CanBuy(ModeCard.BattleRoyale),"unknown mode and all purchases blocked");
+Check(restricted.Current.Coins==2000&&ReferenceEquals(restricted.Current,migrated),"release projection did not debit or replace save");
 Console.WriteLine($"All {count} mode assertions passed; Unity and real economy not tested.");
