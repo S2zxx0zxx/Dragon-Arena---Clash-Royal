@@ -24,12 +24,65 @@ namespace DragonArena.EditorTools
         private static void Require(bool ok,string reason)
         {if(!ok)throw new InvalidOperationException(reason);}
         private static readonly string[] Scenes={"Init","Menu","Game","Skins"};
-        public static void Build()
+        // Read-only release preflight: no identity changes, signing inputs or artifacts.
+        public static void ValidateNativeSource()
         {
-            Require(Required("DRAGON_ARENA_V5_BUILD_AUTHORIZED")=="YES","Explicit local build authorization required.");
             Require(Application.unityVersion=="6000.6.10f1","Verified Unity 6 editor required.");
             Require(EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android,"Android build target required.");
             Require(!EditorApplication.isCompiling&&!EditorApplication.isUpdating,"Editor must be ready.");
+            Require(!EditorUserBuildSettings.development&&!EditorUserBuildSettings.allowDebugging,
+                "Development/debug build flags forbidden.");
+            var defines=PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android).Split(';').Select(s=>s.Trim());
+            Require(!defines.Contains("DRAGON_ARENA_QA_FIXTURE"),"Remove the QA fixture define before a release build.");
+            Require((int)PlayerSettings.Android.minSdkVersion==26&&(int)PlayerSettings.Android.targetSdkVersion==36,
+                "Explicit min26/target36 required.");
+            Require(PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android)==ScriptingImplementation.IL2CPP,
+                "IL2CPP required.");
+            var abi=PlayerSettings.Android.targetArchitectures;
+            Require((abi&AndroidArchitecture.ARM64)!=0&&(abi&AndroidArchitecture.ARMv7)!=0,
+                "Preserve ARM64 and ARMv7.");
+            var actual=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
+            Require(actual.SequenceEqual(Scenes.Select(s=>"Assets/SnakeWarzIO/_Scenes/"+s+".unity"))&&actual.All(File.Exists),
+                "Verified scene order required.");
+            // The recovered QA validator checks actual private scene and prefab references.
+            var validate=typeof(PreviewBuild).GetMethod("ValidateQA",BindingFlags.Public|BindingFlags.Static,
+                null,Type.EmptyTypes,null);
+            Require(validate!=null,"Verified private PreviewBuild.ValidateQA missing.");
+            validate.Invoke(null,null);
+            Debug.Log("V5_NATIVE_RELEASE_PREFLIGHT_PASS (source and configuration only; no signing).");
+        }
+        // Local packaging proof only. Deliberately uses the non-production app ID
+        // and default QA signer; the result must never be submitted to Play.
+        public static void BuildQaPackagingProbe()
+        {
+            ValidateNativeSource();
+            Require(PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android)=="io.dragonarena.unityqa"&&
+                !PlayerSettings.Android.useCustomKeystore,"QA probe requires the QA application ID and no custom signer.");
+            string output=Required("DRAGON_ARENA_V5_QA_BUNDLE");
+            Require(Path.IsPathRooted(output)&&Path.GetFileName(output).EndsWith("-NOT-FOR-PLAY.aab",StringComparison.OrdinalIgnoreCase)&&
+                !File.Exists(output)&&Directory.Exists(Path.GetDirectoryName(output)),"Fresh absolute -NOT-FOR-PLAY.aab path required.");
+            var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
+            bool oldBundle=EditorUserBuildSettings.buildAppBundle;
+            try
+            {
+                EditorUserBuildSettings.buildAppBundle=true;
+                var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
+                    scenes=scenes,locationPathName=output,target=BuildTarget.Android,options=BuildOptions.None
+                });
+                Require(report.summary.result==BuildResult.Succeeded&&File.Exists(output)&&new FileInfo(output).Length>0,
+                    "QA bundle packaging failed.");
+                Debug.Log("V5_QA_AAB_PROBE_PASS (not eligible for Play upload).");
+            }
+            finally
+            {
+                EditorUserBuildSettings.buildAppBundle=oldBundle;
+            }
+        }
+
+        public static void Build()
+        {
+            Require(Required("DRAGON_ARENA_V5_BUILD_AUTHORIZED")=="YES","Explicit local build authorization required.");
+            ValidateNativeSource();
             string output=Required("DRAGON_ARENA_V5_AAB");
             Require(Path.IsPathRooted(output)&&output.EndsWith(".aab",StringComparison.OrdinalIgnoreCase)&&
                 !File.Exists(output)&&Directory.Exists(Path.GetDirectoryName(output)),"Fresh absolute AAB output required.");
@@ -48,27 +101,10 @@ namespace DragonArena.EditorTools
             string storePass=Required("DRAGON_ARENA_KEYSTORE_PASS");
             string keyPass=Required("DRAGON_ARENA_KEY_PASS");
 
-            // Preserve original private R4 validation rather than use the old
-            // public 2021 QA method. Require the exact recovered private entry.
-            var validate=typeof(PreviewBuild).GetMethod("ValidateQA",BindingFlags.Public|BindingFlags.Static,
-                null,Type.EmptyTypes,null);
-            Require(validate!=null,"Verified private PreviewBuild.ValidateQA missing.");
-            validate.Invoke(null,null);
             Require(PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android)==package&&
                 PlayerSettings.bundleVersion==version&&PlayerSettings.Android.bundleVersionCode==code,
                 "Preconfigured production identity mismatch.");
-            Require((int)PlayerSettings.Android.minSdkVersion==26&&(int)PlayerSettings.Android.targetSdkVersion==36,
-                "Explicit min26/target36 required.");
-            Require(PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android)==ScriptingImplementation.IL2CPP,
-                "IL2CPP required.");
-            var abi=PlayerSettings.Android.targetArchitectures;
-            Require((abi&AndroidArchitecture.ARM64)!=0&&(abi&AndroidArchitecture.ARMv7)!=0,
-                "Preserve ARM64 and ARMv7.");
-            Require(!EditorUserBuildSettings.development&&!EditorUserBuildSettings.allowDebugging,
-                "Development/debug build flags forbidden.");
             var actual=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
-            Require(actual.SequenceEqual(Scenes.Select(s=>"Assets/SnakeWarzIO/_Scenes/"+s+".unity"))&&actual.All(File.Exists),
-                "Verified scene order required.");
 
             bool oldBundle=EditorUserBuildSettings.buildAppBundle,oldCustom=PlayerSettings.Android.useCustomKeystore;
             string oldStore=PlayerSettings.Android.keystoreName,oldAlias=PlayerSettings.Android.keyaliasName;
