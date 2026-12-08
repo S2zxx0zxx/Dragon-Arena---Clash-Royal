@@ -16,6 +16,7 @@ namespace DragonArena.EditorTools
     {
         private const string SceneRoot = "Assets/SnakeWarzIO/_Scenes/";
         private static Font cachedFont;
+        private static Sprite arcadeFrame;
         private static readonly Vector2 ShopCardSize = new Vector2(278f, 620f);
         private static readonly Color FooterFill = new Color(0.11f, 0.21f, 0.34f, 1f);
 
@@ -158,9 +159,85 @@ namespace DragonArena.EditorTools
             var fill = Flat(region, "V5TitleFill", new HomeBounds(0.008f, 0.055f, 0.992f, 0.96f),
                 new Color(0.07f, 0.37f, 0.73f));
             fill.transform.SetSiblingIndex(1);
-            var title = CreateText(region, "Title", caption, 48, Gold);
+            edge.sprite = ArcadeFrame();
+            edge.type = Image.Type.Sliced;
+            fill.sprite = ArcadeFrame();
+            fill.type = Image.Type.Sliced;
+            var title = CreateText(region, "Title", caption, caption.Length > 15 ? 35 : 46, Gold);
+            title.horizontalOverflow = HorizontalWrapMode.Overflow;
             SetAnchors(title.rectTransform, new HomeBounds(0.025f, 0.06f, 0.975f, 0.94f));
             title.transform.SetAsLastSibling();
+        }
+
+        private static Sprite ArcadeFrame()
+        {
+            if (arcadeFrame) return arcadeFrame;
+            const string folder = "Assets/DragonArena/V5GeneratedUI";
+            const string asset = folder + "/RoundedFrame.png";
+            if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/DragonArena", "V5GeneratedUI");
+            arcadeFrame = AssetDatabase.LoadAssetAtPath<Sprite>(asset);
+            if (arcadeFrame) return arcadeFrame;
+            const int size = 64;
+            const float radius = 11f;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            try
+            {
+                var pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = Mathf.Max(0f, Mathf.Abs(x + 0.5f - size * 0.5f) - (size * 0.5f - radius));
+                    float dy = Mathf.Max(0f, Mathf.Abs(y + 0.5f - size * 0.5f) - (size * 0.5f - radius));
+                    float alpha = Mathf.Clamp01(radius + 0.45f - Mathf.Sqrt(dx * dx + dy * dy));
+                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(alpha * 255f));
+                }
+                texture.SetPixels32(pixels);
+                texture.Apply();
+                System.IO.File.WriteAllBytes(asset, texture.EncodeToPNG());
+                AssetDatabase.ImportAsset(asset, ImportAssetOptions.ForceSynchronousImport);
+                var importer = AssetImporter.GetAtPath(asset) as TextureImporter;
+                if (!importer) throw new InvalidOperationException("Could not import generated arcade frame.");
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spriteBorder = new Vector4(13, 13, 13, 13);
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+                arcadeFrame = AssetDatabase.LoadAssetAtPath<Sprite>(asset);
+                if (!arcadeFrame) throw new InvalidOperationException("Generated arcade frame is missing.");
+                return arcadeFrame;
+            }
+            finally { UnityEngine.Object.DestroyImmediate(texture); }
+        }
+
+        private static void InventoryBadge(RectTransform slot, Image icon, Text count)
+        {
+            var ring = Flat(slot, "V5InventoryRing", new HomeBounds(0.08f, 0.07f, 0.86f, 0.98f), Color.white);
+            ring.sprite = LoadSprite("UI/Border.png");
+            ring.preserveAspect = true;
+            ring.transform.SetAsFirstSibling();
+            SetAnchors(icon.rectTransform, new HomeBounds(0.18f, 0.26f, 0.78f, 0.81f));
+            var badge = Flat(slot, "V5InventoryCountBg", new HomeBounds(0.59f, 0.02f, 0.94f, 0.46f),
+                new Color(0.89f, 0.50f, 0.06f));
+            badge.sprite = ArcadeFrame();
+            badge.type = Image.Type.Sliced;
+            badge.transform.SetSiblingIndex(count.transform.GetSiblingIndex());
+            count.fontSize = 28;
+            count.resizeTextMaxSize = 28;
+            SetAnchors(count.rectTransform, new HomeBounds(0.60f, 0.02f, 0.93f, 0.46f));
+        }
+
+        private static void WalletArtwork(RectTransform root, Text coins)
+        {
+            var icon = Flat(root, "V5WalletCoin", new HomeBounds(0.01f, -0.03f, 0.30f, 1.03f), Color.white);
+            icon.sprite = LoadSprite("Menu/Coin-v1.png");
+            icon.preserveAspect = true;
+            coins.fontSize = 32;
+            coins.resizeTextMaxSize = 32;
+            coins.color = Color.white;
+            coins.alignment = TextAnchor.MiddleRight;
+            SetAnchors(coins.rectTransform, new HomeBounds(0.29f, 0.05f, 0.74f, 0.95f));
         }
 
         private static void StyleStoreCard(RectTransform card, Color artTint)
@@ -169,9 +246,9 @@ namespace DragonArena.EditorTools
             outline.effectColor = Ink;
             outline.effectDistance = new Vector2(3f, -3f);
             var frame = EnsureComponent<Image>(card.gameObject);
-            frame.sprite = LoadSprite("NewUI/CardFrame01.png");
+            frame.sprite = ArcadeFrame();
             frame.type = Image.Type.Sliced;
-            frame.color = Paper;
+            frame.color = new Color(1f, 0.995f, 0.965f);
             var artBase = Flat(card, "V5ArtworkWell", new HomeBounds(0.055f, 0.40f, 0.945f, 0.955f), artTint);
             artBase.transform.SetAsFirstSibling();
         }
@@ -353,8 +430,16 @@ namespace DragonArena.EditorTools
             Place("PlayerDataLeft", HomeRegion.Profile);
             Place("Logo", HomeRegion.Logo);
             var heroLogo = canvas.Find("Logo") as RectTransform;
-            if (heroLogo)
-                SetAnchors(heroLogo, new HomeBounds(0.40f, 0.66f, 0.60f, 0.97f));
+            var logoArt = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/DragonArena/Branding/DragonArenaLogo.png");
+            if (logoArt)
+            {
+                if (heroLogo) heroLogo.gameObject.SetActive(false);
+                var hero = Flat(canvas, "V5HomeBrandTop", new HomeBounds(0.355f, 0.675f, 0.645f, 0.985f), Color.white);
+                hero.sprite = logoArt;
+                hero.preserveAspect = true;
+                // Behind the separate full-screen modals, above the lobby art.
+                hero.transform.SetSiblingIndex(heroLogo ? heroLogo.GetSiblingIndex() : 1);
+            }
             Place("AudioSettingsButton", HomeRegion.Audio);
             Place("WheelOfFortuneGroup", HomeRegion.SpinWheel);
             Place("HelpButton", HomeRegion.HowToPlay);
@@ -711,7 +796,7 @@ namespace DragonArena.EditorTools
             rootRt.offsetMax = Vector2.zero;
 
             var backReg = EnsureChild(rootRt, "V5ModeBack").GetComponent<RectTransform>();
-            var backBtn = CreateStyledButton(backReg, "Button", "BACK", LoadSprite("UI/button_orange.png"), Color.white, 20);
+            var backBtn = CreateStyledButton(backReg, "Button", "BACK", LoadSprite("UI/button_gray.png"), Color.white, 44);
             SetAnchors(backBtn.GetComponent<RectTransform>(), new HomeBounds(0f, 0f, 1f, 1f));
 
             var titleReg = EnsureChild(rootRt, "V5ModeTitle").GetComponent<RectTransform>();
@@ -724,7 +809,8 @@ namespace DragonArena.EditorTools
             coinsBg.type = Image.Type.Sliced;
             var coinsLbl = CreateText(coinsReg, "CoinsLabel", "0", 20, Color.yellow);
             SetAnchors(coinsLbl.GetComponent<RectTransform>(), new HomeBounds(0.05f, 0.1f, 0.72f, 0.9f));
-            var shopBtn = CreateStyledButton(coinsReg, "ShopPlus", "+", LoadSprite("UI/button_green.png"), Color.white, 20);
+            WalletArtwork(coinsReg, coinsLbl);
+            var shopBtn = CreateStyledButton(coinsReg, "ShopPlus", "+", LoadSprite("UI/button_purple.png"), Color.white, 38);
             SetAnchors(shopBtn.GetComponent<RectTransform>(), new HomeBounds(0.75f, 0.1f, 0.98f, 0.9f));
 
             var scrollBarReg = EnsureChild(rootRt, "V5ModeScrollThumb").GetComponent<RectTransform>();
@@ -876,7 +962,7 @@ namespace DragonArena.EditorTools
 
             var backReg = EnsureChild(mainHolder, "BackRegion").GetComponent<RectTransform>();
             SetAnchors(backReg, BoosterShopLayout.Back);
-            backBtn = CreateStyledButton(backReg, "BackBtn", "BACK", LoadSprite("UI/button_orange.png"), Color.white, 20);
+            backBtn = CreateStyledButton(backReg, "BackBtn", "BACK", LoadSprite("UI/button_gray.png"), Color.white, 44);
             SetAnchors(backBtn.GetComponent<RectTransform>(), new HomeBounds(0f, 0f, 1f, 1f));
 
             var titleReg = EnsureChild(mainHolder, "TitleRegion").GetComponent<RectTransform>();
@@ -891,7 +977,8 @@ namespace DragonArena.EditorTools
             coinsBg.type = Image.Type.Sliced;
             coinsLbl = CreateText(coinsReg, "CoinsLabel", "0", 20, Color.yellow);
             SetAnchors(coinsLbl.GetComponent<RectTransform>(), new HomeBounds(0.05f, 0.1f, 0.72f, 0.9f));
-            shopPlusBtn = CreateStyledButton(coinsReg, "ShopBtn", "+", LoadSprite("UI/button_green.png"), Color.white, 20);
+            WalletArtwork(coinsReg, coinsLbl);
+            shopPlusBtn = CreateStyledButton(coinsReg, "ShopBtn", "+", LoadSprite("UI/button_purple.png"), Color.white, 38);
             SetAnchors(shopPlusBtn.GetComponent<RectTransform>(), new HomeBounds(0.75f, 0.1f, 0.98f, 0.9f));
 
             statusLbl = CreateText(mainHolder, "StatusLabel", string.Empty, 16, Color.yellow);
@@ -926,7 +1013,7 @@ namespace DragonArena.EditorTools
                 icoImg.preserveAspect = true;
                 SetAnchors(ico.GetComponent<RectTransform>(), new HomeBounds(0.05f, 0.15f, 0.45f, 0.85f));
                 var cnt = CreateText(slot, "Count", "x0", 18, Color.white);
-                SetAnchors(cnt.GetComponent<RectTransform>(), new HomeBounds(0.45f, 0.1f, 0.95f, 0.9f));
+                InventoryBadge(slot, icoImg, cnt);
                 invBindings.Add(new V5BoosterShop.InventoryBinding { kind = (HudBooster)i, count = cnt });
             }
 
@@ -1061,7 +1148,7 @@ namespace DragonArena.EditorTools
                 icoImg.preserveAspect = true;
                 SetAnchors(ico.GetComponent<RectTransform>(), new HomeBounds(0.05f, 0.15f, 0.45f, 0.85f));
                 countLabels[i] = CreateText(slot, "Count", "x0", 18, Color.white);
-                SetAnchors(countLabels[i].GetComponent<RectTransform>(), new HomeBounds(0.45f, 0.1f, 0.95f, 0.9f));
+                InventoryBadge(slot, icoImg, countLabels[i]);
             }
 
             var restoreBtn = CreateStyledButton(root, "RestoreBtn", "Restore", LoadSprite("UI/button_blue.png"), Color.white, 16);
@@ -1109,7 +1196,7 @@ namespace DragonArena.EditorTools
             SetAnchors(freeArt.GetComponent<RectTransform>(), new HomeBounds(0.14f, 0.60f, 0.86f, 0.90f));
             var fp = CreateText(freeCard, "Desc", "100 Coins (Video)", 25, Color.yellow);
             StyleInfoStrip(fp, new HomeBounds(0.055f, 0.17f, 0.945f, 0.26f));
-            var freeBtn = CreateStyledButton(freeCard, "FreeBtn", "Watch", LoadSprite("UI/button_green.png"), Color.white, 35);
+            var freeBtn = CreateStyledButton(freeCard, "FreeBtn", "WATCH NOW", LoadSprite("UI/button_green.png"), Color.white, 35);
             SetAnchors(freeBtn.GetComponent<RectTransform>(), new HomeBounds(0.055f, 0.025f, 0.945f, 0.15f));
 
             var offerArts = new[]
@@ -1202,7 +1289,7 @@ namespace DragonArena.EditorTools
 
             var title = CreateText(mh, "Title", "CLOUD BACKUP", 42, Ink);
             SetAnchors(title.rectTransform, new HomeBounds(0.06f, 0.81f, 0.94f, 0.95f));
-            var statusLbl = CreateText(mh, "StatusLabel", "Play Games unavailable â€” local mode", 30, Ink);
+            var statusLbl = CreateText(mh, "StatusLabel", "Play Games unavailable �?" local mode", 30, Ink);
             SetAnchors(statusLbl.GetComponent<RectTransform>(), new HomeBounds(0.08f, 0.62f, 0.92f, 0.78f));
 
             var detailTxt = CreateText(mh, "DetailLabel", "Offline guest mode active. Local saves stay on this device.", 25, Ink);
