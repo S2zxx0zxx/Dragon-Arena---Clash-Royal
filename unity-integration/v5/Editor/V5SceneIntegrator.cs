@@ -546,9 +546,9 @@ namespace DragonArena.EditorTools
             var holder = mgr.settingsPanel.transform.Find("MainHolder");
             if (!holder) throw new Exception("Settings MainHolder missing");
 
-            cloudBtn = CreateSettingsFooterButton(holder, "V5CloudBackupBtn", "Cloud Backup", 0.14f, 0.37f);
-            privacyBtn = CreateSettingsFooterButton(holder, "V5PrivacyPolicyBtn", "Privacy Policy", 0.385f, 0.615f);
-            deleteBtn = CreateSettingsFooterButton(holder, "V5DeleteProgressBtn", "Delete Progress", 0.63f, 0.86f);
+            cloudBtn = CreateSettingsFooterButton(holder, "V5CloudBackupBtn", "Cloud Backup", 0.20f, 0.39f);
+            privacyBtn = CreateSettingsFooterButton(holder, "V5PrivacyPolicyBtn", "Privacy Policy", 0.41f, 0.60f);
+            deleteBtn = CreateSettingsFooterButton(holder, "V5DeleteProgressBtn", "Delete Progress", 0.62f, 0.81f);
 
             statusTxt = CreateText(holder, "V5PrivacyStatus", string.Empty, 24, Color.yellow);
             statusTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
