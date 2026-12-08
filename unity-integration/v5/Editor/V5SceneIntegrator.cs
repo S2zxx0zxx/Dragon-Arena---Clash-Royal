@@ -222,7 +222,7 @@ namespace DragonArena.EditorTools
                 new Color(0.89f, 0.50f, 0.06f));
             badge.sprite = ArcadeFrame();
             badge.type = Image.Type.Sliced;
-            badge.transform.SetSiblingIndex(count.transform.GetSiblingIndex());
+            count.transform.SetAsLastSibling();
             count.fontSize = 28;
             count.resizeTextMaxSize = 28;
             SetAnchors(count.rectTransform, new HomeBounds(0.60f, 0.02f, 0.93f, 0.46f));
@@ -257,7 +257,7 @@ namespace DragonArena.EditorTools
         {
             var rt = label.rectTransform;
             var stripe = Flat(rt.parent, "V5Strip_" + label.name, bounds, new Color(0.25f, 0.25f, 0.30f));
-            stripe.transform.SetSiblingIndex(rt.GetSiblingIndex());
+            rt.SetAsLastSibling();
             SetAnchors(rt, bounds);
         }
 
@@ -853,7 +853,7 @@ namespace DragonArena.EditorTools
                 var cardGo = EnsureChild(rootRt, "V5Card_" + mode);
                 var cardRt = cardGo.GetComponent<RectTransform>();
                 var frameImg = EnsureComponent<Image>(cardGo);
-                frameImg.sprite = LoadSprite("NewUI/CardFrame01.png") ?? CreateSolidSprite();
+                frameImg.sprite = ArcadeFrame();
                 frameImg.type = Image.Type.Sliced;
                 frameImg.color = Color.Lerp(cardColors[mode], Color.white, 0.22f);
                 var border = EnsureComponent<Outline>(cardGo);
