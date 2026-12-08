@@ -1289,7 +1289,7 @@ namespace DragonArena.EditorTools
 
             var title = CreateText(mh, "Title", "CLOUD BACKUP", 42, Ink);
             SetAnchors(title.rectTransform, new HomeBounds(0.06f, 0.81f, 0.94f, 0.95f));
-            var statusLbl = CreateText(mh, "StatusLabel", "Play Games unavailable �?" local mode", 30, Ink);
+            var statusLbl = CreateText(mh, "StatusLabel", "Play Games unavailable â€” local mode", 30, Ink);
             SetAnchors(statusLbl.GetComponent<RectTransform>(), new HomeBounds(0.08f, 0.62f, 0.92f, 0.78f));
 
             var detailTxt = CreateText(mh, "DetailLabel", "Offline guest mode active. Local saves stay on this device.", 25, Ink);
