@@ -22,10 +22,32 @@ namespace DragonArena.V5
         public Text settingsPrivacyStatusText;
         public Button cloudCloseButton;
         public Button settingsCloudBackupButton;
+        public GameObject settingsPanelRoot;
         public Button settingsPrivacyPolicyButton;
         public Button settingsDeleteProgressButton;
 
         private bool bound;
+        private bool returnToSettings;
+
+        private void LateUpdate()
+        {
+            if (!returnToSettings || !cloudStatus || cloudStatus.gameObject.activeSelf) return;
+            returnToSettings = false;
+            if (settingsPanelRoot) settingsPanelRoot.SetActive(true);
+        }
+
+        private void OpenCloudFromSettings()
+        {
+            var manager = MenuManager.instance;
+            if (!manager || !cloudStatus || !settingsPanelRoot || !settingsPanelRoot.activeInHierarchy ||
+                cloudStatus.gameObject.activeSelf || returnToSettings) return;
+
+            // The manager deliberately rejects overlapping top-level panels.
+            // Keep the same Settings tab selected and return to it when Cloud closes.
+            settingsPanelRoot.SetActive(false);
+            returnToSettings = true;
+            manager.OpenCloudStatusPanel();
+        }
 
         private void Start()
         {
@@ -76,20 +98,20 @@ namespace DragonArena.V5
                 cloudCloseButton.onClick.AddListener(() => { if (MenuManager.instance) MenuManager.instance.CloseCloudStatusPanel(); });
 
             if (settingsCloudBackupButton)
-                settingsCloudBackupButton.onClick.AddListener(() => { if (MenuManager.instance) MenuManager.instance.OpenCloudStatusPanel(); });
+                settingsCloudBackupButton.onClick.AddListener(OpenCloudFromSettings);
 
             if (settingsPrivacyPolicyButton)
                 settingsPrivacyPolicyButton.onClick.AddListener(() =>
                 {
                     if (settingsPrivacyStatusText)
-                        settingsPrivacyStatusText.text = "Offline mode active. Privacy Policy link pending release URL approval.";
+                        settingsPrivacyStatusText.text = "Privacy policy is not published yet.";
                 });
 
             if (settingsDeleteProgressButton)
                 settingsDeleteProgressButton.onClick.AddListener(() =>
                 {
                     if (settingsPrivacyStatusText)
-                        settingsPrivacyStatusText.text = "Use local/PGS deletion confirmation when Play Games v2 is configured.";
+                        settingsPrivacyStatusText.text = "Progress deletion is unavailable in this build.";
                 });
         }
 
