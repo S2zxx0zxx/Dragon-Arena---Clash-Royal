@@ -1,7 +1,7 @@
 # Dragon Arena V4 — Play compliance master register
 Reviewed 2026-11-28; 40 control groups, not a guarantee of approval or an exhaustive inventory of future Console prompts. The public QA scripts and v3 manifest are not production evidence. P13 R4 historical 20/20 emulator gameplay reported PASS; no repetition required. Physical QA owner-reported. PGS/cloud saves are new authorized scope. No release-hold bypass.
 Statuses: OPEN = evidence missing; BLOCKED = access/implementation dependency; QA_ONLY = historical evidence only; DRAFT = prepared not implemented/submitted; CONDITIONAL = resolve applicability; FUTURE = later stage. No final PASS assigned without exact release evidence. Record evidence location, version, reviewer and date per row; resolve conditional rows explicitly, never use blanket N/A.
- 
+
 | ID | Control | Required evidence | State |
 |---|---|---|---|
 | DA-POL-01 | Developer identity, legal/contact email and required phone/device verification | Console verification | OPEN |

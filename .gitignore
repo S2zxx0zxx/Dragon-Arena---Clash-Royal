@@ -16,3 +16,11 @@ android/app/src/main/assets/www/
 /UnityProject/
 /private-import-report.json
 *.unitypackage
+
+# Local Android/Unity artifacts and .NET test build output
+/dist/
+/artifacts/
+/*.apk
+/*.aab
+/tools/v5/*-tests/bin/
+/tools/v5/*-tests/obj/

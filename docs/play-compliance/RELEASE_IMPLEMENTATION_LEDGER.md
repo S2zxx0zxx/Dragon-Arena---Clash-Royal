@@ -8,5 +8,5 @@
 | POL-10 | Manifest/dependency inventory tool | Final signed AAB, bundletool, resolved SDK report, permission/data behavior review |
 | POL-11 | Private asset hash inventory and approval coverage tool | Actual asset files, license/invoice evidence, trademark and rights review |
 | POL-12 | Static HTTPS policy-site generation tooling and approved-content config schema | Approved final legal copy/contact, public host deployment, live URL and in-game links |
- 
+
 All six are PARTIAL_IMPLEMENTED_UNVERIFIED until evidence is supplied. No claims of full release clearance, no PR merge, no credential disclosure.

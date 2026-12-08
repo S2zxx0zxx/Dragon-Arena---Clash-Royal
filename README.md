@@ -1,22 +1,26 @@
-# Dragon Arena v3.0 — 3D Sovereign Colosseum (AAA PWA & Play Store TWA)
+# Dragon Arena
 
-A zero-dependency, Unity-inspired **WebGL2 3D Dragon Colosseum** Progressive Web App (PWA) designed for static hosting; Android WebView preview included. TWA setup and store acceptance are not verified.
+**Current game:** Dragon Arena V5, a native Unity Android game. This repository contains original integration code, build and verification tools, and release evidence. The licensed base Unity project and Android signing material are kept on the private builder, not in GitHub.
 
-## v3.0 Peak AAA Architecture
-- **WebGL2 3D Engine + Offscreen HDR Bloom + GPU Instancing** (`render/webgl_engine.js`, `mesh_builder.js`): Batched `drawArraysInstanced` rendering for dragon bodies, 3D food, and particles; HDR Bloom post-processing; procedural bite-lunge, boost wing-fold, Lv.1–Lv.5 visual evolution scaling, 3D Crate Opening Ceremony, and automatic **Canvas2D Emergency Fallback** (`canvas2d_fallback.js`).
-- **O(1) Spatial Hash Grid & Zero-GC Object Pooling** (`engine/spatial_grid.js`, `pool.js`, `physics.js`): Spatially partitioned collision checks (performance not benchmarked), 4 paired Runic Teleport Portals, 6 Floor Boost Pads, 4 Destructible Crystal Pillars, Wanted Bounty 2× rewards, 120ms Hit-Stop micro-freeze, Dragon Emotes, and Ghost Rival recording.
-- **Retention & Progression** (`systems/dragon_pass.js`, `progression.js`): 30-tier Free + Premium **Dragon Pass**, **Weekly Leagues & Ghost Rivals**, 24 scaling dragons (Lv.1–5), 3D Crate Opening Ceremony, and 15-second interactive first-time tutorial.
-- **Security & Play Store Production** (`systems/storage_security.js`, `play_billing_sync.js`, `.well-known/assetlinks.json`): Tamper-resistant salted save signatures + IndexedDB persistence, Strict CSP in `index.html`, crash telemetry ring buffer, Play Digital Goods API adapter, and TWA `assetlinks.json`.
+## Start here
 
-## Quick Start & Verification
-```bash
-npm test
-python3 serve.py
-```
-Open `http://localhost:8000/` in Chrome.
+| Task | Entry point |
+| --- | --- |
+| Restore the private project and check its baseline | [V5 source recovery and native build checkpoint](docs/v5/EXECUTION_CHECKPOINT_002.md) and [Unity integration ledger](docs/V4_P11_EXECUTION.md) |
+| Verify the current Android test build | [Android QA handoff](docs/v5/V5_32_TARGETED_QA_HANDOFF.md) and [latest UI scope](docs/v5/ANDROID_REFERENCE_UI_R3.md) |
+| Prepare a Play Store build | [V5 production build and verification](docs/v5/V5_31_ANDROID_RELEASE_INTEGRATION.md), [production preflight](docs/v5/PLAY_STORE_PREFLIGHT_20261208.md), and [Play compliance register](docs/play-compliance/MASTER_REGISTER.md) |
+| Work on the older browser or WebView preview | [Legacy v3 notes](docs/V3_MIGRATION_AUDIT.md) and [v3 README](https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/tree/cf5bbb961fb2119781312d2a2d72dcd6ae9ef8fd/README.md) |
 
-## Android preview release
-Version 3.0.1-preview, code 14, same application ID as 0.9.2. CI builds a debug-signed APK after tests and browser smoke; publishes a new prerelease only from main. Debug signing may require reinstall. No production billing, live multiplayer, secure server-side rankings, or verified TWA association. The old save key is not migrated by this build; preserve the prior APK and data before upgrading.
+### Private Unity QA
 
-### v3.0.1 startup hotfix
-Inactive result and revive screens no longer override the active screen. Browser regression checks assert real computed visibility, pause/resume, short-landscape result controls and rematch/lobby navigation. Physical Android confirmation remains required.
+Use the supported Unity 6000.6.10f1 Android builder and the verified private project. Apply the repository overlay for the exact candidate commit. On the isolated QA copy, run `DragonArena.EditorTools.V5SelfTests.BuildV5QaApk` in batch mode with `DRAGON_ARENA_V5_QA_APK` set to an absolute output path. Verify the APK and its installed digest before sharing. The QA package `io.dragonarena.unityqa` is not a production package or a Play Store release.
+
+The browser preview remains available for legacy save compatibility and regression checks (`npm test` and `python serve.py`). Its workflow still builds on eligible pushes and pull requests. Publication requires an explicit manual dispatch on main and never overwrites an existing release tag. This workflow does not publish the Unity game.
+
+### Release status
+
+Repository checks and isolated QA builds do not clear the production release hold. Physical-device acceptance, legacy save migration, live ads, billing and cloud flows, and the signed production candidate still require evidence. Preserve save and installer compatibility; do not delete an installed app to make an upgrade pass. Store submissions and public releases are separate from this cleanup.
+
+### Archived material
+
+The retired [v0.9.2 planning files](https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/tree/cf5bbb961fb2119781312d2a2d72dcd6ae9ef8fd/docs/legacy/v0.9.2) and the old [one-off agent handoff](https://github.com/S2zxx0zxx/Dragon-Arena---Clash-Royal/blob/cf5bbb961fb2119781312d2a2d72dcd6ae9ef8fd/docs/v5/GEMINI_FINAL_BUILD_HANDOFF.md) remain available at the immutable pre-cleanup commit. Current integration contracts, release checks, licensing records and audit ledgers stay in the working tree.

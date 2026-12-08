@@ -6,6 +6,12 @@ on:
   pull_request:
     paths: ['app/**', 'android/**', 'tools/**', 'package.json', '.github/workflows/android-preview.yml']
   workflow_dispatch:
+    inputs:
+      publish_legacy_preview:
+        description: Publish the legacy v3 preview (never the Unity game)
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -72,7 +78,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_legacy_preview == true
     runs-on: ubuntu-24.04
     permissions:
       contents: write

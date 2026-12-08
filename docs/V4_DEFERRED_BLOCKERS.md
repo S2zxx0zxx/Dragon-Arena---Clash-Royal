@@ -63,7 +63,7 @@ Fresh restore of original purchased package and all eight P02–P09 overlays, in
 
 P09 native runner launched and failed closed: Unity executable not found. Four non-UI missing GUIDs and 18 UI package GUID candidates (689 occurrences total) unchanged; actual package resolution and native compilation remain unverified. The private runner invokes editor scene/prefab validation, isolated P07 storage test, P06 fixture generator and actual QA APK build on a copy, using exact Unity 2021.3.8f1. It does not simulate native results.
 
-57 acceptance gates in private P09 matrix: seven static/helper gates passed, seven native blocked, 43 runtime/device/release not run. Includes 20 completed matches (four per mode), skin/food/pit visuals, wheel/boosters, save crash/migration, audio/animation/VFX, device lifecycle, performance and signed production RC. Proposed performance budgets are not measurements. P10 not started and final merge prohibited. Preserve P08 modern-toolchain, real APK/AAB, signing and old-save export blockers. No public release. 
+57 acceptance gates in private P09 matrix: seven static/helper gates passed, seven native blocked, 43 runtime/device/release not run. Includes 20 completed matches (four per mode), skin/food/pit visuals, wheel/boosters, save crash/migration, audio/animation/VFX, device lifecycle, performance and signed production RC. Proposed performance budgets are not measurements. P10 not started and final merge prohibited. Preserve P08 modern-toolchain, real APK/AAB, signing and old-save export blockers. No public release.
 
 
 # P10 — integration review (release HOLD)

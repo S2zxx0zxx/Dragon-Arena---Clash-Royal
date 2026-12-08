@@ -1,6 +1,6 @@
 # Private runtime integration kit (POL-08/09)
 Status: source adapter and deletion coordinator authored; **not imported, compiled, wired or accepted in private Unity**. No live SDK dependency or credentials added to public preview. Do not enable in the shipping game until reviewed with actual private save state and Google configuration.
- 
+
 - Import official Play Games Unity v2 plugin from the official setup instructions; pin verified compatible version and dependency lock. Configure permanent package ID, app-signing SHA-1, PGS game ID, OAuth Android credential, Saved Games, test accounts and publication. No extra login.
 - Copy the two C# files to private Assets after review. Invoke Authenticate once on startup and re-evaluate on foreground; preserve offline gameplay. Context ID is local partitioning only, never primary in-game authentication, never exported/logged. Adapter expects callbacks on main thread and one operation at a time.
 - Bind actual native save serializer, integrity/schema checks, committed-state observer, coalesced uploads, explicit local/cloud reconciliation and conflict-choice UI. Never upload empty fresh state prior to a validated read/decision. A conflict callback must be validated by the caller before invoking choice; declining keeps pending SDK operation and local-only play until restart. Do not claim a full cloud coordinator is present.
