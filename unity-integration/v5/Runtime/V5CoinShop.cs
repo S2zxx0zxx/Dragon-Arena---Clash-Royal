@@ -112,8 +112,8 @@ namespace DragonArena.V5
         {
             if(!bound)return;
             var inv=state.Inventory;bool active=isActiveAndEnabled;
-            Put(coinsLabel,inv==null?"—":inv.Coins.ToString("N0"));
-            for(int i=0;i<4;i++)Put(counts[i],inv==null?"—":"x"+inv.Count((HudBooster)i).ToString("N0"));
+            Put(coinsLabel,inv==null?"â€”":inv.Coins.ToString("N0"));
+            for(int i=0;i<4;i++)Put(counts[i],inv==null?"â€”":"x"+inv.Count((HudBooster)i).ToString("N0"));
             Put(statusLabel,state.Active==null?string.Empty:"Request pending");
             if(freeButton)freeButton.interactable=active&&state.CanReward;
             if(restoreButton)restoreButton.interactable=active&&state.CanRestore;
@@ -123,7 +123,7 @@ namespace DragonArena.V5
                 var status=state.Status(c.offer);
                 Put(c.title,Title(c.offer));
                 Put(c.price,state.Price(c.offer)??"Unavailable");
-                Put(c.actionLabel,status==OfferState.Owned?"Owned":status==OfferState.Pending?"Pending":status==OfferState.Available?"Buy":"Unavailable");
+                Put(c.actionLabel,status==OfferState.Owned?"Owned":status==OfferState.Pending?"Pending":status==OfferState.Available?(c.offer==LogicalPaidOffer.RemoveAds?"REMOVE NOW":"BUY NOW"):"UNAVAILABLE");
                 if(c.action)c.action.interactable=active&&state.CanBuy(c.offer);
                 if(c.art){c.art.sprite=c.ownedArt;c.art.preserveAspect=true;}
             }

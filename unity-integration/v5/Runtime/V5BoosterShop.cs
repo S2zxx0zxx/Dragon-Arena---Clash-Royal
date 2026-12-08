@@ -175,10 +175,10 @@ namespace DragonArena.V5
         {
             if(!bound)return;
             bool active=isActiveAndEnabled;
-            Put(coinsLabel,state.Current==null?"—":Format(state.Current.Coins));
+            Put(coinsLabel,state.Current==null?"â€”":Format(state.Current.Coins));
             Put(statusLabel,message);
             foreach(var item in inventory)
-                Put(item.count,state.Current==null?"—":"x"+Format(state.Current.Count(item.kind)));
+                Put(item.count,state.Current==null?"â€”":"x"+Format(state.Current.Count(item.kind)));
             if(backButton)backButton.interactable=active&&state.CanBack;
             if(shopButton)shopButton.interactable=active&&state.CanShop;
             foreach(var card in cards)
@@ -187,9 +187,11 @@ namespace DragonArena.V5
                 bool coin=card.offer==BoosterOffer.Coin;
                 if(card.artwork){card.artwork.sprite=card.ownedIcon;card.artwork.preserveAspect=true;}
                 Put(card.title,BoosterShopCatalog.Title(card.kind));
-                Put(card.quantity,"x1");
-                Put(card.price,coin?(price.HasValue?Format(price.Value)+" coins":"Price unavailable"):"Rewarded video");
-                Put(card.actionLabel,coin?(price.HasValue?"Buy":"Unavailable"):"Watch");
+                Put(card.quantity, coin
+                    ? "INVENTORY: " + (state.Current == null ? "-" : "x" + Format(state.Current.Count(card.kind)))
+                    : "REWARD: x1");
+                Put(card.price,coin?(price.HasValue?"PRICE: "+Format(price.Value)+" coins":"Price unavailable"):"VIDEO AD: x1");
+                Put(card.actionLabel,coin?(price.HasValue?"BUY MORE":"UNAVAILABLE"):"WATCH NOW");
                 if(card.action)card.action.interactable=active&&(coin?state.CanBuy(card.kind):state.CanWatch(card.kind));
             }
         }
