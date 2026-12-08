@@ -15,7 +15,7 @@ namespace DragonArena.V5
         {
             public ModeCard mode;
             public RectTransform region;
-            public Text title, price;
+            public Text title, price, buyLabel;
             public GameObject lockedOverlay;
             public Button play, buy;
         }
@@ -189,7 +189,7 @@ namespace DragonArena.V5
         {
             if(!bound)return;
             var current=state.Current;
-            coinsLabel.text=current==null?"—":current.Coins.ToString("N0");
+            coinsLabel.text=current==null?"â€”":current.Coins.ToString("N0");
             statusLabel.text=message;
             bool active=isActiveAndEnabled;
             backButton.interactable=active&&state.CanBack;
@@ -201,6 +201,9 @@ namespace DragonArena.V5
                 bool owned=known&&current.CanPlay(mode);
                 card.title.text=ModeSelectionCatalog.Title(mode);
                 card.price.text=known&&!owned?ModeSelectionCatalog.Price(mode).ToString("N0")+" coins":string.Empty;
+                if (card.buyLabel) card.buyLabel.text = known && !owned
+                    ? "BUY FOR " + ModeSelectionCatalog.Price(mode).ToString("N0") + " COINS"
+                    : "BUY";
                 card.lockedOverlay.SetActive(known&&!owned);
                 card.play.gameObject.SetActive(owned);
                 card.buy.gameObject.SetActive(known&&!owned);
