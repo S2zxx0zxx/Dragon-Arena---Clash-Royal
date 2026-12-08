@@ -427,6 +427,56 @@ namespace DragonArena.EditorTools
                 if (t) SetAnchors(t, HomeLayout.Get(region));
             }
 
+            void HomeLabel(Text label, string title, int size, HomeBounds bounds)
+            {
+                if (!label) return;
+                label.enabled = true;
+                label.font = cachedFont;
+                label.fontStyle = FontStyle.Normal;
+                label.fontSize = size;
+                label.color = Color.white;
+                label.text = title;
+                label.alignment = TextAnchor.MiddleCenter;
+                label.horizontalOverflow = HorizontalWrapMode.Wrap;
+                label.verticalOverflow = VerticalWrapMode.Truncate;
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = 22;
+                label.resizeTextMaxSize = size;
+                label.raycastTarget = false;
+                var outline = EnsureComponent<Outline>(label.gameObject);
+                outline.effectColor = new Color(0f, 0f, 0f, 0.78f);
+                outline.effectDistance = new Vector2(1.4f, -1.4f);
+                SetAnchors(label.rectTransform, bounds);
+                label.transform.SetAsLastSibling();
+            }
+
+            void HomeTile(RectTransform rt, string title, string iconName, Color color, HomeBounds bounds)
+            {
+                if (!rt) return;
+                SetAnchors(rt, bounds);
+                var bg = rt.GetComponent<Image>();
+                if (bg)
+                {
+                    bg.sprite = ArcadeFrame();
+                    bg.type = Image.Type.Sliced;
+                    bg.color = color;
+                    bg.preserveAspect = false;
+                }
+                var icon = rt.Find(iconName) as RectTransform;
+                if (icon)
+                {
+                    SetAnchors(icon, new HomeBounds(0.13f, 0.38f, 0.87f, 0.93f));
+                    var art = icon.GetComponent<Image>();
+                    if (art) { art.preserveAspect = true; art.raycastTarget = false; }
+                }
+                var strip = Flat(rt, "V5HomeCaptionBand", new HomeBounds(0.035f, 0.035f, 0.965f, 0.34f),
+                    new Color(0.06f, 0.07f, 0.16f, 0.95f));
+                strip.sprite = ArcadeFrame();
+                strip.type = Image.Type.Sliced;
+                HomeLabel(rt.Find("Label")?.GetComponent<Text>(), title, 32,
+                    new HomeBounds(0.025f, 0.045f, 0.975f, 0.32f));
+            }
+
             Place("PlayerDataLeft", HomeRegion.Profile);
             Place("Logo", HomeRegion.Logo);
             var heroLogo = canvas.Find("Logo") as RectTransform;
@@ -446,6 +496,41 @@ namespace DragonArena.EditorTools
             Place("SettingsButton", HomeRegion.Settings);
             Place("SkinsButton", HomeRegion.Skins);
             Place("PlayButton", HomeRegion.Play);
+
+            var helpRt = canvas.Find("HelpButton") as RectTransform;
+            if (helpRt)
+            {
+                var helpBg = helpRt.GetComponent<Image>();
+                if (helpBg)
+                {
+                    helpBg.sprite = ArcadeFrame();
+                    helpBg.type = Image.Type.Sliced;
+                    helpBg.preserveAspect = false;
+                    helpBg.color = new Color(0.68f, 0.12f, 0.25f);
+                }
+                HomeLabel(helpRt.Find("Label")?.GetComponent<Text>(), "HOW TO PLAY", 34,
+                    new HomeBounds(0.055f, 0.09f, 0.945f, 0.91f));
+            }
+            var wheelRt = canvas.Find("WheelOfFortuneGroup") as RectTransform;
+            if (wheelRt)
+            {
+                SetAnchors(wheelRt, new HomeBounds(0.010f, 0.451f, 0.116f, 0.672f));
+                var wheelIcon = wheelRt.Find("WheelOfFortuneButton") as RectTransform;
+                if (wheelIcon)
+                {
+                    SetAnchors(wheelIcon, new HomeBounds(0.11f, 0.32f, 0.89f, 0.985f));
+                    var wheelImg = wheelIcon.GetComponent<Image>();
+                    if (wheelImg) wheelImg.preserveAspect = true;
+                }
+                var footer = CreateStyledButton(wheelRt, "V5SpinCaption", "LUCKY SPIN", ArcadeFrame(),
+                    new Color(0.28f, 0.11f, 0.60f), 34);
+                SetAnchors(footer.GetComponent<RectTransform>(), new HomeBounds(0.025f, 0.04f, 0.975f, 0.34f));
+                HomeLabel(footer.GetComponentInChildren<Text>(), "LUCKY SPIN", 34,
+                    new HomeBounds(0.025f, 0.04f, 0.975f, 0.96f));
+                UnityEventTools.AddPersistentListener(footer.onClick, mgr.DisplayWheelOfFortunePanel);
+                var legacy = wheelRt.Find("Label")?.GetComponent<Text>();
+                if (legacy) legacy.enabled = false;
+            }
 
             // Position AudioButtons popup right next to Audio button
             var audioPopup = canvas.Find("AudioButtons") as RectTransform;
@@ -487,13 +572,29 @@ namespace DragonArena.EditorTools
                 FitRightChild("Cell", 24f, 170f, 40f);
                 FitRightChild("BestScoreLabel", 24f, 160f, 30f);
 
-                // Ensure Coins+ button and BestScore button exist on rightData
-                var coinsPlus = CreateStyledButton(rightData, "V5CoinsPlusBtn", "+", LoadSprite("UI/button_green.png"), Color.white, 20);
-                var cprt = coinsPlus.GetComponent<RectTransform>();
-                cprt.anchorMin = new Vector2(0.5f, 0.5f);
-                cprt.anchorMax = new Vector2(0.5f, 0.5f);
-                cprt.anchoredPosition = new Vector2(-132f, 11f);
-                cprt.sizeDelta = new Vector2(48f, 48f);
+                // Make the live wallet and its separate shop action use the same responsive row.
+                var walletBack = rightData.Find("MoneyBack") as RectTransform;
+                if (walletBack) SetAnchors(walletBack, new HomeBounds(0.04f, 0.53f, 0.98f, 0.86f));
+                var walletIcon = rightData.Find("MoneyIcon") as RectTransform;
+                if (walletIcon)
+                {
+                    SetAnchors(walletIcon, new HomeBounds(0.045f, 0.53f, 0.25f, 0.86f));
+                    var iconImage = walletIcon.GetComponent<Image>();
+                    if (iconImage) iconImage.preserveAspect = true;
+                    walletIcon.SetAsLastSibling();
+                }
+                var amount = rightData.Find("PlayerMoneyUI")?.GetComponent<Text>();
+                if (amount)
+                {
+                    HomeLabel(amount, amount.text, 37, new HomeBounds(0.25f, 0.55f, 0.72f, 0.84f));
+                    amount.alignment = TextAnchor.MiddleRight;
+                }
+                var coinsPlus = CreateStyledButton(rightData, "V5CoinsPlusBtn", "+", ArcadeFrame(),
+                    new Color(0.36f, 0.11f, 0.72f), 56);
+                SetAnchors(coinsPlus.GetComponent<RectTransform>(), new HomeBounds(0.76f, 0.54f, 0.975f, 0.85f));
+                coinsPlus.transform.SetAsLastSibling();
+                HomeLabel(coinsPlus.GetComponentInChildren<Text>(), "+", 56,
+                    new HomeBounds(0.09f, 0.04f, 0.91f, 0.96f));
 
                 var bestGo = rightData.Find("BestScoreBack")?.gameObject ?? rightData.gameObject;
                 var bestBtn = EnsureComponent<Button>(bestGo);
@@ -607,6 +708,18 @@ namespace DragonArena.EditorTools
             var freeCoinsBtn = CreateStyledButton(canvas, "V5FreeCoinsButton", "FREE COINS\n(Ad N/A)", LoadSprite("UI/button_gray.png"), new Color(0.8f, 0.8f, 0.8f, 0.95f), 18);
             SetAnchors(freeCoinsBtn.GetComponent<RectTransform>(), HomeLayout.Get(HomeRegion.FreeCoins));
             freeCoinsBtn.interactable = false;
+
+            HomeTile(shopBtn.GetComponent<RectTransform>(), "SHOP", "Icon",
+                new Color(0.12f, 0.41f, 0.75f), new HomeBounds(0.150f, 0.011f, 0.213f, 0.177f));
+            HomeTile(boostersBtn.GetComponent<RectTransform>(), "BOOSTERS", "Icon",
+                new Color(0.43f, 0.15f, 0.73f), new HomeBounds(0.221f, 0.011f, 0.288f, 0.177f));
+            HomeTile(canvas.Find("SkinsButton") as RectTransform, "SKINS", "SkinIcon",
+                new Color(0.80f, 0.39f, 0.07f), new HomeBounds(0.296f, 0.011f, 0.359f, 0.177f));
+            HomeLabel(removeAdsBtn.GetComponentInChildren<Text>(), "NO ADS", 30, new HomeBounds(0.03f, 0.06f, 0.97f, 0.94f));
+            HomeLabel(freeCoinsBtn.GetComponentInChildren<Text>(), "FREE COINS\nAD UNAVAILABLE", 31,
+                new HomeBounds(0.025f, 0.07f, 0.975f, 0.93f));
+            HomeLabel(canvas.Find("PlayButton/Label")?.GetComponent<Text>(), "PLAY", 61,
+                new HomeBounds(0.08f, 0.05f, 0.92f, 0.36f));
 
             // Ensure modals remain above the new Home buttons in sibling draw order
             foreach (var modalName in new[] { "HelpPanel", "SettingsPanel", "WheelOfFortunePanel", "PlayerProfilePanel", "ModeSelectionPanel" })
