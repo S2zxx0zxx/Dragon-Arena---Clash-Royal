@@ -431,6 +431,18 @@ namespace DragonArena.EditorTools
 
             // Wire Home action buttons to MenuManager
             WireHomeButtons(canvas.transform, menuMgr);
+            // Gameplay-first release: disable every known commerce shortcut and
+            // unverified wheel entry, preserving underlying scenes and saved state.
+            LockReleaseButton(canvas.transform.Find("V5ShopButton")?.GetComponent<Button>(), "SHOP");
+            LockReleaseButton(canvas.transform.Find("PlayerDataRight/V5CoinsPlusBtn")?.GetComponent<Button>(), "");
+            LockReleaseButton(canvas.transform.Find("V5RemoveAdsButton")?.GetComponent<Button>(), "NO ADS");
+            LockReleaseButton(canvas.transform.Find("V5BoostersButton")?.GetComponent<Button>(), "BOOSTERS");
+            LockReleaseButton(canvas.transform.Find("SkinsButton")?.GetComponent<Button>(), "SKINS");
+            LockReleaseButton(canvas.transform.Find("V5FreeCoinsButton")?.GetComponent<Button>(), "FREE COINS");
+            LockReleaseButton(canvas.transform.Find("WheelOfFortuneGroup/WheelOfFortuneButton")?.GetComponent<Button>(), "");
+            LockReleaseButton(canvas.transform.Find("WheelOfFortuneGroup/V5SpinCaption")?.GetComponent<Button>(), "LUCKY SPIN");
+            LockReleaseButton(cloudBtn, "CLOUD BACKUP");
+            LockReleaseButton(deleteBtn, "DELETE PROGRESS");
 
             var host = EnsureComponent<V5MenuHost>(menuMgr.gameObject);
             host.modeSelector = modeSelector;
@@ -763,6 +775,32 @@ namespace DragonArena.EditorTools
             }
         }
 
+        // Original, font-independent padlock artwork. Non-raycast decoration,
+        // with the actual Button disabled and persistent navigation removed.
+        private static void LockReleaseButton(Button button, string caption)
+        {
+            if (!button) return;
+            ClearAllPersistentListeners(button);
+            button.interactable = false;
+            var overlay = Flat(button.transform, "V5ReleaseLock", new HomeBounds(0f, 0f, 1f, 1f),
+                new Color(0.025f, 0.025f, 0.055f, 0.94f));
+            overlay.transform.SetAsLastSibling();
+            var symbol = EnsureChild(overlay.transform, "Padlock");
+            SetAnchors(symbol.GetComponent<RectTransform>(), string.IsNullOrEmpty(caption)
+                ? new HomeBounds(0.28f, 0.16f, 0.72f, 0.84f)
+                : new HomeBounds(0.39f, 0.43f, 0.61f, 0.90f));
+            Flat(symbol.transform, "Shackle", new HomeBounds(0.24f, 0.40f, 0.76f, 0.96f), Gold);
+            Flat(symbol.transform, "Opening", new HomeBounds(0.37f, 0.49f, 0.63f, 0.83f), Ink);
+            Flat(symbol.transform, "Base", new HomeBounds(0.08f, 0.06f, 0.92f, 0.60f), Gold);
+            Flat(symbol.transform, "Keyhole", new HomeBounds(0.44f, 0.21f, 0.56f, 0.40f), Ink);
+            if (!string.IsNullOrEmpty(caption))
+            {
+                var label = CreateText(overlay.transform, "Caption", caption + "\nLOCKED", 25, Paper);
+                label.resizeTextMinSize = 8;
+                SetAnchors(label.rectTransform, new HomeBounds(0.02f, 0.02f, 0.98f, 0.44f));
+            }
+        }
+
         private static void WireHomeButtons(Transform canvas, MenuManager mgr)
         {
             var shopBtn = canvas.Find("V5ShopButton")?.GetComponent<Button>();
@@ -959,6 +997,7 @@ namespace DragonArena.EditorTools
             WalletArtwork(coinsReg, coinsLbl);
             var shopBtn = CreateStyledButton(coinsReg, "ShopPlus", "+", LoadSprite("UI/button_purple.png"), Color.white, 38);
             SetAnchors(shopBtn.GetComponent<RectTransform>(), new HomeBounds(0.75f, 0.1f, 0.98f, 0.9f));
+            LockReleaseButton(shopBtn, "");
 
             var scrollBarReg = EnsureChild(rootRt, "V5ModeScrollThumb").GetComponent<RectTransform>();
             var sbImg = EnsureComponent<Image>(scrollBarReg.gameObject);
