@@ -25,6 +25,8 @@ namespace DragonArena.V5
         public GameObject settingsPanelRoot;
         public Button settingsPrivacyPolicyButton;
         public Button settingsDeleteProgressButton;
+        // Assign only the reviewed, published HTTPS policy in the private scene.
+        public string privacyPolicyUrl = string.Empty;
 
         private bool bound;
         private bool returnToSettings;
@@ -70,7 +72,7 @@ namespace DragonArena.V5
             {
                 modeSelector.BindOwner(HandleModeRequest);
                 modeSelector.SwitchContext(V5Services.ProfileContext);
-                modeSelector.SetAvailability(true, true, MenuManager.instance && MenuManager.instance.coinShopPanel != null);
+                modeSelector.SetAvailability(true, true, false);
             }
 
             if (boosterShop)
@@ -78,7 +80,7 @@ namespace DragonArena.V5
                 Func<bool> tapGuard = () => !boosterScrollGuard || boosterScrollGuard.AllowsTap;
                 boosterShop.BindOwner(HandleBoosterRequest, tapGuard);
                 boosterShop.SwitchContext(V5Services.ProfileContext);
-                boosterShop.SetAvailability(true, true, V5Services.AdsConfigured, MenuManager.instance && MenuManager.instance.coinShopPanel != null);
+                boosterShop.SetAvailability(true, false, false, false);
             }
 
             if (coinShop)
@@ -86,7 +88,7 @@ namespace DragonArena.V5
                 Func<bool> tapGuard = () => !coinShopScrollGuard || coinShopScrollGuard.AllowsTap;
                 coinShop.BindOwner(V5Services.Billing, HandleCoinShopRequest, tapGuard);
                 coinShop.SwitchContext(V5Services.ProfileContext);
-                coinShop.SetAvailability(V5Services.BillingConfigured, V5Services.AdsConfigured, true, V5Services.BillingConfigured);
+                coinShop.SetAvailability(false, false, true, false);
             }
 
             if (cloudStatus)
@@ -98,21 +100,21 @@ namespace DragonArena.V5
                 cloudCloseButton.onClick.AddListener(() => { if (MenuManager.instance) MenuManager.instance.CloseCloudStatusPanel(); });
 
             if (settingsCloudBackupButton)
-                settingsCloudBackupButton.onClick.AddListener(OpenCloudFromSettings);
+                settingsCloudBackupButton.interactable = false;
 
             if (settingsPrivacyPolicyButton)
                 settingsPrivacyPolicyButton.onClick.AddListener(() =>
                 {
-                    if (settingsPrivacyStatusText)
-                        settingsPrivacyStatusText.text = "Privacy policy is not published yet.";
+                    if (Uri.TryCreate(privacyPolicyUrl, UriKind.Absolute, out var policy) &&
+                        policy.Scheme == Uri.UriSchemeHttps && !string.IsNullOrEmpty(policy.Host) &&
+                        string.IsNullOrEmpty(policy.UserInfo))
+                        Application.OpenURL(policy.AbsoluteUri);
+                    else if (settingsPrivacyStatusText)
+                        settingsPrivacyStatusText.text = "Privacy policy is unavailable. This build is not ready for release.";
                 });
 
             if (settingsDeleteProgressButton)
-                settingsDeleteProgressButton.onClick.AddListener(() =>
-                {
-                    if (settingsPrivacyStatusText)
-                        settingsPrivacyStatusText.text = "Progress deletion is unavailable in this build.";
-                });
+                settingsDeleteProgressButton.interactable = false;
         }
 
         public void RefreshAll()
@@ -134,36 +136,14 @@ namespace DragonArena.V5
                 if (MenuManager.instance) MenuManager.instance.CloseModeSelectionPanel();
                 return true;
             }
-            if (req.Route == ModeRoute.Shop)
-            {
-                modeSelector.CompleteRoute(req.Token, req.Context);
-                if (MenuManager.instance)
-                {
-                    MenuManager.instance.CloseModeSelectionPanelDelayed();
-                    MenuManager.instance.OpenCoinShopPanel();
-                }
-                return true;
-            }
+            if (req.Route == ModeRoute.Shop) return false;
             if (req.Route == ModeRoute.Play && req.Mode.HasValue)
             {
                 int modeId = V5EconomyStore.ModeToInt(req.Mode.Value);
-                modeSelector.CompleteRoute(req.Token, req.Context);
-                if (MenuManager.instance) MenuManager.instance.LoadGame(modeId);
+                if (!V5Services.CanPlayMode(modeId) || !MenuManager.instance ||
+                    !modeSelector.CompleteRoute(req.Token, req.Context)) return false;
+                MenuManager.instance.LoadGame(modeId);
                 return true;
-            }
-            if (req.Route == ModeRoute.Unlock && req.Mode.HasValue)
-            {
-                var res = V5Services.ExecuteUnlockMode(req.Mode.Value);
-                if (res.Status == EconomyStatus.Committed || res.Status == EconomyStatus.Duplicate)
-                {
-                    if (SfxPlayer.instance) SfxPlayer.instance.PlaySfx(11);
-                    modeSelector.CompleteUnlock(req.Token, req.Context, V5Services.GetModeSnapshot());
-                    RefreshAll();
-                    return true;
-                }
-                if (SfxPlayer.instance) SfxPlayer.instance.PlaySfx(12);
-                modeSelector.CompleteRejected(req.Token, req.Context);
-                return false;
             }
             return false;
         }
@@ -177,35 +157,7 @@ namespace DragonArena.V5
                 if (MenuManager.instance) MenuManager.instance.CloseBoosterShopPanel();
                 return true;
             }
-            if (req.Action == BoosterShopAction.Shop)
-            {
-                boosterShop.CompleteRoute(req.Token, req.Context);
-                if (MenuManager.instance)
-                {
-                    MenuManager.instance.CloseBoosterShopPanel();
-                    MenuManager.instance.OpenCoinShopPanel();
-                }
-                return true;
-            }
-            if (req.Action == BoosterShopAction.Buy && req.Kind.HasValue)
-            {
-                var sBefore = V5Services.ReadState();
-                var res = V5Services.ExecuteBuyBooster(req.Kind.Value);
-                if (res.Status == EconomyStatus.Committed && res.Receipt != null)
-                {
-                    if (SfxPlayer.instance) SfxPlayer.instance.PlaySfx(11);
-                    var snap = V5Services.GetBoosterSnapshot();
-                    var commit = new BoosterCommit(
-                        res.Receipt.Command.Id, req.Context, req.Token, req.BaseRevision,
-                        BoosterShopAction.Buy, req.Kind.Value, res.Receipt.CoinDebit, 1, false, snap);
-                    boosterShop.CompleteCommitted(commit);
-                    RefreshAll();
-                    return true;
-                }
-                if (SfxPlayer.instance) SfxPlayer.instance.PlaySfx(12);
-                boosterShop.CompleteRejected(req.Token, req.Context);
-                return false;
-            }
+            // No store, purchase or reward transactions in this release scope.
             boosterShop.CompleteRejected(req.Token, req.Context);
             return false;
         }
@@ -220,7 +172,7 @@ namespace DragonArena.V5
                 return true;
             }
             coinShop.Complete(req.Token, req.Context);
-            return true;
+            return false;
         }
 
         private void HandleCloudTicket(CloudTicket ticket)

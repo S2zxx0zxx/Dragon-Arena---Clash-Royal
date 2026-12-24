@@ -128,29 +128,10 @@ namespace DragonArena.V5
             return store.Read(V5EconomyStore.DefaultProfileId);
         }
 
-        private static bool IsQaModeFixtureActive()
-        {
-#if DRAGON_ARENA_QA_FIXTURE
-            if (Application.identifier != "io.dragonarena.unityqa") return false;
-            try
-            {
-                return System.IO.File.Exists(System.IO.Path.Combine(Application.persistentDataPath, "qa_unlock_modes.flag"));
-            }
-            catch
-            {
-                return false;
-            }
-#else
-            return false;
-#endif
-        }
-
         public static bool CanPlayMode(int gameModeId)
         {
-            if (gameModeId < 0 || gameModeId > 4) return false;
-            if (IsQaModeFixtureActive()) return true;
-            var s = ReadState();
-            return s.Owns(V5EconomyStore.IntToMode(gameModeId));
+            return gameModeId >= 0 && gameModeId < ModeSelectionCatalog.Count &&
+                ModeReleasePolicy.IsPlayable(V5EconomyStore.IntToMode(gameModeId));
         }
 
         public static HomeSnapshot GetHomeSnapshot()
@@ -185,16 +166,10 @@ namespace DragonArena.V5
             return new SettingsSnapshot(profileContext, NextProjectionRevision(), "food_" + f, "pit_" + p, audio);
         }
 
-        public static ModeAccessSnapshot GetModeSnapshot()
-        {
-            var baseSnap = ReadState().Modes(profileContext, NextProjectionRevision());
-            if (!IsQaModeFixtureActive()) return baseSnap;
-            return new ModeAccessSnapshot(
-                baseSnap.Context,
-                baseSnap.Revision,
-                baseSnap.Coins,
-                new[] { ModeCard.QuickPlay, ModeCard.Infinity, ModeCard.BossHunt, ModeCard.Ghetto, ModeCard.BattleRoyale });
-        }
+        // Keep entitlement receipts and the saved mode list intact.
+        // The selector applies the release policy to launch availability only.
+        public static ModeAccessSnapshot GetModeSnapshot() =>
+            ReadState().Modes(profileContext, NextProjectionRevision());
 
         public static SkinSnapshot GetSkinSnapshot()
         {
@@ -219,15 +194,8 @@ namespace DragonArena.V5
             return Math.Max(0L, (long)(DateTime.UtcNow - WheelBaseTime).TotalSeconds);
         }
 
-        public static EconomyResult ExecuteUnlockMode(ModeCard mode, string txId = null)
-        {
-            var s = ReadState();
-            long price = ModeSelectionCatalog.Price(mode);
-            string id = string.IsNullOrEmpty(txId) ? "mode:" + mode + ":" + Guid.NewGuid().ToString("N") : txId;
-            return authority.Execute(new EconomyCommand(
-                V5EconomyStore.DefaultProfileId, id, s.Revision, EconomyOperation.UnlockMode,
-                mode: mode, quote: price));
-        }
+        public static EconomyResult ExecuteUnlockMode(ModeCard mode, string txId = null) =>
+            new EconomyResult(EconomyStatus.Rejected);
 
         public static EconomyResult ExecuteBuySkin(int skinId)
         {

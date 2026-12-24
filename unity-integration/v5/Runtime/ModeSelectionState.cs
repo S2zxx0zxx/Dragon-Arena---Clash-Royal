@@ -36,23 +36,30 @@ namespace DragonArena.V5
         public static bool Valid(ModeCard mode) => Enum.IsDefined(typeof(ModeCard), mode);
     }
 
+    // Availability is a rollout policy, not a mutation of historical ownership.
+    public static class ModeReleasePolicy
+    {
+        public static bool IsPlayable(ModeCard mode) =>
+            mode == ModeCard.QuickPlay || mode == ModeCard.BattleRoyale;
+    }
+
     public static class ModeSelectionLayout
     {
-        // Reference y bands preserved. Horizontal five-card reflow is original:
-        // three columns, stacked free modes, tall boss, stacked right modes.
-        // Root-space normalized bounds, not extracted scene transforms.
+        // Five-card reference: three upper, two lower; header/footer retain their safe areas.
         public static HomeBounds Card(ModeCard mode)
         {
             switch (mode)
             {
-                case ModeCard.QuickPlay: return Pixels(15,125,510,327);
-                case ModeCard.Infinity: return Pixels(15,348,510,550);
-                case ModeCard.BossHunt: return Pixels(526,125,1010,550);
-                case ModeCard.Ghetto: return Pixels(1026,125,1521,327);
-                case ModeCard.BattleRoyale: return Pixels(1026,348,1521,550);
+                case ModeCard.QuickPlay: return CardPixels(40,150,556,510);
+                case ModeCard.Infinity: return CardPixels(132,536,824,884);
+                case ModeCard.BossHunt: return CardPixels(578,150,1094,510);
+                case ModeCard.Ghetto: return CardPixels(1116,150,1632,510);
+                case ModeCard.BattleRoyale: return CardPixels(848,536,1540,884);
                 default: throw new ArgumentOutOfRangeException(nameof(mode));
             }
         }
+        private static HomeBounds CardPixels(float x0,float y0,float x1,float y1) =>
+            new HomeBounds(x0/1672f,1f-y1/941f,x1/1672f,1f-y0/941f);
         private static HomeBounds Pixels(float x0,float y0,float x1,float y1) =>
             new HomeBounds(x0/1536f,1f-y1/597f,x1/1536f,1f-y0/597f);
         public static HomeBounds Back => Pixels(11,14,171,70);
@@ -105,6 +112,12 @@ namespace DragonArena.V5
     {
         private long context,generation;
         private bool navigationReady,economyReady,shopReady;
+        private readonly bool enforceReleasePolicy;
+
+        public ModeSelectionState(bool enforceReleasePolicy=false)
+        {
+            this.enforceReleasePolicy=enforceReleasePolicy;
+        }
         public long Context => context;
         public ModeAccessSnapshot Current { get; private set; }
         public ModeSelectionRequest Pending { get; private set; }
@@ -126,10 +139,12 @@ namespace DragonArena.V5
                 (Current!=null && snapshot.Revision<=Current.Revision))return false;
             Current=snapshot; return true;
         }
+        public bool IsAvailable(ModeCard mode) => Current!=null &&
+            (enforceReleasePolicy?ModeReleasePolicy.IsPlayable(mode):Current.CanPlay(mode));
         public bool CanPlay(ModeCard mode) =>
-            Current!=null && Pending==null && navigationReady && Current.CanPlay(mode);
+            Pending==null && navigationReady && IsAvailable(mode);
         public bool CanBuy(ModeCard mode) =>
-            Current!=null && Pending==null && economyReady && ModeSelectionCatalog.Valid(mode) &&
+            !enforceReleasePolicy && Current!=null && Pending==null && economyReady && ModeSelectionCatalog.Valid(mode) &&
             !Current.CanPlay(mode) && ModeSelectionCatalog.Price(mode)>0 &&
             (Current.Coins>=ModeSelectionCatalog.Price(mode) || shopReady);
         public bool CanShop => Current!=null && Pending==null && shopReady;
